@@ -16,7 +16,7 @@ from extract_gt6_block_recipes import add_calls,split_args
 source=(args.source / 'gregtech/loaders/b/Loader_MultiTileEntities.java').read_text(encoding='utf-8')
 props=(ROOT / 'core/src/main/java/gregtech/data/SourceBlockProperties.java').read_text(encoding='utf-8')
 ids={int(n):(p,m) for p,n,m in re.findall(r'BLOCKS.put\("([^"]+)", new Params\((\d+),"[^"]+",(ImportedMaterialData\.[\w.]+)',props)}
-smelt=(ROOT / 'core/src/main/java/gregtech/api/machine/OriginalSmelteryDefinitions.java').read_text(encoding='utf-8')
+smelt=(ROOT / 'core/src/main/java/gregtech/internal/machine/OriginalSmelteryDefinitions.java').read_text(encoding='utf-8')
 ids.update({int(n):(p,m) for p,n,m in re.findall(r'add\("([^"]+)", (\d+), (ImportedMaterialData\.[\w.]+)',smelt)})
 # Missing utility registrations, including source rows whose harvest table had no material.
 for source_id,path,material in [
@@ -98,12 +98,12 @@ if not any('new Row("fire_bricks"' in row for row in rows):
  rows.insert(next(i for i,row in enumerate(rows) if 'new Row("bedrock_mining_drill_head"' in row), '        new Row("fire_bricks", 1, ImportedMaterialData.Ceramic, "CBC|BWB|CBC", Map.of(\'B\', "mat:ingot@Brick", \'C\', "mat:dust@Clay", \'W\', "item:minecraft:water_bucket"))')
 # Key crafting is identical in all ten original MultiItemRandomTools registrations.
 for material in ['Iron','Gold','Copper','Tin','Bronze','Brass','Silver','Platinum','Lead','Plastic']:
- rows.append(f'        new Row("{material.lower()}_key", 3, gregtech.api.material.GTMaterialRegistry.get("{material}"), "fPx", Map.of(\'f\', "item:gt6ce:tool_file", \'P\', "mat:plate", \'x\', "item:gt6ce:tool_wire_cutter"))')
+ rows.append(f'        new Row("{material.lower()}_key", 3, gregtech.internal.material.GTMaterialRegistry.get("{material}"), "fPx", Map.of(\'f\', "item:gt6ce:tool_file", \'P\', "mat:plate", \'x\', "item:gt6ce:tool_wire_cutter"))')
 for size,form in [('small','Double'),('medium','Triple'),('large','Quadruple')]:
  rows.append(f'        new Row("press_bullet_casing_shape_{size}", 1, gregtech.content.material.Materials.Steel, "TPT|dyh|SPS", Map.of(\'T\', "mat:screw", \'P\', "mat:plate{form}", \'S\', "mat:stick", \'d\', "item:gt6ce:tool_screwdriver", \'y\', "item:gt6ce:tool_chisel", \'h\', "item:gt6ce:tool_hammer"))')
 out='''/* Original GT6 Loader_MultiTileEntities and MultiItemRandomTools; LGPL-3.0-or-later. */
 package gregtech.data;
-import gregtech.api.material.GTMaterial;
+import gregtech.internal.material.GTMaterial;
 import java.util.List;
 import java.util.Map;
 /** Source crafting rows omitted by the earlier recipe import. */

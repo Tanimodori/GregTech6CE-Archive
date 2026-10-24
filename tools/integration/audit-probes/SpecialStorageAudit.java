@@ -1,5 +1,5 @@
-import gregtech.api.material.GTMaterialRegistry;
-import gregtech.api.mod.ModData;
+import gregtech.internal.material.GTMaterialRegistry;
+import gregtech.internal.mod.ModData;
 import gregtech.content.creative.CreativeTabCatalog;
 import gregtech.content.energy.EnergyNodeDefinitions;
 import gregtech.content.energy.ZpmWorkRules;

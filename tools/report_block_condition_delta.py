@@ -28,7 +28,7 @@ GT6_MT = pathlib.Path(
     r"F:\Dev\GregTech6\gregtech6-master\gregtech6-master\src\main\java\gregapi\data\MT.java")
 PORT_MATERIALS = native_path(pathlib.Path("src/main/java/gregtech/content/material"))
 FORMS = native_path(pathlib.Path("src/main/java/gregtech/data/generated/MaterialForms.java"))
-FACTORIES = native_path(pathlib.Path("src/main/java/gregtech/api/material/MaterialFactories.java"))
+FACTORIES = native_path(pathlib.Path("src/main/java/gregtech/internal/material/MaterialFactories.java"))
 
 GT6_DECL = re.compile(r"^\s*(\w+)\s*=\s*\w+\(\s*(\d+)\s*,\s*\"([^\"]+)\"", re.M)
 PORT_DECL = re.compile(r"GTMaterial\s+(\w+)\s*=\s*(\w+)\(\s*(\d+)\s*,\s*\"([^\"]+)\"", re.M)

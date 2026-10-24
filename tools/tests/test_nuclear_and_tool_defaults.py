@@ -15,7 +15,7 @@ ASSETS = native_path(ROOT / 'src/main/resources/assets/gt6ce')
 
 class NuclearAndToolDefaults(unittest.TestCase):
     def test_each_tool_has_its_own_uncolored_gregtech_model(self):
-        source = (native_path(ROOT / 'src/main/java/gregtech/api/tool/GTToolType.java')).read_text(encoding='utf-8')
+        source = (native_path(ROOT / 'src/main/java/gregtech/internal/tool/GTToolType.java')).read_text(encoding='utf-8')
         ids = re.findall(r'^    \w+\(\d+, "([^"]+)"', source, re.M)
         self.assertGreaterEqual(len(ids), 37)
         for name in ids:

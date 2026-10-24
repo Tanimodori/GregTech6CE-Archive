@@ -1,6 +1,6 @@
-import gregtech.api.material.GTMaterialRegistry;
-import gregtech.api.mod.ModData;
-import gregtech.api.multiblock.StructureGrid;
+import gregtech.internal.material.GTMaterialRegistry;
+import gregtech.internal.mod.ModData;
+import gregtech.internal.multiblock.StructureGrid;
 import gregtech.api.recipe.MachineWorkCost;
 import gregtech.content.multiblock.OriginalCokeOvenRules;
 import gregtech.content.multiblock.OriginalMultiblockMachineParameters;

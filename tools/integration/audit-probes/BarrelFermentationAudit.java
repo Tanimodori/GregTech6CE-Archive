@@ -1,4 +1,4 @@
-import gregtech.api.fluid.BarrelFermentationRules;
+import gregtech.internal.fluid.BarrelFermentationRules;
 
 /** Core arithmetic observations only; this does not run barrel ticking or saved-world restoration. */
 public final class BarrelFermentationAudit {

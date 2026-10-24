@@ -37,7 +37,7 @@ GT6 = pathlib.Path(r"F:\Dev\GregTech6\gregtech6-master\gregtech6-master\src\main
 PREFIX = GT6 / "gregapi/data/OP.java"
 PORT = native_path(pathlib.Path("src/main/java/gregtech/data/MaterialPrefix.java"))
 PORT_REGISTRY = native_path(pathlib.Path("src/main/java/gregtech/data/MaterialPrefixes.java"))
-PORT_BLOCKS = native_path(pathlib.Path("src/main/java/gregtech/api/prefix/BlockMaterialPrefix.java"))
+PORT_BLOCKS = native_path(pathlib.Path("src/main/java/gregtech/internal/prefix/BlockMaterialPrefix.java"))
 FORMS = native_path(pathlib.Path("src/main/java/gregtech/data/generated/MaterialForms.java"))
 OUT = pathlib.Path("docs/prefix-condition-comparison.json")
 

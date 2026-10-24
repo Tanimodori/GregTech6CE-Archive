@@ -1107,10 +1107,10 @@ def generate_java(source: str, order: list[str], materials: dict[str, tuple[str,
     lines = [
         "package gregtech.data.generated;",
         "",
-        "import gregtech.api.material.GTMaterial;",
-        "import gregtech.api.material.AtomicProperties;",
-        "import gregtech.api.material.MaterialProperty;",
-        "import gregtech.api.material.MaterialTextureSet;",
+        "import gregtech.internal.material.GTMaterial;",
+        "import gregtech.internal.material.AtomicProperties;",
+        "import gregtech.internal.material.MaterialProperty;",
+        "import gregtech.internal.material.MaterialTextureSet;",
         "import gregtech.data.CS;",
         "",
         "import static gregtech.data.ImportedMaterialData.*;",
@@ -1165,7 +1165,7 @@ def split_ore_processing(java: str) -> tuple[str, str]:
     end = java.index("\n    }", start)
     body = java[start:end]
     processing = """package gregtech.data.generated;
-import gregtech.api.material.MaterialProperty;
+import gregtech.internal.material.MaterialProperty;
 import gregtech.data.CS;
 import static gregtech.data.generated.GT6Materials.*;
 

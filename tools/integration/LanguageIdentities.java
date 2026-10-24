@@ -1,6 +1,6 @@
-import gregtech.api.material.GTMaterial;
-import gregtech.api.material.GTMaterialRegistry;
-import gregtech.api.mod.ModData;
+import gregtech.internal.material.GTMaterial;
+import gregtech.internal.material.GTMaterialRegistry;
+import gregtech.internal.mod.ModData;
 import gregtech.data.SourceBlockProperties;
 import gregtech.data.FluidCatalog;
 import gregtech.data.generated.GT6Materials;
@@ -17,14 +17,14 @@ class LanguageIdentities {
         GTMaterialRegistry.init();
         FluidDefinitions.prepare();
         // Export the actual native key and shared fallback; the importer checks it independently against OP/LH.
-        for (var prefix : gregtech.api.prefix.PrefixRegistry.all()) {
+        for (var prefix : gregtech.internal.prefix.PrefixRegistry.all()) {
             prefixTemplate("item.gt6ce." + prefix.getRegistryName(), prefix.getName());
             if (prefix.hasEmptyAmmunitionForm())
                 row("@empty-template.item.gt6ce." + prefix.getRegistryName() + "_empty", prefix.getName(),
-                        gregtech.api.material.OriginalMaterialNameRules.name(prefix.getName(),
-                                gregtech.api.material.MaterialSentinels.Empty, m -> "Empty", false));
+                        gregtech.internal.material.OriginalMaterialNameRules.name(prefix.getName(),
+                                gregtech.internal.material.MaterialSentinels.Empty, m -> "Empty", false));
         }
-        for (var prefix : gregtech.api.prefix.BlockPrefixRegistry.all())
+        for (var prefix : gregtech.internal.prefix.BlockPrefixRegistry.all())
             prefixTemplate("block.gt6ce." + prefix.getRegistryName(), prefix.getName());
         for (var field : gregtech.data.ImportedMaterialData.class.getFields()) {
             if (field.getType() != GTMaterial.class) continue;
@@ -91,12 +91,12 @@ class LanguageIdentities {
             row("block.gt6ce." + parts[0], "gt.multitileentity." + parts[1], "");
         }
         for (var pipe : gregtech.content.transport.fluid.FluidTransportDefinitions.pipes()) {
-            if (gregtech.api.addon.AddonPipes.owner(pipe.id()) != null) continue;
+            if (gregtech.internal.addon.AddonPipes.owner(pipe.id()) != null) continue;
             row("block.gt6ce." + pipe.id(), "@pipe.fluid." + pipe.material().getName()
                     + "." + pipe.size().name(), "");
         }
         for (var mat : gregtech.content.transport.ItemPipeCatalog.ITEM_PIPE_MATS)
-            for (var size : gregtech.api.machine.ItemPipeSpec.ItemPipeSize.values())
+            for (var size : gregtech.internal.machine.ItemPipeSpec.ItemPipeSize.values())
                 row("block.gt6ce.item_pipe_" + size.name().toLowerCase(Locale.ROOT) + "_" + mat.idSuffix(),
                         "@pipe.item." + mat.material().getName() + "." + size.name(), "");
         for (var p : gregtech.content.tool.AutomaticToolRules.ALL)
@@ -106,7 +106,7 @@ class LanguageIdentities {
             row("block.gt6ce." + p.id, "gt.multitileentity." + p.originalId, "");
         for (var p : gregtech.content.transport.fluid.CheapWoodBarrelCatalog.ENTRIES)
             row("block.gt6ce." + p.id(), "gt.multitileentity." + p.sourceId(), "");
-        for (var p : gregtech.api.fluid.PortableFluidContainerSpec.values())
+        for (var p : gregtech.internal.fluid.PortableFluidContainerSpec.values())
             if (p.shapeId().equals("cell")) row("block.gt6ce.fluid_" + p.id(),
                     "@cell." + p.material().getName(), "");
         for (var p : gregtech.content.transport.TrackCatalog.MATERIALS)
@@ -221,12 +221,12 @@ class LanguageIdentities {
             String[] parts = binding.split("\\|");
             row("block.gt6ce." + parts[0], "gt.multitileentity." + parts[1], "");
         }
-        for (var tool : gregtech.api.tool.ToolDefinition.values()) {
+        for (var tool : gregtech.internal.tool.ToolDefinition.values()) {
             row("item.gt6ce.tool." + tool.id(), "gt.metatool.01." + tool.gt6Id(), "");
             row(tool.translationKey(), "gt.metatool.01." + tool.gt6Id(), "");
             // Builder Wand already uses its original LH behavior instruction; its numbered
             // item description is empty and must not erase that separate instruction.
-            if (tool.tooltipKey() != null && tool != gregtech.api.tool.ToolDefinition.BUILDER_WAND)
+            if (tool.tooltipKey() != null && tool != gregtech.internal.tool.ToolDefinition.BUILDER_WAND)
                 row("tooltip.gt6ce.tool_hint." + tool.tooltipKey(), "gt.metatool.01." + tool.gt6Id() + ".tooltip", "");
         }
         row("tooltip.gt6ce.machine.harvest.pickaxe", "gt.metatool.01.2", "");
@@ -343,21 +343,21 @@ class LanguageIdentities {
                 if (!legacyKey.equals(key)) row("@fluid-proof." + legacyKey, mat.getName(), Integer.toString(mat.getId()));
             }
         });
-        gregtech.api.prefix.PrefixRegistry.ensurePrefixesLoaded();
-        for (var p : gregtech.api.prefix.PrefixRegistry.all()) if (!p.isHiddenFromCreative()) {
-            row("item.gt6ce.tab_icon_" + p.getRegistryName(), "oredict.prefix." + gregtech.api.prefix.PrefixRegistry.sourceName(p.getName()), p.getDisplayName());
-            row("itemGroup.gt6ce." + p.getRegistryName(), "itemGroup." + gregtech.api.prefix.PrefixRegistry.sourceName(p.getName()), p.getDisplayName());
+        gregtech.internal.prefix.PrefixRegistry.ensurePrefixesLoaded();
+        for (var p : gregtech.internal.prefix.PrefixRegistry.all()) if (!p.isHiddenFromCreative()) {
+            row("item.gt6ce.tab_icon_" + p.getRegistryName(), "oredict.prefix." + gregtech.internal.prefix.PrefixRegistry.sourceName(p.getName()), p.getDisplayName());
+            row("itemGroup.gt6ce." + p.getRegistryName(), "itemGroup." + gregtech.internal.prefix.PrefixRegistry.sourceName(p.getName()), p.getDisplayName());
         }
-        gregtech.api.prefix.BlockPrefixRegistry.ensurePrefixesLoaded();
-        for (var p : gregtech.api.prefix.BlockPrefixRegistry.all()) if (!p.isPartialCrate()) {
-            row("item.gt6ce.tab_icon_block_" + p.getRegistryName(), "oredict.prefix." + gregtech.api.prefix.PrefixRegistry.sourceName(p.getName()), p.getDisplayName());
-            row("itemGroup.gt6ce." + p.getRegistryName(), "itemGroup." + gregtech.api.prefix.PrefixRegistry.sourceName(p.getName()), p.getDisplayName());
+        gregtech.internal.prefix.BlockPrefixRegistry.ensurePrefixesLoaded();
+        for (var p : gregtech.internal.prefix.BlockPrefixRegistry.all()) if (!p.isPartialCrate()) {
+            row("item.gt6ce.tab_icon_block_" + p.getRegistryName(), "oredict.prefix." + gregtech.internal.prefix.PrefixRegistry.sourceName(p.getName()), p.getDisplayName());
+            row("itemGroup.gt6ce." + p.getRegistryName(), "itemGroup." + gregtech.internal.prefix.PrefixRegistry.sourceName(p.getName()), p.getDisplayName());
         }
     }
     private static void prefixTemplate(String key, String prefix) {
-        String fallback = gregtech.api.material.OriginalMaterialNameRules.name(prefix,
-                gregtech.api.material.MaterialSentinels.Invalid, m -> "%s", false);
-        row("@prefix-template." + key, gregtech.api.prefix.PrefixRegistry.sourceName(prefix),
+        String fallback = gregtech.internal.material.OriginalMaterialNameRules.name(prefix,
+                gregtech.internal.material.MaterialSentinels.Invalid, m -> "%s", false);
+        row("@prefix-template." + key, gregtech.internal.prefix.PrefixRegistry.sourceName(prefix),
                 fallback == null ? "" : fallback);
     }
     private static void row(String key, String original, String fallback) {

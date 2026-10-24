@@ -64,7 +64,7 @@ def cells(source_path: Path):
 def render(entries):
     text = '''package gregtech.content.multiblock;
 
-import gregtech.api.multiblock.StructureGrid.Role;
+import gregtech.internal.multiblock.StructureGrid.Role;
 import java.util.List;
 
 /** Generated from GT6 MultiTileEntityFusionReactor by tools/import_fusion_structure.py.

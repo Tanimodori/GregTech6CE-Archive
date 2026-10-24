@@ -1,6 +1,6 @@
-import gregtech.api.material.GTMaterial;
-import gregtech.api.material.GTMaterialRegistry;
-import gregtech.api.mod.ModData;
+import gregtech.internal.material.GTMaterial;
+import gregtech.internal.material.GTMaterialRegistry;
+import gregtech.internal.mod.ModData;
 import gregtech.content.recipe.generated.GTMaterialFields;
 import gregtech.data.generated.MaterialProcessingTargets;
 import gregtech.data.generated.MaterialWorkability;

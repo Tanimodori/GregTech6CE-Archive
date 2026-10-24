@@ -324,7 +324,7 @@ def write_op() -> int:
         "package gregtech.data;",
         "",
         "import gregtech.api.prefix.MaterialPrefix;",
-        "import gregtech.api.prefix.PrefixRegistry;",
+        "import gregtech.internal.prefix.PrefixRegistry;",
         "",
         "import java.util.LinkedHashMap;",
         "import java.util.Map;",
@@ -637,7 +637,7 @@ def write_bi() -> int:
 def write_gregtech_data() -> None:
     java = (
         "package gregtech.data;\n\n"
-        "import gregtech.api.prefix.PrefixRegistry;\n\n"
+        "import gregtech.internal.prefix.PrefixRegistry;\n\n"
         "/**\n"
         " * One-shot bootstrap for GT6-style data tables (CS, TD, OP, RM, ...).\n"
         " * Call before material item registration.\n"

@@ -17,9 +17,9 @@ def render(profile):
   if row.get('proof_status','').startswith('candidate'):raise ValueError('Unreviewed candidate cannot be promoted')
  entries='\n'.join(f'        new Entry({r["id"]}, {json.dumps(r["canonical_name"])}, Rule.{r["rule"]}, Decision.{r["decision"]}),' for r in sorted(rows,key=lambda r:(r['rule'],r['id'])))
  return '''package gregtech.content.recipe;
-import gregtech.api.material.GTMaterial;
-import gregtech.api.material.GTMaterialRegistry;
-import gregtech.api.addon.AddonMaterials;
+import gregtech.internal.material.GTMaterial;
+import gregtech.internal.material.GTMaterialRegistry;
+import gregtech.internal.addon.AddonMaterials;
 /** Generated from reviewed-source-policy.json. Incomplete by design; absent is UNKNOWN. */
 public final class ReviewedOreSourceProfile {
     public enum Decision { YES, NO, UNKNOWN;

@@ -82,7 +82,7 @@ def extract(repo, original):
 
     facade = read(repo / 'core/src/main/java/gregtech/data/generated/GT6Materials.java')
     symbols = {}
-    for symbol, canonical in re.findall(r'GTMaterial\s+(\w+)\s*=\s*com\.gregtech\.gregtech\.content\.material\.generated\.\w+\.(\w+)', facade):
+    for symbol, canonical in re.findall(r'GTMaterial\s+(\w+)\s*=\s*gregtech\.content\.material\.generated\.\w+\.(\w+)', facade):
         symbols.setdefault(symbol, set()).add(canonical)
     registrations = read(native_path(original / 'src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java'))
     anvils = {}

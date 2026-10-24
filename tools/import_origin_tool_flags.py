@@ -18,7 +18,7 @@ def flags(cls):
 rows=[]
 for name,cls in re.findall(r'addTool\(ToolsGT\.(\w+)[^\n]*?new\s+(GT_Tool_\w+)\s*\(',raw):
     rows.append((name.replace('_',''),flags(cls)))
-defs=(root/'core/src/main/java/gregtech/api/tool/ToolDefinition.java').read_text(encoding='utf-8')
+defs=(root/'core/src/main/java/gregtech/internal/tool/ToolDefinition.java').read_text(encoding='utf-8')
 names=re.findall(r'^    ([A-Z_]+)\(\d+,',defs,re.M)
 assert set(n.replace('_','') for n in names)<=set(n for n,v in rows)
 dest=root/'core/src/main/java/gregtech/content/tool/OriginalToolFlags.java'

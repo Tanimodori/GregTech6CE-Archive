@@ -1,7 +1,7 @@
-import gregtech.api.machine.BurningBoxDefinitions;
-import gregtech.api.machine.BurningBoxFuelRules;
-import gregtech.api.material.GTMaterialRegistry;
-import gregtech.api.mod.ModData;
+import gregtech.internal.machine.BurningBoxDefinitions;
+import gregtech.internal.machine.BurningBoxFuelRules;
+import gregtech.internal.material.GTMaterialRegistry;
+import gregtech.internal.mod.ModData;
 import gregtech.content.energy.BoilerCatalog;
 import gregtech.content.recipe.OriginalFuelRecipeRows;
 

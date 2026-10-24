@@ -1,6 +1,6 @@
-import gregtech.api.machine.ItemPipeSpec;
-import gregtech.api.material.GTMaterialRegistry;
-import gregtech.api.mod.ModData;
+import gregtech.internal.machine.ItemPipeSpec;
+import gregtech.internal.material.GTMaterialRegistry;
+import gregtech.internal.mod.ModData;
 import gregtech.content.transport.ItemPipeCatalog;
 
 /** Shared catalog observations and the existing focused routing/delivery contracts, not native ticks. */

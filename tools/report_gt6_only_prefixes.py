@@ -21,7 +21,7 @@ import pathlib
 import re
 
 REPORT = pathlib.Path("docs/prefix-condition-comparison.json")
-PORT_BLOCKS = native_path(pathlib.Path("src/main/java/gregtech/api/prefix/BlockMaterialPrefix.java"))
+PORT_BLOCKS = native_path(pathlib.Path("src/main/java/gregtech/internal/prefix/BlockMaterialPrefix.java"))
 
 GROUPS = [
     ("armor", r"^armor"),

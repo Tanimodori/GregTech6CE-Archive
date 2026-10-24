@@ -1,5 +1,5 @@
 import gregtech.api.machine.BasicMachineEnergy;
-import gregtech.api.machine.PistonEngineState;
+import gregtech.internal.machine.PistonEngineState;
 import gregtech.content.machine.OriginalBasicMachineRules;
 import gregtech.content.multiblock.LargeMachineProcessingRules;
 import gregtech.data.BasicMachineOriginalParams;

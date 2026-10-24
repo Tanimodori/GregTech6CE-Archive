@@ -223,9 +223,9 @@ def main() -> None:
     needs_mt = any("MT.Ma" in line for line in init_lines)
 
     imports = (
-        "import gregtech.api.material.GTMaterial;\n"
-        "import gregtech.api.material.GTMaterialRegistry;\n"
-        "import gregtech.api.material.MaterialProperty;\n"
+        "import gregtech.internal.material.GTMaterial;\n"
+        "import gregtech.internal.material.GTMaterialRegistry;\n"
+        "import gregtech.internal.material.MaterialProperty;\n"
         "import gregtech.data.generated.GT6Materials;\n"
     )
     if needs_mt:

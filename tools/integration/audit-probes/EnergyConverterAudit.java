@@ -1,7 +1,7 @@
-import gregtech.api.energy.EnergyGate;
-import gregtech.api.energy.EnergyNodeSpec;
-import gregtech.api.material.GTMaterialRegistry;
-import gregtech.api.mod.ModData;
+import gregtech.internal.energy.EnergyGate;
+import gregtech.internal.energy.EnergyNodeSpec;
+import gregtech.internal.material.GTMaterialRegistry;
+import gregtech.internal.mod.ModData;
 import gregtech.content.energy.EnergyNodeDefinitions;
 import gregtech.content.energy.OriginalRotaryConverter;
 import gregtech.content.energy.SteamTurbineConversion;

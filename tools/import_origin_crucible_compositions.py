@@ -11,8 +11,8 @@ for line in raw.splitlines():
     if re.search(r'\.(?:setAloy|uumAloy)\(',line) or re.search(r'\.alloy(?:Simple|Centrifuge|Electrolyzer)\(\s*(?:\d+[Ll]?\s*(?:,\s*\d+[Ll]?)?)?\s*\)',line):
         entries.append(int(match[1]))
 assert len(entries)>70,len(entries)
-dest=root/'core/src/main/java/gregtech/api/machine/crucible/OriginalCrucibleCompositions.java'
-dest.write_text(raw.split('package ')[0]+'''package gregtech.api.machine.crucible;
+dest=root/'core/src/main/java/gregtech/internal/machine/crucible/OriginalCrucibleCompositions.java'
+dest.write_text(raw.split('package ')[0]+'''package gregtech.internal.machine.crucible;
 /** MT.setAloy/uumAloy/alloySimple recipe declarations, not all ALLOY chemistry. */
 public final class OriginalCrucibleCompositions {
     private OriginalCrucibleCompositions() {}

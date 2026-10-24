@@ -22,7 +22,7 @@ import re
 
 PREFIX = native_path(pathlib.Path("src/main/java/gregtech/data/MaterialPrefix.java"))
 REGISTRY = native_path(pathlib.Path("src/main/java/gregtech/data/MaterialPrefixes.java"))
-BLOCKS = native_path(pathlib.Path("src/main/java/gregtech/api/prefix/BlockMaterialPrefix.java"))
+BLOCKS = native_path(pathlib.Path("src/main/java/gregtech/internal/prefix/BlockMaterialPrefix.java"))
 
 
 def main() -> None:

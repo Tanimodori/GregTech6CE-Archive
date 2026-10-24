@@ -1,6 +1,6 @@
-import gregtech.api.material.GTMaterialRegistry;
-import gregtech.api.material.MaterialProperty;
-import gregtech.api.mod.ModData;
+import gregtech.internal.material.GTMaterialRegistry;
+import gregtech.internal.material.MaterialProperty;
+import gregtech.internal.mod.ModData;
 import gregtech.content.fluid.FluidDefinitions;
 import gregtech.content.recipe.MatterConversionCatalog;
 import gregtech.data.FluidCatalog;

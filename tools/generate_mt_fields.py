@@ -325,8 +325,8 @@ def patch_mt_java(block: str) -> None:
         text = text[:start] + block + text[end:]
     if "import gregtech.data.generated.GT6Materials;" not in text:
         text = text.replace(
-            "import gregtech.api.material.MaterialTextureSet;",
-            "import gregtech.api.material.MaterialTextureSet;\n"
+            "import gregtech.internal.material.MaterialTextureSet;",
+            "import gregtech.internal.material.MaterialTextureSet;\n"
             "import gregtech.data.generated.GT6Materials;",
         )
     MT_JAVA.write_text(text, encoding="utf-8")

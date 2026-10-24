@@ -41,7 +41,7 @@ def main():
     files = {}
     material_symbols = {}
     symbols = (ROOT / 'core/src/main/java/gregtech/data/generated/GT6Materials.java').read_text(encoding='utf-8')
-    for symbol, name in re.findall(r'GTMaterial\s+(\w+)\s*=\s*com\.gregtech\.gregtech\.content\.material\.generated\.\w+\.(\w+)', symbols):
+    for symbol, name in re.findall(r'GTMaterial\s+(\w+)\s*=\s*gregtech\.content\.material\.generated\.\w+\.(\w+)', symbols):
         material_symbols[symbol] = name
 
     def material_name(symbol):

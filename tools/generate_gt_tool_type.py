@@ -118,9 +118,9 @@ def emit_enum(t) -> str:
     )
 
 
-header = '''package gregtech.api.tool;
+header = '''package gregtech.internal.tool;
 
-import gregtech.api.material.GTMaterial;
+import gregtech.internal.material.GTMaterial;
 import gregtech.api.prefix.MaterialPrefix;
 import gregtech.client.ToolIconSets;
 import net.minecraft.resources.ResourceLocation;

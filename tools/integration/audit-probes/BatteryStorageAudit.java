@@ -1,6 +1,6 @@
-import gregtech.api.material.GTMaterialRegistry;
-import gregtech.api.material.MaterialItemDefinitions;
-import gregtech.api.mod.ModData;
+import gregtech.internal.material.GTMaterialRegistry;
+import gregtech.internal.material.MaterialItemDefinitions;
+import gregtech.internal.mod.ModData;
 import gregtech.content.energy.BatteryBoxDefinitions;
 import gregtech.content.energy.BatteryBoxState;
 import gregtech.content.energy.ChemicalBatterySpec;

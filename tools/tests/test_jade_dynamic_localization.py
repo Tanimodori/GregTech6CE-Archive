@@ -90,7 +90,7 @@ class JadeDynamicLocalization(unittest.TestCase):
             ids.update(p.stem for p in (base / 'assets/gt6ce/blockstates').glob('*.json')
                        if p.stem.startswith('engine_') or any(p.stem.startswith(n + '_') for n in names))
         self.assertGreater(len(ids), 250)
-        shapes = (ROOT / 'core/src/main/java/gregtech/api/machine/crucible/MoldShapes.java').read_text()
+        shapes = (ROOT / 'core/src/main/java/gregtech/internal/machine/crucible/MoldShapes.java').read_text()
         prefixes = set(re.findall(r'MaterialPrefix\.(\w+)', shapes))
         forms = {'block_solid'} | {re.sub(r'[A-Z]', lambda m: '_' + m[0].lower(), p) for p in prefixes if p != 'billet'}
         keys = {'block.gt6ce.' + i for i in ids} | {'itemGroup.gt6ce.' + form for form in forms}

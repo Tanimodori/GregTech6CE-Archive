@@ -76,7 +76,7 @@ def main() -> None:
     java = (
         "package gregtech.data;\n\n"
         "import gregtech.GregTech;\n"
-        "import gregtech.api.mod.ModData;\n\n"
+        "import gregtech.internal.mod.ModData;\n\n"
         "/**\n"
         " * Known mod IDs for material provenance and unification.\n"
         " * Auto-transpiled from GregTech 6 MD.java + CS.ModIDs. Do not edit by hand.\n"

@@ -1,6 +1,6 @@
-import gregtech.api.material.GTMaterialRegistry;
-import gregtech.api.material.MaterialItemDefinitions;
-import gregtech.api.mod.ModData;
+import gregtech.internal.material.GTMaterialRegistry;
+import gregtech.internal.material.MaterialItemDefinitions;
+import gregtech.internal.mod.ModData;
 import gregtech.api.recipe.MachineWorkCost;
 import gregtech.content.multiblock.LargeMachineProcessingRules;
 import gregtech.data.BasicMachineOriginalParams;
@@ -13,7 +13,7 @@ class DynamicRecipeAudit {
         var maps = MachineRecipeMapDefinitions.all();
         System.out.println("MAPS|" + maps.size() + "|needs_outputs|"
                 + maps.stream().filter(map -> map.mNeedsOutputs).count());
-        for (var map : new gregtech.api.recipe.RecipeMapSpec[] {
+        for (var map : new gregtech.internal.recipe.RecipeMapSpec[] {
                 MachineRecipeMapDefinitions.Bath, MachineRecipeMapDefinitions.Unboxinator}) {
             System.out.println("MAP|" + map.mNameLocal + "|" + map.mInputItemsCount + "|"
                     + map.mOutputItemsCount + "|" + map.mInputFluidCount + "|"

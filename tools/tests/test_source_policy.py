@@ -17,6 +17,18 @@ from verify_artifacts import is_test_entry, check_resource_namespace
 
 
 class SourcePolicyTests(unittest.TestCase):
+    def test_sdk_and_main_package_boundaries(self):
+        sdk = Path('core/src/api/java/gregtech/api/addon/Example.java')
+        self.assertTrue(boundary_errors(sdk, 'import gregtech.internal.material.GTMaterial;'))
+        self.assertTrue(boundary_errors(sdk, 'class X { gregtech.content.Example value; }'))
+        self.assertFalse(boundary_errors(sdk, '// gregtech.internal.material.GTMaterial\nclass X {}'))
+        self.assertTrue(boundary_errors(Path('core/src/main/java/gregtech/api/addon/NewService.java'),
+                                        'class NewService {}'))
+        self.assertFalse(boundary_errors(Path('core/src/main/java/gregtech/api/addon/GregTechMaterialContributor.java'),
+                                         'interface GregTechMaterialContributor {}'))
+        self.assertTrue(boundary_errors(Path('core/src/main/java/gregtech/internal/Example.java'),
+                                        'import gregtech.platform.Example;', core=True))
+
     def setUp(self):
         workspace = Path(__file__).resolve().parents[2] / 'work'
         workspace.mkdir(exist_ok=True)
