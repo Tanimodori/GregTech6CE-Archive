@@ -79,7 +79,7 @@ def recipe(arguments):
 
 
 def java_material(symbol):
-    if symbol in ('Wood', 'WoodTreated'): return 'gregtech.data.generated.GT6Materials.Woods.' + symbol
+    if symbol in ('Wood', 'WoodTreated'): return 'gregtech.content.data.generated.GT6Materials.Woods.' + symbol
     if symbol in ('Stone', 'NetherBrick'): symbol = 'STONES.' + symbol
     if symbol in ('STONES.GraniteBlack', 'STONES.GraniteRed'): symbol = symbol.removeprefix('STONES.')
     return 'ImportedMaterialData.' + symbol
@@ -301,7 +301,7 @@ def main():
         if row['tab'] not in ('Basic Machines', 'Multiblock Machines'): continue
         tier = re.search(r'\[(\d+)\]', row['casing'])
         indexed.setdefault(row['machine'], {})[int(tier[1]) if tier else 1] = row
-    params = (REPO / 'core/src/main/java/gregtech/data/BasicMachineOriginalParams.java').read_text(encoding='utf-8')
+    params = (REPO / 'core/src/main/java/gregtech/content/data/BasicMachineOriginalParams.java').read_text(encoding='utf-8')
     output = []
     for match in re.finditer(r'new Params\("([^"]+)",\s*(\d+),\s*"([^"]+)"', params):
         name, tier, original = match[1], int(match[2]), match[3]
@@ -427,7 +427,7 @@ package gregtech.content.machine;
 
 import gregtech.api.material.*;
 import gregtech.internal.material.*;
-import gregtech.data.ImportedMaterialData;
+import gregtech.content.data.ImportedMaterialData;
 import java.util.*;
 
 /** Known source recipe components in exact CS.U units; unknown tag data is never replaced by an arbitrary ingredient. */
@@ -493,7 +493,7 @@ public final class OriginalMachineMaterialData {
 package gregtech.internal.machine;
 
 import gregtech.internal.material.GTMaterial;
-import gregtech.data.ImportedMaterialData;
+import gregtech.content.data.ImportedMaterialData;
 import java.util.*;
 
 /** Source hull statistics and construction amounts are separate: stone prefixes can have no positive REV data. */

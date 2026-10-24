@@ -22,7 +22,7 @@ ORIGINAL = ROOT.parent / "gregtech6-master/gregtech6-master/src/main/java"
 SOURCE = ORIGINAL / "gregtech/loaders/b/Loader_MultiTileEntities.java"
 VOLTAGES = ORIGINAL / "gregapi/data/CS.java"
 CHINESE = ROOT.parent / "GregTech.lang"
-REGISTRY = native_path(ROOT / "src/main/java/gregtech/registry/GTEngines.java")
+REGISTRY = native_path(ROOT / "src/main/java/gregtech/content/registry/GTEngines.java")
 
 # Keep the four existing registry names, including tungsten_steel's underscore.
 TIERS = (

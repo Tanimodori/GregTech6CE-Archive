@@ -49,7 +49,7 @@ def write_catalog(source, java_root=JAVA, save_intermediate=True):
     imports = ('import gregtech.internal.material.GTMaterial;\n'
                'import gregtech.internal.material.MaterialProperty;\n'
                'import gregtech.internal.material.MaterialTextureSet;\n'
-               'import gregtech.data.GregTechConstants;\n'
+               'import gregtech.content.data.GregTechConstants;\n'
                'import static gregtech.internal.material.MaterialFactories.*;\n')
     facade = source[:source.index('    public static final class Elements {')]
     for group, rows in groups.items():
@@ -93,12 +93,12 @@ def write_catalog(source, java_root=JAVA, save_intermediate=True):
         facade += '    }\n\n'
     facade += '}\n'
     facade = replace_identifiers(facade, {'CS': 'GregTechConstants', 'MT': 'ImportedMaterialData'})
-    facade = facade.replace('import static gregtech.data.ImportedMaterialData.*;\n', '')
+    facade = facade.replace('import static gregtech.content.data.ImportedMaterialData.*;\n', '')
     # The facade contains references only; atomic constructors live in the holder.
     facade = facade.replace('import gregtech.internal.material.AtomicProperties;\n', '')
     facade = facade.replace('/** Auto-transpiled from GregTech 6 {@code gregapi.data.MT}. Do not edit by hand. */',
                             '/** Legacy GT6 symbol facade. New content uses content.material.generated catalogues. */')
-    dest = java_root / 'data/generated/GT6Materials.java'
+    dest = java_root / 'content/data/generated/GT6Materials.java'
     dest.write_text(align_java_tables(facade), encoding='utf-8')
     write_readable_references(groups, java_root)
     return groups
@@ -106,7 +106,7 @@ def write_catalog(source, java_root=JAVA, save_intermediate=True):
 
 def write_readable_references(groups, java_root=JAVA):
     """Refresh the friendly references after a GT6 import or legacy alias update."""
-    legacy = (java_root / 'data/ImportedMaterialData.java').read_text(encoding='utf-8')
+    legacy = (java_root / 'content/data/ImportedMaterialData.java').read_text(encoding='utf-8')
     start = legacy.index('    // <generated-mt-fields>')
     end = legacy.index('    public static final class OREMATS', start)
     targets = {f'GT6Materials.{g}.{old}': f'{GROUPS[g]}.{new}'
@@ -129,7 +129,7 @@ public final class Materials {
     static { GTMaterialRegistry.init(); }
     public static final GTMaterial Invalid = gregtech.internal.material.MaterialSentinels.Invalid;
     public static final GTMaterial Empty = gregtech.internal.material.MaterialSentinels.Empty;
-    public static final GTMaterial Magic = gregtech.data.ImportedMaterialData.Ma;
+    public static final GTMaterial Magic = gregtech.content.data.ImportedMaterialData.Ma;
     public static final GTMaterial Photon = ParticleMaterials.Photon;
     public static final GTMaterial Neutrino = ParticleMaterials.Neutrino;
     public static final GTMaterial Neutron = ParticleMaterials.Neutron;

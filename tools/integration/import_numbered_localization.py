@@ -50,7 +50,7 @@ def extract(repo, original):
                           re.findall(r'case (\w+) -> (\d+);', body)})
     if type_maps[0] != type_maps[1] or set(type_maps[0].values()) != set(original_types):
         raise ValueError('Bumble state identities differ between original and platforms')
-    registered = read(repo / 'core/src/main/java/gregtech/registry/GTMultiItemsGen.java')
+    registered = read(repo / 'core/src/main/java/gregtech/content/registry/GTMultiItemsGen.java')
     native_bees = {ident for ident, name in re.findall(LITERAL + r',\s*' + LITERAL + r',\s*"bumblebee"', registered)}
     aliases, english, evidence = {}, {}, {}
 
@@ -80,7 +80,7 @@ def extract(repo, original):
     if consumed != native_bees or {int(row[0]) for row in species} != set(original_species):
         raise ValueError('Bumble language import does not cover both complete registries')
 
-    facade = read(repo / 'core/src/main/java/gregtech/data/generated/GT6Materials.java')
+    facade = read(repo / 'core/src/main/java/gregtech/content/data/generated/GT6Materials.java')
     symbols = {}
     for symbol, canonical in re.findall(r'GTMaterial\s+(\w+)\s*=\s*gregtech\.content\.material\.generated\.\w+\.(\w+)', facade):
         symbols.setdefault(symbol, set()).add(canonical)

@@ -2,8 +2,8 @@ import gregtech.internal.material.GTMaterial;
 import gregtech.internal.material.GTMaterialRegistry;
 import gregtech.internal.mod.ModData;
 import gregtech.content.recipe.generated.GTMaterialFields;
-import gregtech.data.generated.MaterialProcessingTargets;
-import gregtech.data.generated.MaterialWorkability;
+import gregtech.content.data.generated.MaterialProcessingTargets;
+import gregtech.content.data.generated.MaterialWorkability;
 
 class MaterialProcessingAudit {
     public static void main(String[] args) {

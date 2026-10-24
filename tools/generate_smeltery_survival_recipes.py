@@ -14,7 +14,7 @@ source=Path('../gregtech6-master/gregtech6-master/src/main/java/gregtech/loaders
 names={'Pb':'lead','Bi':'bismuth','Cu':'copper','Cr':'chromium','Ti':'titanium','W':'tungsten','Ta':'tantalum','Mo':'molybdenum','Nb':'niobium','Os':'osmium','Ir':'iridium','V':'vanadium','Ta4HfC5':'ta4hfc5','SiC':'silicon_carbide','C':'carbon','Quartz':'quartz'}
 def snake(s):return re.sub(r'(?<=[a-z0-9])(?=[A-Z])','_',s).lower()
 def suffix(s):return names.get(s,snake(s))
-registry=native_path(Path('src/main/java/gregtech/registry/GTMachines.java')).read_text(encoding='utf-8')
+registry=native_path(Path('src/main/java/gregtech/content/registry/GTMachines.java')).read_text(encoding='utf-8')
 crucibles={int(n):name for name,n in re.findall(r'crucible\("([^"]+)",\s*[^,]+,\s*(\d+)',registry)}
 out=r/'data/gt6ce/recipes/smeltery_survival';out.mkdir(exist_ok=True)
 manifest={};skipped=[]

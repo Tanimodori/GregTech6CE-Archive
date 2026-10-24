@@ -28,7 +28,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 LANG = native_path(ROOT / "src/main/resources/assets/gt6ce/lang")
-GENERATED = native_path(ROOT / "src/main/java/gregtech/data/generated")
+GENERATED = native_path(ROOT / "src/main/java/gregtech/content/data/generated")
 
 DISPLAY = re.compile(r'GTMaterialRegistry\.setDisplayName\("([^"]+)",\s*"([^"]*)"\)')
 

@@ -1,4 +1,4 @@
-import gregtech.api.recipe.MachineWorkCost;
+import gregtech.internal.recipe.MachineWorkCost;
 
 /** Observes maintained core arithmetic, not Minecraft ticks, inventory or saved-world behavior. */
 class BasicMachineExecutionAudit {

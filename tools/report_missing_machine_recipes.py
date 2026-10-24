@@ -23,10 +23,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 JAVA = native_path(ROOT / "src/main/java/gregtech")
 
-PARAMS = JAVA / "data/BasicMachineOriginalParams.java"
-CRAFTING = JAVA / "data/BasicMachineCraftingRecipes.java"
-MULTIBLOCK = JAVA / "data/MultiblockCraftingRecipes.java"
-PACK = JAVA / "data/BasicMachineRecipePack.java"
+PARAMS = JAVA / "content/data/BasicMachineOriginalParams.java"
+CRAFTING = JAVA / "content/data/BasicMachineCraftingRecipes.java"
+MULTIBLOCK = JAVA / "content/data/MultiblockCraftingRecipes.java"
+PACK = JAVA / "content/data/BasicMachineRecipePack.java"
 
 
 def multiblock_controllers() -> set:

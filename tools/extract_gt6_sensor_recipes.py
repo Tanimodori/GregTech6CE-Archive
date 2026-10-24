@@ -137,7 +137,7 @@ def translate(rows):
 
 def java(rows):
     lines = [
-        "package gregtech.data.generated;",
+        "package gregtech.content.data.generated;",
         "",
         "import java.util.List;",
         "import java.util.Map;",
@@ -180,7 +180,7 @@ def main():
     parser.add_argument("--write", action="store_true", help="write the generated Java table")
     parser.add_argument("--check", action="store_true", help="fail when the file on disk differs")
     parser.add_argument("--source", default=GT6, help="read-only original Loader_MultiTileEntities.java")
-    parser.add_argument("--out", default="core/src/main/java/gregtech/data/generated/GTSensorRecipesGen.java")
+    parser.add_argument("--out", default="core/src/main/java/gregtech/content/data/generated/GTSensorRecipesGen.java")
     args = parser.parse_args()
 
     if not os.path.exists(args.source):

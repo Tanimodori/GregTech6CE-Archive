@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 ASSETS = native_path(ROOT / 'src/main/resources/assets/gt6ce')
 class ScaffoldFamilyTests(unittest.TestCase):
     def test_all_sixty_families_have_models_and_recipes(self):
-        source = (native_path(ROOT / 'src/main/java/gregtech/registry/GTStorageMetals.java')).read_text(encoding='utf-8')
+        source = (native_path(ROOT / 'src/main/java/gregtech/content/registry/GTStorageMetals.java')).read_text(encoding='utf-8')
         suffixes = re.findall(r'new Spec\("([^"]+)"', source)
         self.assertEqual(60, len(suffixes))
         for suffix in suffixes:

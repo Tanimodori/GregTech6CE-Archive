@@ -28,8 +28,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 GENERATED = native_path(ROOT / "src/main/java/gregtech")
-TECH = GENERATED / "registry/GTTechnological.java"
-MULTI = GENERATED / "registry/GTMultiItemsGen.java"
+TECH = GENERATED / "content/registry/GTTechnological.java"
+MULTI = GENERATED / "content/registry/GTMultiItemsGen.java"
 
 TOKEN = re.compile(r'"tech:([a-z0-9_]+):\d+"')
 

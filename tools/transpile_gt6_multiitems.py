@@ -215,7 +215,7 @@ def main():
     entries = "\n".join(
         f'        "{item_id}", "{esc(display)}", "{category}", "{"T" if tooltip else ""}",'
         for item_id, display, category, tooltip in registered)
-    content = f"""package gregtech.registry;
+    content = f"""package gregtech.content.registry;
 
 /**
  * GT6 MultiItem registrations (random tools, bottles, food, bumblebees) —

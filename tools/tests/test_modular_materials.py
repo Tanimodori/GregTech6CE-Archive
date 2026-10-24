@@ -28,9 +28,9 @@ class MaterialGenerationTests(unittest.TestCase):
         root.mkdir()
         self.addCleanup(shutil.rmtree, root)
         (root / 'data/generated').mkdir(parents=True)
-        shutil.copyfile(JAVA / 'data/ImportedMaterialData.java', root / 'data/ImportedMaterialData.java')
+        shutil.copyfile(JAVA / 'content/data/ImportedMaterialData.java', root / 'content/data/ImportedMaterialData.java')
         write_catalog(source, root, save_intermediate=False)
-        paths = ['content/material/Materials.java', 'data/generated/GT6Materials.java']
+        paths = ['content/material/Materials.java', 'content/data/generated/GT6Materials.java']
         paths += [f'content/material/generated/{name}.java' for name in GROUPS.values()]
         for path in paths:
             with self.subTest(path=path):

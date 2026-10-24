@@ -115,10 +115,10 @@ if "SPRING_FLUID_PATHS" not in text:
     assert text.count(old) == 1, "fluid registration anchor"
     text = text.replace(old, new)
 
-    if "import gregtech.registry.GTBlocks;" not in text:
-        text = text.replace("import gregtech.registry.GTFluidItems;",
-                            "import gregtech.registry.GTBlocks;\n"
-                            "import gregtech.registry.GTFluidItems;", 1)
+    if "import gregtech.content.registry.GTBlocks;" not in text:
+        text = text.replace("import gregtech.content.registry.GTFluidItems;",
+                            "import gregtech.content.registry.GTBlocks;\n"
+                            "import gregtech.content.registry.GTFluidItems;", 1)
 
     io.open(LOADER, "w", encoding="utf-8", newline="\n").write(text)
     print("FluidBootstrap: spring fluids now get a LiquidBlock")

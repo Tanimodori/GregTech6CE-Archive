@@ -23,8 +23,8 @@ class StoneLayerSlabFixtureTests(unittest.TestCase):
         self.assertTrue(javac and java,
                         "JDK 17+ is required; source guards alone cannot satisfy the real-Java regression")
         sources = [
-            ROOT / "core/src/main/java/gregtech/worldgen/GTCellNoise.java",
-            ROOT / "core/src/main/java/gregtech/worldgen/GTStoneLayersGen.java",
+            ROOT / "core/src/main/java/gregtech/content/worldgen/GTCellNoise.java",
+            ROOT / "core/src/main/java/gregtech/content/worldgen/GTStoneLayersGen.java",
             ROOT / PACKAGE / "StoneLayerSlabFixture.java",
             ROOT / "tools/integration/StoneLayerSlabFixtureContracts.java",
         ]

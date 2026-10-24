@@ -1,7 +1,7 @@
 import gregtech.content.multiblock.OriginalAdvancedControllerData;
 import gregtech.content.multiblock.SharedFusionStructure;
 import gregtech.content.multiblock.SharedImplosionStructure;
-import gregtech.data.BasicMachineOriginalParams;
+import gregtech.content.data.BasicMachineOriginalParams;
 import java.util.TreeMap;
 
 /** Observes shared definitions only; does not execute Minecraft controller ticks. */

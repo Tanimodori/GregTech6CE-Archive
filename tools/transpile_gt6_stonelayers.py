@@ -223,7 +223,7 @@ def write_noise(cells) -> None:
         row = ", ".join(f"{x}f, {y}f, {z}f" for x, y, z in cells[i:i + 4])
         rows.append("            " + row + ",")
     table = "\n".join(rows)
-    content = f"""package gregtech.worldgen;
+    content = f"""package gregtech.content.worldgen;
 
 /**
  * Cellular (Worley) noise, ported from GT6 {{@code gt6ce.worldgen.NoiseGenerator}}.
@@ -311,7 +311,7 @@ def write_layers(layers, contacts) -> None:
         ores_java = ", ".join(ore_java(o) for o in ores)
         contact_lines.append(f'        contact({str(both).lower()}, "{a}", "{b}", {ores_java});')
 
-    content = f"""package gregtech.worldgen;
+    content = f"""package gregtech.content.worldgen;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -26,7 +26,7 @@ NAMES = (
 
 
 def check() -> None:
-    registered = (native_path(ROOT / "src/main/java/gregtech/registry/GTIconSetBlocks.java")).read_text(encoding="utf-8")
+    registered = (native_path(ROOT / "src/main/java/gregtech/content/registry/GTIconSetBlocks.java")).read_text(encoding="utf-8")
     loader = (native_path(ROOT / "src/main/java/gregtech/bootstrap/content/BlockBootstrap.java")).read_text(encoding="utf-8")
     model = (native_path(ROOT / "src/main/java/gregtech/client/GearboxBakedModel.java")).read_text(encoding="utf-8")
     assert "GTIconSetBlocks.registerAll()" in loader, "icon set blocks are not registered"

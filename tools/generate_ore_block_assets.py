@@ -60,11 +60,11 @@ ITEM_MODELS = ASSETS / "models/item"
 # Material/worldgen input tables are shared core sources, not native views.
 JAVA = ROOT / "core/src/main/java/gregtech"
 GEN_MATERIALS = ROOT / "tools/generated/materials-source.java.txt"
-MT_FILE = JAVA / "data/ImportedMaterialData.java"
-FORM_FILE = JAVA / "data/generated/MaterialForms.java"
+MT_FILE = JAVA / "content/data/ImportedMaterialData.java"
+FORM_FILE = JAVA / "content/data/generated/MaterialForms.java"
 WORLDGEN_FILES = [
-    JAVA / "worldgen/GTOreVeins.java",
-    JAVA / "worldgen/GTStoneLayersGen.java",
+    JAVA / "content/worldgen/GTOreVeins.java",
+    JAVA / "content/worldgen/GTStoneLayersGen.java",
 ]
 
 # Field = factory(id, "Name", ...)

@@ -1,10 +1,10 @@
 import gregtech.internal.material.GTMaterialRegistry;
 import gregtech.internal.material.MaterialItemDefinitions;
 import gregtech.internal.mod.ModData;
-import gregtech.api.recipe.MachineWorkCost;
+import gregtech.internal.recipe.MachineWorkCost;
 import gregtech.content.multiblock.LargeMachineProcessingRules;
-import gregtech.data.BasicMachineOriginalParams;
-import gregtech.data.MachineRecipeMapDefinitions;
+import gregtech.content.data.BasicMachineOriginalParams;
+import gregtech.content.data.MachineRecipeMapDefinitions;
 import java.util.Set;
 
 /** Observes maintained core catalogs/costs. Does not load Minecraft recipes or perform processing. */

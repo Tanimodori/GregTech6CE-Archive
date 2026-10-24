@@ -89,7 +89,7 @@ def extract_il_names(text: str) -> list[str]:
 def write_cs() -> int:
     text = read("CS.java")
     lines = [
-        "package gregtech.data;",
+        "package gregtech.content.data;",
         "",
         "import gregtech.api.material.GTValues;",
         "",
@@ -161,7 +161,7 @@ def write_td() -> int:
             nested.setdefault(current, []).append((m.group(1), m.group(2)))
 
     body: list[str] = [
-        "package gregtech.data;",
+        "package gregtech.content.data;",
         "",
         "import java.util.Collections;",
         "import java.util.LinkedHashMap;",
@@ -238,7 +238,7 @@ def write_tc() -> int:
     if not aspects:
         aspects = ["ORDO", "PERDITIO", "TERRA", "AQUA", "AER", "IGNIS"]
     lines = [
-        "package gregtech.data;",
+        "package gregtech.content.data;",
         "",
         "import java.util.LinkedHashMap;",
         "import java.util.Map;",
@@ -290,7 +290,7 @@ def write_tc() -> int:
 def write_od() -> int:
     items = extract_od_names(read("OD.java"))
     lines = [
-        "package gregtech.data;",
+        "package gregtech.content.data;",
         "",
         "/** Forge ore-dictionary style names from GT6 OD.java. Auto-transpiled skeleton. */",
         "public enum OD {",
@@ -321,7 +321,7 @@ def write_op() -> int:
     text = read("OP.java")
     names = extract_op_prefix_names(text)
     lines = [
-        "package gregtech.data;",
+        "package gregtech.content.data;",
         "",
         "import gregtech.api.prefix.MaterialPrefix;",
         "import gregtech.internal.prefix.PrefixRegistry;",
@@ -408,7 +408,7 @@ def write_recipe_maps(class_name: str, gt6_file: str) -> int:
             ("HotFluid", "gt.recipe.hotfluid", "Hot Fluid Generator"),
         ]
     lines = [
-        "package gregtech.data;",
+        "package gregtech.content.data;",
         "",
         "import java.util.LinkedHashMap;",
         "import java.util.Map;",
@@ -457,7 +457,7 @@ def write_fl() -> int:
     for match in re.finditer(r"^\s*,?\s*(\w+)\s*\(\"((?:\\.|[^\"\\])*)\"", text, re.M):
         fluids.append((match.group(1), match.group(2)))
     lines = [
-        "package gregtech.data;",
+        "package gregtech.content.data;",
         "",
         "import java.util.LinkedHashMap;",
         "import java.util.Map;",
@@ -504,7 +504,7 @@ def write_il() -> int:
     if not items:
         items = ["Wrench", "Screwdriver", "HardHammer", "SoftHammer", "Crowbar", "SolderingTool"]
     lines = [
-        "package gregtech.data;",
+        "package gregtech.content.data;",
         "",
         "import java.util.LinkedHashMap;",
         "import java.util.Map;",
@@ -551,7 +551,7 @@ def write_lh() -> int:
     for match in re.finditer(r'public static final String (\w+)\s*=\s*"((?:\\.|[^"\\])*)"', text):
         keys.append(match.group(1))
     lines = [
-        "package gregtech.data;",
+        "package gregtech.content.data;",
         "",
         "/** Language / tooltip key prefixes from GT6 LH.java. Auto-transpiled skeleton. */",
         "public final class LH {",
@@ -588,7 +588,7 @@ def write_bi() -> int:
     for match in re.finditer(r"(\w+)\s*=\s*new Icon\(\"((?:\\.|[^\"\\])*)\"\)", text):
         icons.append(match.group(1))
     lines = [
-        "package gregtech.data;",
+        "package gregtech.content.data;",
         "",
         "import gregtech.GregTech;",
         "import net.minecraft.resources.ResourceLocation;",
@@ -636,7 +636,7 @@ def write_bi() -> int:
 
 def write_gregtech_data() -> None:
     java = (
-        "package gregtech.data;\n\n"
+        "package gregtech.content.data;\n\n"
         "import gregtech.internal.prefix.PrefixRegistry;\n\n"
         "/**\n"
         " * One-shot bootstrap for GT6-style data tables (CS, TD, OP, RM, ...).\n"

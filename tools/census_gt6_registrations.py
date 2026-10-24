@@ -32,7 +32,7 @@ GT6_REGISTRY = GT6 / "gregtech/loaders/b/Loader_MultiTileEntities.java"
 GT6_RECIPE_MAPS = GT6 / "gregapi/data/RM.java"
 PORT = native_path(ROOT / "src/main/java/gregtech")
 PORT_MACHINES = PORT / "content/machine/BasicMachineDefinitions.java"
-PORT_MAPS = PORT / "data/MachineRecipeMaps.java"
+PORT_MAPS = PORT / "content/data/MachineRecipeMaps.java"
 PORT_MULTIBLOCK = PORT / "content/multiblock"
 
 

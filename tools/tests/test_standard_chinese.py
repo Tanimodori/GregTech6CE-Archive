@@ -132,7 +132,7 @@ class StandardChineseTests(unittest.TestCase):
         states = {'drone': 0, 'princess': 1, 'queen': 2, 'dead': 4,
                   'scanned_drone': 5, 'scanned_princess': 6, 'scanned_queen': 7, 'scanned_dead': 9}
         self.assertEqual(len(species), 80)
-        registrations = (ROOT / 'core/src/main/java/gregtech/registry/GTMultiItemsGen.java').read_text(encoding='utf-8')
+        registrations = (ROOT / 'core/src/main/java/gregtech/content/registry/GTMultiItemsGen.java').read_text(encoding='utf-8')
         registered = set(re.findall(r'"([^"]+)",\s*"[^"]+",\s*"bumblebee"', registrations))
         self.assertEqual(registered, {prefix + '_' + state for _, prefix in species for state in states},
                          'Regeneration must not drop the scanned bee items')

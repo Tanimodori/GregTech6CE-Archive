@@ -1,6 +1,6 @@
 import gregtech.content.multiblock.LargeMachineProcessingRules;
 import gregtech.content.multiblock.SharedMatterFabricatorStructure;
-import gregtech.data.BasicMachineOriginalParams;
+import gregtech.content.data.BasicMachineOriginalParams;
 import java.util.TreeMap;
 
 /** Source-coordinate and parameter observation only; no native controller execution. */

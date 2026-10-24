@@ -5,8 +5,8 @@ GT6 renders these four placeables with its own ISBRH, one box per stored item, s
 to bake the geometry instead: every stack size GT6 can show gets its own model file, and the block
 state carries the numbers the model was baked for.
 
-  src/main/java/gregtech/block/misc/PileBlock.java      (STACK 0..64)
-  src/main/java/gregtech/block/misc/CoinPileBlock.java  (COINS 0..16, FILL 1..4)
+  src/main/java/gregtech/content/block/misc/PileBlock.java      (STACK 0..64)
+  src/main/java/gregtech/content/block/misc/CoinPileBlock.java  (COINS 0..16, FILL 1..4)
 
 Geometry, taken from GT6 line by line:
 

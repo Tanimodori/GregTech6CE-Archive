@@ -17,12 +17,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 JAVA_ALIAS_SOURCES = (
     ROOT / "tools/generated/materials-source.java.txt",
-    native_path(ROOT / "src/main/java/gregtech/data/ImportedMaterialData.java"),
+    native_path(ROOT / "src/main/java/gregtech/content/data/ImportedMaterialData.java"),
 )
 JAVA_DISPLAY_SOURCES = JAVA_ALIAS_SOURCES + (
-    native_path(ROOT / "src/main/java/gregtech/data/AntimatterMaterials.java"),
+    native_path(ROOT / "src/main/java/gregtech/content/data/AntimatterMaterials.java"),
 )
-OUT = native_path(ROOT / "src/main/java/gregtech/data/generated/MaterialRegistryExtras.java")
+OUT = native_path(ROOT / "src/main/java/gregtech/content/data/generated/MaterialRegistryExtras.java")
 
 MATERIAL_LINE_RE = re.compile(
     r"(\w+(?:\s*,\s*\w+)*)\s*=\s*(?:\w+\.)?(?:create|metal|element|alloy|ore|gem|dust|gas|wood|stone|elec|cent|clay)\(\s*[^,]+,\s*\"((?:\\.|[^\"\\])*)\""
@@ -113,7 +113,7 @@ def main() -> None:
     ]
 
     body = "\n".join(alias_lines + display_lines)
-    java = """package gregtech.data.generated;
+    java = """package gregtech.content.data.generated;
 
 import gregtech.internal.material.GTMaterialRegistry;
 

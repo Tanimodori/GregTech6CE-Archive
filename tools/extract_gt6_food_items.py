@@ -28,7 +28,7 @@ suffixes. This script re-derives that mapping and *verifies* it: GT6's rows sort
 every id below is checked against the port's own registration rather than guessed.
 
 Generated (do not edit by hand):
-  src/main/java/gregtech/data/generated/GTFoodItemsGen.java
+  src/main/java/gregtech/content/data/generated/GTFoodItemsGen.java
 
 Usage:
   python tools/extract_gt6_food_items.py [--check] [--report]
@@ -513,7 +513,7 @@ def render(entries, skipped):
     """Render GTFoodItemsGen.java."""
     lines = []
     add = lines.append
-    add('package gregtech.data.generated;')
+    add('package gregtech.content.data.generated;')
     add('')
     add('import gregtech.content.food.GTFoodItems;')
     add('')

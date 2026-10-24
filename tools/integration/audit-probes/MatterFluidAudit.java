@@ -3,7 +3,7 @@ import gregtech.internal.material.MaterialProperty;
 import gregtech.internal.mod.ModData;
 import gregtech.content.fluid.FluidDefinitions;
 import gregtech.content.recipe.MatterConversionCatalog;
-import gregtech.data.FluidCatalog;
+import gregtech.content.data.FluidCatalog;
 import java.util.Set;
 
 /** Catalog evidence only: no Minecraft fluid registration or native recipe execution. */

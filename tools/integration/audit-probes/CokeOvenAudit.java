@@ -1,7 +1,7 @@
 import gregtech.internal.material.GTMaterialRegistry;
 import gregtech.internal.mod.ModData;
 import gregtech.internal.multiblock.StructureGrid;
-import gregtech.api.recipe.MachineWorkCost;
+import gregtech.internal.recipe.MachineWorkCost;
 import gregtech.content.multiblock.OriginalCokeOvenRules;
 import gregtech.content.multiblock.OriginalMultiblockMachineParameters;
 import java.util.HashSet;

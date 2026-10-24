@@ -71,7 +71,7 @@ def main() -> None:
 
     recyclable = sorted(set(recyclable))
     lines = [
-        "package gregtech.data.generated;",
+        "package gregtech.content.data.generated;",
         "",
         "import java.util.Set;",
         "",

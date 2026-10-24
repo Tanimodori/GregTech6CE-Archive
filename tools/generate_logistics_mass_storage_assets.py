@@ -28,7 +28,7 @@ TEXTURE_TARGET = ASSETS / "textures/block/machines/massstorage/logistics"
 
 
 def expected_files() -> dict[Path, bytes]:
-    metals = (native_path(ROOT / "src/main/java/gregtech/registry/GTStorageMetals.java")).read_text(encoding="utf-8")
+    metals = (native_path(ROOT / "src/main/java/gregtech/content/registry/GTStorageMetals.java")).read_text(encoding="utf-8")
     suffixes = re.findall(r'new Spec\("([a-z_]+)"', metals)
     if len(suffixes) != 60 or len(set(suffixes)) != 60:
         raise ValueError(f"expected 60 unique GT6 metalset suffixes, found {len(suffixes)}")

@@ -28,7 +28,7 @@ def specs():
     variants = (JAVA / "content/storage/BottleCrateVariants.java").read_text(encoding="utf-8")
     lists = re.findall(r'List\.of\((.*?)\)', variants, re.S)
     vanilla, other = [re.findall(r'"([a-z_]+)"', text) for text in lists]
-    species = re.findall(r'^\s+[A-Z_]+\("([a-z_]+)",', (JAVA / "block/wood/WoodSpecies.java").read_text(encoding="utf-8"), re.M)
+    species = re.findall(r'^\s+[A-Z_]+\("([a-z_]+)",', (JAVA / "content/block/wood/WoodSpecies.java").read_text(encoding="utf-8"), re.M)
     for wood in vanilla[1:] + species + other + ["treated"]:
         plank = f"minecraft:{wood}_planks" if wood in vanilla else f"gt6ce:planks_{wood}"
         texture = "minecraft:block/" + wood + "_planks" if wood in vanilla else "gt6ce:block/iconsets/planks_" + ("bluemahoe" if wood == "blue_mahoe" else wood)

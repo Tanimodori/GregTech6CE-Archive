@@ -5,7 +5,7 @@ import gregtech.internal.mod.ModData;
 import gregtech.content.energy.EnergyNodeDefinitions;
 import gregtech.content.energy.OriginalRotaryConverter;
 import gregtech.content.energy.SteamTurbineConversion;
-import gregtech.data.GregTechTags;
+import gregtech.content.data.GregTechTags;
 
 /** Offline observations only: native faces, fluids, world hazards and saved-world restart are not exercised. */
 class EnergyConverterAudit {

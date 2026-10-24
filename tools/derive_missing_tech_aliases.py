@@ -52,11 +52,11 @@ def snake(name: str) -> str:
 
 
 def port_ids() -> set[str]:
-    tech = (GENERATED / "registry/GTTechnological.java").read_text(encoding="utf-8")
+    tech = (GENERATED / "content/registry/GTTechnological.java").read_text(encoding="utf-8")
     tech = re.sub(r"//[^\n]*", "", tech)
     block = tech.split("static final String[] IDS = {", 1)[1].split("};", 1)[0]
     ids = set(re.findall(r'"([a-z0-9_]+)"', block))
-    entries = (GENERATED / "registry/GTMultiItemsGen.java").read_text(encoding="utf-8")
+    entries = (GENERATED / "content/registry/GTMultiItemsGen.java").read_text(encoding="utf-8")
     entries = entries.split("static final String[] ENTRIES = {", 1)[1].split("};", 1)[0]
     # the tooltip flag column is "T", "F" or "" depending on the entry
     ids |= set(re.findall(r'"([a-z0-9_]+)",\s*"[^"]*",\s*"[a-z]+",\s*"[TF]?"', entries))

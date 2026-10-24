@@ -22,7 +22,7 @@ def main():
     for spec in specs:
         material = spec['material']
         ident = 'anvil' if material == 'Steel' else 'anvil_' + material.lower()
-        lines.append(f'        gregtech.registry.GTToolBlocks.anvil("{ident}", "{material}", {spec["durability"]}L);')
+        lines.append(f'        gregtech.content.registry.GTToolBlocks.anvil("{ident}", "{material}", {spec["durability"]}L);')
         (assets / f'blockstates/{ident}.json').write_text(states, encoding='utf-8')
         (assets / f'models/item/{ident}.json').write_text(json.dumps({'parent': 'gt6ce:block/tool/anvil'}, indent=2) + '\n', encoding='utf-8')
         for code, lang in languages.items():

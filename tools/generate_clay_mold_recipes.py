@@ -119,7 +119,7 @@ files = ',\n'.join('            "clay_molds/' + name + '.json"' for name in sort
 # Keep exact source membership for these recipe ingredients without modifying unrelated material aliases.
 refs = {}
 owner = ''
-for line in (ROOT / 'core/src/main/java/gregtech/data/generated/GT6Materials.java').read_text(encoding='utf-8').splitlines():
+for line in (ROOT / 'core/src/main/java/gregtech/content/data/generated/GT6Materials.java').read_text(encoding='utf-8').splitlines():
     m = re.search(r'public static final class (\w+)', line)
     if m: owner = m[1]
     m = re.search(r'public static final GTMaterial (\w+)\s*=', line)
@@ -135,9 +135,9 @@ catalog = '''package gregtech.content.recipe;
 import gregtech.internal.material.GTMaterial;
 import gregtech.internal.material.GTMaterialRegistry;
 import gregtech.internal.prefix.PrefixRegistry;
-import gregtech.data.MaterialGroups;
-import gregtech.data.MaterialPrefix;
-import gregtech.data.generated.GT6Materials;
+import gregtech.content.data.MaterialGroups;
+import gregtech.content.data.MaterialPrefix;
+import gregtech.content.data.generated.GT6Materials;
 import java.util.List;
 
 /** Generated from original GT6 MultiItemRandomTools and MTE firing rows; LGPL, original authors retained. */

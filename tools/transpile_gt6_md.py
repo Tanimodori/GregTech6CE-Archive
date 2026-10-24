@@ -16,7 +16,7 @@ from readable_data_names import readable_java
 
 GT6_MD = Path(r"f:\Dev\GregTech6\gregtech6-master\gregtech6-master\src\main\java\gregapi\data\MD.java")
 GT6_CS = Path(r"f:\Dev\GregTech6\gregtech6-master\gregtech6-master\src\main\java\gregapi\data\CS.java")
-OUT = native_path(Path(__file__).resolve().parents[1] / "src/main/java/gregtech/data/ModReferences.java")
+OUT = native_path(Path(__file__).resolve().parents[1] / "src/main/java/gregtech/content/data/ModReferences.java")
 
 MODID_RE = re.compile(r"^\s*,?\s*(\w+)\s*=\s*\"((?:\\.|[^\"\\])*)\"")
 MD_ENTRY_RE = re.compile(
@@ -74,7 +74,7 @@ def main() -> None:
         body_lines[-1] = body_lines[-1].rstrip(",")
 
     java = (
-        "package gregtech.data;\n\n"
+        "package gregtech.content.data;\n\n"
         "import gregtech.GregTech;\n"
         "import gregtech.internal.mod.ModData;\n\n"
         "/**\n"

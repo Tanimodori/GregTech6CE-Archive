@@ -13,7 +13,7 @@ unit for all seven; `null` as the target means "itself" as well (`setBending` et
 and an amount of 0 disables the process ("nothing" on the page).
 
 Inputs : gregtech6-master .../gregapi/data/MT.java
-Output : core/src/main/java/gregtech/data/generated/MaterialProcessingTargets.java
+Output : core/src/main/java/gregtech/content/data/generated/MaterialProcessingTargets.java
 
 Usage: python tools/extract_gt6_processing_targets.py --source <MT.java> --check
 This legacy extraction only records explicit setters. Copied/factory-inherited
@@ -30,7 +30,7 @@ import sys
 from generator_output import write_or_check
 
 ROOT = Path(__file__).resolve().parents[1]
-TARGET = ROOT / "core/src/main/java/gregtech/data/generated/MaterialProcessingTargets.java"
+TARGET = ROOT / "core/src/main/java/gregtech/content/data/generated/MaterialProcessingTargets.java"
 
 KINDS = ["Solidifying", "Bending", "Compressing", "Cutting", "Forging", "Smashing", "Working"]
 
@@ -116,7 +116,7 @@ def main() -> int:
     print("owners: %s" % ", ".join(owners))
 
     lines = [
-        "package gregtech.data.generated;",
+        "package gregtech.content.data.generated;",
         "",
         "import java.util.LinkedHashMap;",
         "import java.util.Map;",

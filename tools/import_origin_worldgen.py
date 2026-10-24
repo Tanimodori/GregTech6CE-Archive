@@ -8,7 +8,7 @@ import hashlib, json, re
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT.parent / 'gregtech6-master/gregtech6-master/src/main/java/gregtech/worldgen/center'
-TARGET = ROOT / 'core/src/main/java/gregtech/worldgen/center'
+TARGET = ROOT / 'core/src/main/java/gregtech/content/worldgen/center'
 
 
 def import_class(name):
@@ -71,9 +71,9 @@ def import_class(name):
     for forbidden in ('WD.','UT.','TileEntity','EntityLivingBase','BiomeGenBase','Material.','AxisAlignedBB','aWorld.provider'):
         assert forbidden not in body, (name, forbidden)
     header = original[:original.index('package ')]
-    content = header + '''package gregtech.worldgen.center;
+    content = header + '''package gregtech.content.worldgen.center;
 
-import static gregtech.worldgen.center.OriginSupport.*;
+import static gregtech.content.worldgen.center.OriginSupport.*;
 
 /** Original GT6 geometry, adapted by tools/import_origin_worldgen.py; platform effects use OriginWorld.
  * @author Gregorius Techneticies (original geometry)
@@ -93,7 +93,7 @@ if __name__ == '__main__':
     names = re.findall(r'"([^"]+)"', line) + ['Ocean', 'Frozen Ocean', 'Deep Ocean', 'Beach', 'Cold Beach', 'Stone Beach', 'Mushroom Island Shore', 'River', 'Frozen River']
     names = sorted({re.sub(r'[^a-z0-9]', '', name.lower()) for name in names})
     literal = ',\n            '.join('"'+name+'"' for name in names)
-    (TARGET/'OriginBiomeNames.java').write_text('''package gregtech.worldgen.center;
+    (TARGET/'OriginBiomeNames.java').write_text('''package gregtech.content.worldgen.center;
 /** Original CS.BIOMES_INFINITE_WATER names. Modern native biome tags are checked separately. */
 public final class OriginBiomeNames {
     private OriginBiomeNames() {}

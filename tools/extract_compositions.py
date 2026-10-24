@@ -8,7 +8,7 @@ from pathlib import Path
 
 SRC = Path(r"f:\Dev\GregTech6\gregtech6-master\gregtech6-master\src\main\java\gregapi\data\MT.java")
 OUT = Path(
-    r"f:\Dev\GregTech\GregTech6\src\main\java\gregtech\data\generated\MaterialCompositionData.java"
+    r"f:\Dev\GregTech\GregTech6\src\main\java\gregtech\content\data\generated\MaterialCompositionData.java"
 )
 
 ASSIGN_RE = re.compile(r"^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(\w+)\s*\(")
@@ -190,7 +190,7 @@ def main() -> None:
         )
 
     body = "\n".join(entries)
-    java = f"""package gregtech.data.generated;
+    java = f"""package gregtech.content.data.generated;
 
 import gregtech.internal.material.GTMaterial;
 import gregtech.internal.material.GTMaterialRegistry;

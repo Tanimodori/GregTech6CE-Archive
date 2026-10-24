@@ -15,7 +15,7 @@ import io
 import re
 from collections import Counter
 
-PORT = str(native_path("src/main/java/gregtech/worldgen/GTStoneLayersGen.java"))
+PORT = str(native_path("src/main/java/gregtech/content/worldgen/GTStoneLayersGen.java"))
 text = io.open(PORT, encoding="utf-8", errors="replace").read()
 start = text.find("static void load()")
 body = text[start:]

@@ -35,7 +35,7 @@ if len(rows) != 48:
 inside = sum(row.count("T") for row in rows)
 
 lines = [
-    "package gregtech.worldgen;",
+    "package gregtech.content.worldgen;",
     "",
     "/**",
     " * GT6's {@code WorldgenPit.SHAPE} — the 48x48 outline of a sand/clay pit, one string per Z row",

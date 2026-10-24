@@ -1,5 +1,7 @@
 # 实现选择记录
 
+2026-10-25 / `test` 分支完成 gregtech 品牌包名、公开 SDK／内部实现／游戏内容三层归属整理。独立目录双版完整打包、SDK 源码与 Javadoc、样例闭包及关键契约通过；gt6ce 资源 ID 和玩法代码保持，未验证游戏或旧存档，未合并 main。见[迁移记录](PACKAGE_BOUNDARY_MIGRATION.md)与[边界说明](JAVA_PACKAGE_BOUNDARIES.md)。
+
 ## 2026-10-24 / 附属声明类型的一致性与关系校验（卡 50）
 
 共享上限收进包内 `AddonLimits`：能量 1e12、容量 1,024,000,000 mB、效率上限 100,000、默认 10,000（万分之一）。正则统一为 `AddonNames` 的预编译模式（纹理、段路径、资源路径、命名空间、前缀名），类内专用模式改为私有 `Pattern`；`LayoutRepeat.absoluteUp` 改用 `Math.addExact` / `Math.multiplyExact`。null 约定按位置划分：record canonical 构造器 NPE，builder/工厂/`build()` IAE，varargs 里的 null 元素走 `MachineFace.distinct` 的 Missing 消息。

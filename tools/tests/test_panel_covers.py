@@ -43,7 +43,7 @@ class PanelCoverResources(unittest.TestCase):
             self.assertEqual(data['result']['item'],'gt6ce:'+name)
         source=(native_path(ROOT/'src/main/java/gregtech/content/cover/PanelCoverRuntime.java')).read_text(encoding='utf-8')
         # Dedicated client snapshots are required: these blocks have no open menu for syncing covers.
-        extender=(native_path(ROOT/'src/main/java/gregtech/block/misc/ExtenderBlockEntity.java')).read_text(encoding='utf-8')
+        extender=(native_path(ROOT/'src/main/java/gregtech/content/block/misc/ExtenderBlockEntity.java')).read_text(encoding='utf-8')
         self.assertIn('getUpdatePacket()',extender)
         self.assertIn('sendBlockUpdated',source)
 

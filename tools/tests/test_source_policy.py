@@ -28,6 +28,10 @@ class SourcePolicyTests(unittest.TestCase):
                                          'interface GregTechMaterialContributor {}'))
         self.assertTrue(boundary_errors(Path('core/src/main/java/gregtech/internal/Example.java'),
                                         'import gregtech.platform.Example;', core=True))
+        self.assertTrue(boundary_errors(Path('core/src/main/java/gregtech/content/data/Example.java'),
+                                        'package gregtech.data; class Example {}'))
+        self.assertFalse(boundary_errors(Path('core/src/main/java/gregtech/content/data/Example.java'),
+                                         'package gregtech.content.data; class Example {}'))
 
     def setUp(self):
         workspace = Path(__file__).resolve().parents[2] / 'work'
@@ -219,7 +223,7 @@ Component.translatable("gt." + suffix);
         self.assertTrue(is_test_entry('gregtech/jei/JeiMachineIndexTests$Inner.class', stems, set()))
         self.assertTrue(is_test_entry('gregtech/gametest/NewTest.class', set(), set()))
         self.assertTrue(is_test_entry('data/gregtech_repair/structures/test_empty.nbt', set(), set()))
-        self.assertFalse(is_test_entry('gregtech/registry/GTBlocks.class', stems, set()))
+        self.assertFalse(is_test_entry('gregtech/content/registry/GTBlocks.class', stems, set()))
 
     def test_resource_namespace_gate_rejects_stale_roots_and_encoded_references(self):
         valid = {'assets/gt6ce/models/item/example.json': '{"parent":"gt6ce:item/example"}',

@@ -10,7 +10,7 @@ A target is emitted only when every original key resolves to a known 1.20.1 coun
 anything else is reported instead of being invented.
 
 Inputs : tools/gt6_multiblock_recipes.json
-Output : src/main/java/gregtech/data/MultiblockCraftingRecipes.java
+Output : src/main/java/gregtech/content/data/MultiblockCraftingRecipes.java
 """
 
 from __future__ import annotations
@@ -31,7 +31,7 @@ JAVA = native_path(Path(__file__).resolve().parents[1] / "src/main/java/gregtech
 SOURCE_JSON = Path(__file__).with_name("gt6_multiblock_recipes.json")
 LOGISTICS_SOURCE_JSON = Path(__file__).with_name("gt6_logistics_core_recipe.json")
 LOGISTICS_WIRE_JSON = Path(__file__).with_name("gt6_logistics_wire_recipe.json")
-OUT = JAVA / "data/MultiblockCraftingRecipes.java"
+OUT = JAVA / "content/data/MultiblockCraftingRecipes.java"
 
 # GT6 part id -> port block id, for the parts this port already provides.
 PART_BLOCKS = {
@@ -416,7 +416,7 @@ def main() -> int:
     build("Logistics Core", ["logistics_core"], "", False, None)
     build("Logistics Wire", ["logistics_wire"], "", False, None)
 
-    header = '''package gregtech.data;
+    header = '''package gregtech.content.data;
 
 import java.util.List;
 import java.util.Map;

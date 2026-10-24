@@ -111,7 +111,7 @@ def main():
   raise ValueError('Unexpected adopted storage input '+expr)
  for offset,row in family_rows.items():
   parts,missing=inputs(*registrations[offset]);row['material_units']=dict(parts);row['unknown_automatic_inputs']=dict(missing)
- catalog=(REPO/'core/src/main/java/gregtech/registry/GTStorageMetals.java').read_text(encoding='utf-8')
+ catalog=(REPO/'core/src/main/java/gregtech/content/registry/GTStorageMetals.java').read_text(encoding='utf-8')
  suffixes=re.findall(r'new Spec\("([^"]+)"',catalog)
  metalsets=[(pos,a) for pos,a in calls(mte,'metalset') if len(a)==10 and norm(a[5]).startswith(('MT.','ANY.'))]
  assert len(metalsets)==len(suffixes)==60
@@ -132,8 +132,8 @@ package gregtech.content.machine;
 
 import gregtech.api.material.*;
 import gregtech.internal.material.*;
-import gregtech.data.ImportedMaterialData;
-import gregtech.data.SourceBlockProperties;
+import gregtech.content.data.ImportedMaterialData;
+import gregtech.content.data.SourceBlockProperties;
 import java.util.*;
 
 /** Original storage recipes, source IDs and explicit block-group/metadata choices. */

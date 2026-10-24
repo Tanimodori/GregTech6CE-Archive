@@ -22,19 +22,19 @@ FIELD = """    // N12: Misc placeables
 NEW_FIELD = """    // N12: Misc placeables
     public static RegistryObject<Block> LOOT_CRATE;
     /** GT6's book shelf (MultiTileEntityBookShelf, LoaderBookList). */
-    public static RegistryObject<gregtech.block.BookShelfBlock> BOOKSHELF;"""
+    public static RegistryObject<gregtech.content.block.BookShelfBlock> BOOKSHELF;"""
 
-REGISTER_ANCHOR = """        LOOT_CRATE = reg("loot_crate", () -> new gregtech.block.LootCrateBlock(
+REGISTER_ANCHOR = """        LOOT_CRATE = reg("loot_crate", () -> new gregtech.content.block.LootCrateBlock(
                 props(MapColor.WOOD, 4f).sound(SoundType.WOOD)));"""
 NEW_REGISTER = REGISTER_ANCHOR + """
-        BOOKSHELF = reg("bookshelf", () -> new gregtech.block.BookShelfBlock(
+        BOOKSHELF = reg("bookshelf", () -> new gregtech.content.block.BookShelfBlock(
                 props(MapColor.WOOD, 1.5f).sound(SoundType.WOOD)));"""
 
 BE_ANCHOR = """    /** GT6's drying construction foam ({@code MultiTileEntityCFoam}). */"""
 NEW_BE = """    /** GT6's book shelf (MultiTileEntityBookShelf): eight slots of books. */
-    public static final RegistryObject<BlockEntityType<gregtech.blockentity.inventory.BookShelfBlockEntity>> BOOKSHELF =
+    public static final RegistryObject<BlockEntityType<gregtech.content.blockentity.inventory.BookShelfBlockEntity>> BOOKSHELF =
             BLOCK_ENTITY_TYPES.register("bookshelf", () ->
-                    BlockEntityType.Builder.of(gregtech.blockentity.inventory.BookShelfBlockEntity::new,
+                    BlockEntityType.Builder.of(gregtech.content.blockentity.inventory.BookShelfBlockEntity::new,
                             GTDecorBlocks.BOOKSHELF.get()).build(null));
 
 """ + BE_ANCHOR

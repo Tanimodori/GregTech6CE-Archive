@@ -1,9 +1,9 @@
 import gregtech.internal.material.GTMaterial;
 import gregtech.internal.material.GTMaterialRegistry;
 import gregtech.internal.mod.ModData;
-import gregtech.data.SourceBlockProperties;
-import gregtech.data.FluidCatalog;
-import gregtech.data.generated.GT6Materials;
+import gregtech.content.data.SourceBlockProperties;
+import gregtech.content.data.FluidCatalog;
+import gregtech.content.data.generated.GT6Materials;
 import gregtech.content.fluid.FluidDefinitions;
 import gregtech.content.machine.BasicMachineCatalog;
 import java.util.Locale;
@@ -26,7 +26,7 @@ class LanguageIdentities {
         }
         for (var prefix : gregtech.internal.prefix.BlockPrefixRegistry.all())
             prefixTemplate("block.gt6ce." + prefix.getRegistryName(), prefix.getName());
-        for (var field : gregtech.data.ImportedMaterialData.class.getFields()) {
+        for (var field : gregtech.content.data.ImportedMaterialData.class.getFields()) {
             if (field.getType() != GTMaterial.class) continue;
             var material = (GTMaterial) field.get(null);
             row("@symbol.MT." + field.getName(), material.getName(), "");
@@ -70,10 +70,10 @@ class LanguageIdentities {
         String[] rockOres = {"anthracite", "lignite", "salt", "rocksalt", "bauxite", "oil", "gypsum", "milkyquartz", "netherquartz"};
         for (int i = 0; i < rockOres.length; i++)
             row("block.gt6ce.block_ore_" + rockOres[i], "gt.block.rockores." + i, "");
-        var ores = gregtech.block.SpecialOreDefinitions.vanilla();
+        var ores = gregtech.content.block.SpecialOreDefinitions.vanilla();
         for (int i = 0; i < ores.size(); i++)
             row("block.gt6ce.block_" + ores.get(i).icon(), "gt.block.vanillaores.a." + i, "");
-        var icons = gregtech.block.SpecialOreDefinitions.ORDERED_ICONS;
+        var icons = gregtech.content.block.SpecialOreDefinitions.ORDERED_ICONS;
         for (int i = 0; i < 12; i++)
             row("block.gt6ce." + icons.get(i), "gt.block.crystalores." + i, "");
         String[] laserTiers = {"lv", "mv", "hv", "ev", "iv"};
@@ -113,8 +113,8 @@ class LanguageIdentities {
             for (String variant : new String[]{"", "booster", "detector"})
                 row("block.gt6ce.track_" + (variant.isEmpty() ? "" : variant + "_") + p.slug(),
                         "gt.block.rail." + (variant.isEmpty() ? "" : variant + ".") + p.slug(), "");
-        for (var stone : gregtech.block.stone.StoneType.values())
-            for (var variant : gregtech.block.stone.StoneVariant.values()) {
+        for (var stone : gregtech.content.block.stone.StoneType.values())
+            for (var variant : gregtech.content.block.stone.StoneVariant.values()) {
                 String key = "block.gt6ce." + stone.registryId() + "_" + variant.registrySuffix();
                 row(key, stone.textureFolder() + "." + variant.meta(), "");
                 row(key + "_slab", stone.textureFolder() + ".slab.0." + variant.meta(), "");
@@ -123,7 +123,7 @@ class LanguageIdentities {
         for (var berry : gregtech.content.plant.BerryBushCatalog.worldgenTypes())
             row("block.gt6ce." + gregtech.content.plant.BerryBushCatalog.blockPath(berry.id()),
                     "gt.multitileentity.32759", "");
-        var colors = gregtech.worldgen.SurfaceFloraRules.GLOWTUS_COLOURS;
+        var colors = gregtech.content.worldgen.SurfaceFloraRules.GLOWTUS_COLOURS;
         for (int i = 0; i < colors.size(); i++)
             row("block.gt6ce.glowtus_" + colors.get(i), "gt.block.lilypad.glowtus." + i, "");
         for (var p : gregtech.content.logistics.LongDistanceCatalog.ALL) {
@@ -198,7 +198,7 @@ class LanguageIdentities {
             row("block.gt6ce.bale_" + grassBales[i], "gt.block.bale.grass." + i, "");
             row("block.gt6ce.bale_" + cropBales[i], "gt.block.bale.crop." + i, "");
         }
-        var sands = gregtech.block.BlackSandDefinitions.IDS;
+        var sands = gregtech.content.block.BlackSandDefinitions.IDS;
         for (int i = 0; i < sands.size(); i++)
             row("block.gt6ce." + sands.get(i), "gt.block.sands." + i, "");
         for (String material : new String[]{"brass", "steel", "tungsten_steel"})
@@ -300,8 +300,8 @@ class LanguageIdentities {
         row("block.gt6ce.loot_crate", "gt.multitileentity.32110", "");
         for (var color : colors)
             row("block.gt6ce.bumble_hive_" + color, "gt.multitileentity.32755", "");
-        for (var spring : gregtech.worldgen.FluidSpringRules.SPRINGS)
-            row("block.gt6ce." + gregtech.worldgen.FluidSpringRules.blockPath(spring),
+        for (var spring : gregtech.content.worldgen.FluidSpringRules.SPRINGS)
+            row("block.gt6ce." + gregtech.content.worldgen.FluidSpringRules.blockPath(spring),
                     "gt.multitileentity.32763", "");
         row("block.gt6ce.bottle_crate", "gt.multitileentity.8762", "");
         // Every original plank index uses the same generic name. Modern woods

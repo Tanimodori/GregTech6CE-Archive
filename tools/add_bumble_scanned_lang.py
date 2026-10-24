@@ -11,7 +11,7 @@ can never contradict `item.gt6ce.<living id>`.
 Keys are inserted at their sorted position and the file's own line endings are preserved, so a run
 touches nothing but the new lines and a second run is a no-op.
 
-Inputs : src/main/java/gregtech/registry/GTMultiItemsGen.java  (the item ids + English)
+Inputs : src/main/java/gregtech/content/registry/GTMultiItemsGen.java  (the item ids + English)
          src/main/resources/assets/gt6ce/lang/{en_us,zh_cn}.json
 Output : same two language files, +320 keys each
 """
@@ -32,7 +32,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LANG = native_path(ROOT / "src/main/resources/assets/gt6ce/lang")
-ITEMS = native_path(ROOT / "src/main/java/gregtech/registry/GTMultiItemsGen.java")
+ITEMS = native_path(ROOT / "src/main/java/gregtech/content/registry/GTMultiItemsGen.java")
 
 # (scanned suffix, the living suffix it is written from) - GT6's bumbleScan adds 5 to the type.
 VARIANTS = [("scanned_drone", "drone"), ("scanned_princess", "princess"),

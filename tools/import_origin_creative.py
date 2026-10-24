@@ -55,7 +55,7 @@ for key in lang:
         bound[key.split('.',2)[2]] = ('nature_foods', 12000)
 
 # Original independent MultiItem pages, retaining their registration order.
-gen = (ROOT/'core/src/main/java/gregtech/registry/GTMultiItemsGen.java').read_text(encoding='utf-8')
+gen = (ROOT/'core/src/main/java/gregtech/content/registry/GTMultiItemsGen.java').read_text(encoding='utf-8')
 for order,(item,name,cat,flag) in enumerate(re.findall(r'"([^"]+)", "([^"]+)", "([^"]+)", "([^"]*)"',gen)):
     bound[item] = ({'randomtools':'equipment','bottles':'bottles','food':'nature_foods','bumbles':'bumblebees'}.get(cat,'equipment'),order)
 

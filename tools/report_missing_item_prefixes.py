@@ -21,8 +21,8 @@ import json
 import pathlib
 import re
 
-PREFIX = native_path(pathlib.Path("src/main/java/gregtech/data/MaterialPrefix.java"))
-REGISTRY = native_path(pathlib.Path("src/main/java/gregtech/data/MaterialPrefixes.java"))
+PREFIX = native_path(pathlib.Path("src/main/java/gregtech/content/data/MaterialPrefix.java"))
+REGISTRY = native_path(pathlib.Path("src/main/java/gregtech/content/data/MaterialPrefixes.java"))
 COMPARISON = pathlib.Path("docs/prefix-condition-comparison.json")
 
 FAMILIES = [

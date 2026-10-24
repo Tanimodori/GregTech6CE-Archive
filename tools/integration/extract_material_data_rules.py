@@ -150,12 +150,12 @@ def main():
     for i,name in enumerate(['','gem','dust','ingot','plate','plateGem']):
         ids = [str(k) for k,row in sorted(rows.items()) if row['priority']==i]
         if i and ids: priority_cases.append('            case '+','.join(ids)+' -> MaterialPrefix.'+name+';')
-    code = '''package gregtech.data.generated;
+    code = '''package gregtech.content.data.generated;
 
 import gregtech.internal.material.GTMaterial;
 import gregtech.internal.material.GTMaterialRegistry;
 import gregtech.internal.material.MaterialProperty;
-import gregtech.data.MaterialPrefix;
+import gregtech.content.data.MaterialPrefix;
 import java.util.Set;
 
 /** Generated from Gregorius Techneticies' LGPL-3.0-or-later MT/OP facts.
@@ -183,7 +183,7 @@ public final class MaterialDataFacts {
     }
 }
 '''
-    target = ns.repo/'core/src/main/java/gregtech/data/generated/MaterialDataFacts.java'
+    target = ns.repo/'core/src/main/java/gregtech/content/data/generated/MaterialDataFacts.java'
     target.write_text(code,encoding='utf-8')
     evidence = {'generator':'tools/integration/extract_material_data_rules.py','materials':list(rows.values()),
                 'scannable_prefixes':prefixes,'sources':{str(root/name):hashlib.sha256((root/name).read_bytes()).hexdigest()

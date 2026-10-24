@@ -1,0 +1,105 @@
+{
+  "status": "passed",
+  "scope": "package namespace and SDK/internal/content boundaries; no gameplay or save migration claim",
+  "baseline": "d116aec50bc72a467dea42b7afcf95275668e849",
+  "worktree": "C:/Dev/GregTech6-package-boundary",
+  "branch": "test",
+  "build": {
+    "duration": "14m38s",
+    "tasks": 70,
+    "offline": true,
+    "local_emi_cache": true,
+    "core_api_classes": 110,
+    "native_sdk_classes": 156
+  },
+  "static": {
+    "checkedSources": 1998,
+    "packageMismatch": [],
+    "changedGameResources": []
+  },
+  "lexical_comparison": {
+    "baseline": "d116aec50bc72a467dea42b7afcf95275668e849",
+    "checkedJavaFiles": 1766,
+    "unexpected": []
+  },
+  "artifact_boundaries": [
+    {
+      "path": "multiversion\\versions\\1.20.1-forge\\build\\addon-sdk\\gt6ce-addon-sdk-1.20.1-forge-0.0.0-javadoc.jar",
+      "kind": "javadoc",
+      "entries": 164,
+      "sha256": "3f8168f4948a5b835a79c69e4096027b16da6149d15a1b5f8cb8a5e50fee96c6"
+    },
+    {
+      "path": "multiversion\\versions\\1.20.1-forge\\build\\addon-sdk\\gt6ce-addon-sdk-1.20.1-forge-0.0.0-sources.jar",
+      "kind": "sources",
+      "entries": 103,
+      "sha256": "08eedc0149bde881788df7e84a1d8e82a4454cdf0c699137668b2508af0cc58c"
+    },
+    {
+      "path": "multiversion\\versions\\1.20.1-forge\\build\\addon-sdk\\gt6ce-addon-sdk-1.20.1-forge-0.0.0.jar",
+      "kind": "binary",
+      "entries": 156,
+      "sha256": "7aa17eca24daa61193df6be8129f143baea01526c36eda52fd5df94cc04488a7"
+    },
+    {
+      "path": "multiversion\\versions\\1.20.1-forge\\build\\libs\\gt6ce-1.20.1-forge-0.0.0.jar",
+      "kind": "mod",
+      "classes": 2894,
+      "stale": []
+    },
+    {
+      "path": "multiversion\\versions\\1.21.1-neoforge\\build\\addon-sdk\\gt6ce-addon-sdk-1.21.1-neoforge-0.0.0-javadoc.jar",
+      "kind": "javadoc",
+      "entries": 164,
+      "sha256": "35917821d72333f5d1789917df8140e92fc090660d4c3b5c2244037867f70822"
+    },
+    {
+      "path": "multiversion\\versions\\1.21.1-neoforge\\build\\addon-sdk\\gt6ce-addon-sdk-1.21.1-neoforge-0.0.0-sources.jar",
+      "kind": "sources",
+      "entries": 103,
+      "sha256": "58a7273eadd0192d005949680aeebdf694ae16c8fe38d9eea8ae845f5871090b"
+    },
+    {
+      "path": "multiversion\\versions\\1.21.1-neoforge\\build\\addon-sdk\\gt6ce-addon-sdk-1.21.1-neoforge-0.0.0.jar",
+      "kind": "binary",
+      "entries": 156,
+      "sha256": "0dbde31c4d9b5ba08f772dbb6c1887de694f7e90c2b71c0ced023a4e93faa2e9"
+    },
+    {
+      "path": "multiversion\\versions\\1.21.1-neoforge\\build\\libs\\gt6ce-neoforge-1.21.1-0.0.0.jar",
+      "kind": "mod",
+      "classes": 2987,
+      "stale": []
+    }
+  ],
+  "shared_classes": 1046,
+  "platforms": {
+    "forge": {
+      "sha256": "ff68f1a45491cde6046a9fe0ff6269475c77d7acf4ea2c82eb2c55672bf2305b",
+      "bytes": 42089489,
+      "zip_entries": 85879,
+      "current_platform_classes_checked": 1848,
+      "zip_crc_checked": true
+    },
+    "neoforge": {
+      "sha256": "8fe43a5cd230385c1d79f85b32559c76fa9f03ef31ce44609cdea594744ef78e",
+      "bytes": 41966879,
+      "zip_entries": 85204,
+      "current_platform_classes_checked": 1941,
+      "zip_crc_checked": true
+    }
+  },
+  "contracts": {
+    "core": 8169,
+    "machine_service": 8,
+    "material_service": 29,
+    "api_version": 86,
+    "structure_overlay": 42,
+    "lifecycle": 4,
+    "recipe_overlay": 54
+  },
+  "source_policy_java_files": 3171,
+  "stonecutter_failures": 0,
+  "gameplay_tested": false,
+  "old_addon_binary_compatibility": false
+}

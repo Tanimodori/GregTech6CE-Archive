@@ -4,7 +4,7 @@ import gregtech.internal.material.GTMaterialRegistry;
 import gregtech.internal.mod.ModData;
 import gregtech.content.energy.EnergyNodeDefinitions;
 import gregtech.content.energy.TransformerControlState;
-import gregtech.data.GregTechTags;
+import gregtech.content.data.GregTechTags;
 
 /** Core observations only; native transfer, world ticking and NBT are not instantiated. */
 class TransformerAudit {

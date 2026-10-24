@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT.parent / "gregtech6-master/gregtech6-master/src/main/java/gregapi/data/MT.java"
-OUT = native_path(ROOT / "src/main/java/gregtech/data/generated")
+OUT = native_path(ROOT / "src/main/java/gregtech/content/data/generated")
 MODELS = native_path(ROOT / "src/main/resources/assets/gt6ce/models/item/material")
 TEXTURES = native_path(ROOT / "src/main/resources/assets/gt6ce/textures/item/material_icons")
 PREFIXES = ("dust", "ingot", "nugget", "plate", "oreraw", "gem")
@@ -148,7 +148,7 @@ EXTRA_ENTRIES = {
 # Ore-processing chained calls carried over from MT.java (see GTMaterial counterparts).
 ORE_PROC_METHODS = ("ores", "setSmelting", "setCrushing", "setOreMultiplier")
 
-# U-fraction constants available in the port's gregtech.data.CS.
+# U-fraction constants available in the port's gregtech.content.data.CS.
 U_CONSTANTS = {1: "CS.U", 2: "CS.U2", 3: "CS.U3", 4: "CS.U4", 9: "CS.U9",
                16: "CS.U16", 32: "CS.U32", 64: "CS.U64", 72: "CS.U72"}
 
@@ -1105,15 +1105,15 @@ def generate_java(source: str, order: list[str], materials: dict[str, tuple[str,
     print(f"Carried over {len(ore_proc)} ore-processing calls ({_skipped} skipped)")
 
     lines = [
-        "package gregtech.data.generated;",
+        "package gregtech.content.data.generated;",
         "",
         "import gregtech.internal.material.GTMaterial;",
         "import gregtech.internal.material.AtomicProperties;",
         "import gregtech.internal.material.MaterialProperty;",
         "import gregtech.internal.material.MaterialTextureSet;",
-        "import gregtech.data.CS;",
+        "import gregtech.content.data.CS;",
         "",
-        "import static gregtech.data.ImportedMaterialData.*;",
+        "import static gregtech.content.data.ImportedMaterialData.*;",
         "",
         "/** Auto-transpiled from GregTech 6 {@code gregapi.data.MT}. Do not edit by hand. */",
         "public final class GT6Materials {",
@@ -1164,10 +1164,10 @@ def split_ore_processing(java: str) -> tuple[str, str]:
     start = java.index(signature) + len(signature)
     end = java.index("\n    }", start)
     body = java[start:end]
-    processing = """package gregtech.data.generated;
+    processing = """package gregtech.content.data.generated;
 import gregtech.internal.material.MaterialProperty;
-import gregtech.data.CS;
-import static gregtech.data.generated.GT6Materials.*;
+import gregtech.content.data.CS;
+import static gregtech.content.data.generated.GT6Materials.*;
 
 /** Generated ore processing links. Edit tools/transpile_gt6_materials.py, not this file. */
 public final class MaterialOreProcessing {

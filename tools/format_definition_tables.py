@@ -158,16 +158,16 @@ def align_java_tables(source, *, material_colors=False):
 def definition_paths():
     paths = set((JAVA / 'content/material/generated').glob('*.java'))
     paths.update(JAVA / path for path in (
-        'content/material/Materials.java', 'data/generated/GT6Materials.java',
-        'content/material/ParticleMaterials.java', 'data/ImportedMaterialData.java',
-        'data/BasicMachineOriginalParams.java', 'data/FluidCatalog.java',
+        'content/material/Materials.java', 'content/data/generated/GT6Materials.java',
+        'content/material/ParticleMaterials.java', 'content/data/ImportedMaterialData.java',
+        'content/data/BasicMachineOriginalParams.java', 'content/data/FluidCatalog.java',
         'content/multiblock/OriginalGeneratorParameters.java',
         'content/multiblock/OriginalLargeBoilerParameters.java',
         'content/multiblock/OriginalLargeCrucibleParameters.java',
         'content/multiblock/SharedLargeMachineParts.java',
         'content/multiblock/TankValveParameters.java',
-        'registry/GTStorageMetals.java',
-        'worldgen/GTBedrockOres.java', 'worldgen/GTOreVeins.java',
+        'content/registry/GTStorageMetals.java',
+        'content/worldgen/GTBedrockOres.java', 'content/worldgen/GTOreVeins.java',
         'content/bumble/GTBumbleSpecies.java',
         'content/bumble/BumbliarySlotLayouts.java',
         'content/food/BottleFillingRows.java',

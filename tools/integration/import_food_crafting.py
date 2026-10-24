@@ -22,7 +22,7 @@ def calls(raw,pattern):
   yield m,raw[start:end+1]
 aliases=json.loads((ROOT/'tools/localization/aliases.json').read_text(encoding='utf-8'))
 identities={v:k.removeprefix('item.gt6ce.') for k,v in aliases.items() if re.fullmatch(r'item\.gt6ce\.[a-z0-9_]+',k)}
-foods=ROOT/'core/src/main/java/gregtech/data/generated/GTFoodItemsGen.java'
+foods=ROOT/'core/src/main/java/gregtech/content/data/generated/GTFoodItemsGen.java'
 foodmeta={int(n):id for id,n in re.findall(r'new FoodNutritionRows.Entry\("([^"]+)",\s*"[^"]*",\s*(\d+)',foods.read_text(encoding='utf-8'))}
 il={};tags=collections.defaultdict(set);sources={}
 for family in ['Food','Bottles']:

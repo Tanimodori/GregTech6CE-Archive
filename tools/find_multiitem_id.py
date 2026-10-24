@@ -16,7 +16,7 @@ import pathlib
 import re
 import sys
 
-GEN = native_path(pathlib.Path("src/main/java/gregtech/registry/GTMultiItemsGen.java"))
+GEN = native_path(pathlib.Path("src/main/java/gregtech/content/registry/GTMultiItemsGen.java"))
 
 
 def main() -> None:

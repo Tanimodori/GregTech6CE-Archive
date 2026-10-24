@@ -20,7 +20,7 @@ import collections
 import pathlib
 import re
 
-FORMS = native_path(pathlib.Path("src/main/java/gregtech/data/generated/MaterialForms.java"))
+FORMS = native_path(pathlib.Path("src/main/java/gregtech/content/data/generated/MaterialForms.java"))
 ROW = re.compile(r'^\s+"[^"|]+\|([A-Z_,]*)"', re.M)
 
 

@@ -19,7 +19,7 @@ GT6_MATERIALS = (
     Path(__file__).resolve().parents[1]
     / "tools/generated/materials-source.java.txt"
 )
-OUT = native_path(Path(__file__).resolve().parents[1] / "src/main/java/gregtech/data/MaterialGroups.java")
+OUT = native_path(Path(__file__).resolve().parents[1] / "src/main/java/gregtech/content/data/MaterialGroups.java")
 
 ANY_DECL_RE = re.compile(r"(\w+)\s*=\s*any\(\"((?:\\.|[^\"\\])*)\"\s*\)")
 LOCAL_RE = re.compile(r'\.setLocal\("((?:\\.|[^"\\])*)"\)')
@@ -226,13 +226,13 @@ def main() -> None:
         "import gregtech.internal.material.GTMaterial;\n"
         "import gregtech.internal.material.GTMaterialRegistry;\n"
         "import gregtech.internal.material.MaterialProperty;\n"
-        "import gregtech.data.generated.GT6Materials;\n"
+        "import gregtech.content.data.generated.GT6Materials;\n"
     )
     if needs_mt:
-        imports += "import gregtech.data.ImportedMaterialData;\n"
+        imports += "import gregtech.content.data.ImportedMaterialData;\n"
 
     java = (
-        "package gregtech.data;\n\n"
+        "package gregtech.content.data;\n\n"
         + imports
         + "\n"
         "/**\n"

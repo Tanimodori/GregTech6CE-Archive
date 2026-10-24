@@ -4,7 +4,7 @@ import gregtech.internal.material.GTMaterialRegistry;
 import gregtech.internal.mod.ModData;
 import gregtech.content.energy.GearboxCatalog;
 import gregtech.content.energy.GearboxRotationRules;
-import gregtech.data.GregTechTags;
+import gregtech.content.data.GregTechTags;
 
 /** Core observations; does not instantiate native entities, receivers, controls or rendering. */
 class RotationTransformerAudit {

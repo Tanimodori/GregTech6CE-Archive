@@ -11,7 +11,7 @@ fusion reactor — 8192 TU/t nominal — was clamped to 1..16 TU/t and could nev
 
 Inputs : tools/gt6_basic_machine_recipes.json    (tab "Basic Machines")
          tools/gt6_multiblock_recipes.json       (tab "Multiblock Machines")
-Output : core/src/main/java/gregtech/data/BasicMachineOriginalParams.java
+Output : core/src/main/java/gregtech/content/data/BasicMachineOriginalParams.java
 """
 
 from __future__ import annotations
@@ -24,7 +24,7 @@ import gt6_machine_map as mapping
 from format_definition_tables import align_java_tables
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = mapping.JAVA / "data/BasicMachineOriginalParams.java"
+OUT = mapping.JAVA / "content/data/BasicMachineOriginalParams.java"
 BASIC = Path(__file__).with_name("gt6_basic_machine_recipes.json")
 MULTIBLOCK = Path(__file__).with_name("gt6_multiblock_recipes.json")
 
@@ -84,7 +84,7 @@ def main() -> int:
             continue
         rows.append(format_row(machine, 1, original, params_of(entry)))
 
-    header = '''package gregtech.data;
+    header = '''package gregtech.content.data;
 
 import java.util.List;
 

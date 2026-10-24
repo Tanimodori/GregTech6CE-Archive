@@ -1,5 +1,7 @@
 # 整合状态
 
+2026-10-25 / `test` 分支完成 gregtech 品牌包名、公开 SDK／内部实现／游戏内容三层归属整理。独立目录双版完整打包、SDK 源码与 Javadoc、样例闭包及关键契约通过；gt6ce 资源 ID 和玩法代码保持，未验证游戏或旧存档，未合并 main。见[迁移记录](PACKAGE_BOUNDARY_MIGRATION.md)与[边界说明](JAVA_PACKAGE_BOUNDARIES.md)。
+
 2026-10-24 / 复用大容量存储、电池盒及 IItemEnergy，补齐 13 种物品桶、20 种晶体充能器和 12 种既有 Energium 宝石的充能功能；补配方、分类、提示和模型，修正激光提示、绳卷物品模型及末影垃圾堆染色。双版编译、各三项原生 GameTest 和定向资源检查通过；未客户端视觉或存档重启验收。见[接口复用说明](CRYSTAL_BARREL_COMPLETION.md)。
 
 2026-10-24 / 按 Observable 报告优化机器 tick：锅炉只同步变化的仪表值；机器／燃烧室合并库存通知，能量进度只标记存档；配方使用有界候选缓存、稀疏索引和数量工作区；自动传输短路及邻接能力缓存。双版主代码编译、Forge／NeoForge 各七项集中 GameTest 通过，产汽／加工／传输频率与安全阈值保持。尚无用户原产线优化后采样，不报提速比例；见[说明与边界](MACHINE_TICK_OPTIMIZATION.md)。

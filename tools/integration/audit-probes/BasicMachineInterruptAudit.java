@@ -1,8 +1,8 @@
-import gregtech.api.machine.BasicMachineEnergy;
+import gregtech.internal.machine.BasicMachineEnergy;
 import gregtech.internal.machine.PistonEngineState;
 import gregtech.content.machine.OriginalBasicMachineRules;
 import gregtech.content.multiblock.LargeMachineProcessingRules;
-import gregtech.data.BasicMachineOriginalParams;
+import gregtech.content.data.BasicMachineOriginalParams;
 import java.util.TreeSet;
 
 /** Core observations only: no native block, input gate, controller tick or saved world is run. */

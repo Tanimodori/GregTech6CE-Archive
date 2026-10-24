@@ -14,7 +14,7 @@ parser.add_argument('--check',action='store_true')
 args=parser.parse_args()
 from extract_gt6_block_recipes import add_calls,split_args
 source=(args.source / 'gregtech/loaders/b/Loader_MultiTileEntities.java').read_text(encoding='utf-8')
-props=(ROOT / 'core/src/main/java/gregtech/data/SourceBlockProperties.java').read_text(encoding='utf-8')
+props=(ROOT / 'core/src/main/java/gregtech/content/data/SourceBlockProperties.java').read_text(encoding='utf-8')
 ids={int(n):(p,m) for p,n,m in re.findall(r'BLOCKS.put\("([^"]+)", new Params\((\d+),"[^"]+",(ImportedMaterialData\.[\w.]+)',props)}
 smelt=(ROOT / 'core/src/main/java/gregtech/internal/machine/OriginalSmelteryDefinitions.java').read_text(encoding='utf-8')
 ids.update({int(n):(p,m) for p,n,m in re.findall(r'add\("([^"]+)", (\d+), (ImportedMaterialData\.[\w.]+)',smelt)})
@@ -32,7 +32,7 @@ for source_id,path,material in [
    ['steel','aluminium','titanium','tungsten'], ['Bronze','Steel','Ti','TungstenSteel']))],
  *[(15010+i,'auto_igniter_'+name,mat) for i,(name,mat) in enumerate(zip(
    ['steel','aluminium','stainless','titanium','tungsten','ultimet'], ['TinAlloy','SteelGalvanized','Al','StainlessSteel','Cr','Ti']))]]:
- ids[source_id]=(path,'gregtech.data.generated.GT6Materials.Woods.Wood' if material=='Wood' else 'ImportedMaterialData.'+material)
+ ids[source_id]=(path,'gregtech.content.data.generated.GT6Materials.Woods.Wood' if material=='Wood' else 'ImportedMaterialData.'+material)
 extra_ids={p for n,(p,m) in ids.items() if n in {32711,32701,32065,32704,32703,32702,32709,32737,32758,31019,31015,10050,10051}}
 wanted=lambda p:p in extra_ids or p.startswith(('mold_','crucible_crossing_','crucible_faucet_','burning_box_gas_','spike_','laser_absorber_','auto_hammer_','auto_igniter_')) or p in {'crank','storage_quadcore_processor_unit','bedrock_mining_drill_head','lightning_rod','coke_oven_wall','tank_plastic'}
 tools={'h':'hammer','w':'wrench','y':'chisel','s':'saw','f':'file','x':'wire_cutter','d':'screwdriver','k':'knife'}
@@ -102,7 +102,7 @@ for material in ['Iron','Gold','Copper','Tin','Bronze','Brass','Silver','Platinu
 for size,form in [('small','Double'),('medium','Triple'),('large','Quadruple')]:
  rows.append(f'        new Row("press_bullet_casing_shape_{size}", 1, gregtech.content.material.Materials.Steel, "TPT|dyh|SPS", Map.of(\'T\', "mat:screw", \'P\', "mat:plate{form}", \'S\', "mat:stick", \'d\', "item:gt6ce:tool_screwdriver", \'y\', "item:gt6ce:tool_chisel", \'h\', "item:gt6ce:tool_hammer"))')
 out='''/* Original GT6 Loader_MultiTileEntities and MultiItemRandomTools; LGPL-3.0-or-later. */
-package gregtech.data;
+package gregtech.content.data;
 import gregtech.internal.material.GTMaterial;
 import java.util.List;
 import java.util.Map;
@@ -114,7 +114,7 @@ public final class OriginalSurvivalRecipes {
     }
     public static final List<Row> ROWS = List.of(
 '''+',\n'.join(rows)+'\n    );\n}\n'
-destination=ROOT / 'core/src/main/java/gregtech/data/OriginalSurvivalRecipes.java'
+destination=ROOT / 'core/src/main/java/gregtech/content/data/OriginalSurvivalRecipes.java'
 if missing:
  raise ValueError(f'Unresolved original ingredients: {missing}')
 if args.check:

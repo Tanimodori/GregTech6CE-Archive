@@ -1,12 +1,12 @@
-package gregtech.data.generated;
+package gregtech.content.data.generated;
 
 import gregtech.internal.material.GTMaterial;
 import gregtech.internal.material.AtomicProperties;
 import gregtech.internal.material.MaterialProperty;
 import gregtech.internal.material.MaterialTextureSet;
-import gregtech.data.CS;
+import gregtech.content.data.CS;
 
-import static gregtech.data.ImportedMaterialData.*;
+import static gregtech.content.data.ImportedMaterialData.*;
 
 /** Auto-transpiled from GregTech 6 {@code gregapi.data.MT}. Do not edit by hand. */
 public final class GT6Materials {
