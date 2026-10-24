@@ -13,7 +13,7 @@ unit for all seven; `null` as the target means "itself" as well (`setBending` et
 and an amount of 0 disables the process ("nothing" on the page).
 
 Inputs : gregtech6-master .../gregapi/data/MT.java
-Output : core/src/main/java/com/gregtech/gregtech/data/generated/MaterialProcessingTargets.java
+Output : core/src/main/java/gregtech/data/generated/MaterialProcessingTargets.java
 
 Usage: python tools/extract_gt6_processing_targets.py --source <MT.java> --check
 This legacy extraction only records explicit setters. Copied/factory-inherited
@@ -30,7 +30,7 @@ import sys
 from generator_output import write_or_check
 
 ROOT = Path(__file__).resolve().parents[1]
-TARGET = ROOT / "core/src/main/java/com/gregtech/gregtech/data/generated/MaterialProcessingTargets.java"
+TARGET = ROOT / "core/src/main/java/gregtech/data/generated/MaterialProcessingTargets.java"
 
 KINDS = ["Solidifying", "Bending", "Compressing", "Cutting", "Forging", "Smashing", "Working"]
 
@@ -116,7 +116,7 @@ def main() -> int:
     print("owners: %s" % ", ".join(owners))
 
     lines = [
-        "package com.gregtech.gregtech.data.generated;",
+        "package gregtech.data.generated;",
         "",
         "import java.util.LinkedHashMap;",
         "import java.util.Map;",
@@ -159,9 +159,9 @@ def main() -> int:
         "    static {",
         "        for (String row : ROWS) {",
         "            String[] parts = row.split(\"\\\\|\", -1);",
-        "            String owner = com.gregtech.gregtech.content.recipe.generated.GTMaterialFields.materialOf(parts[0]);",
+        "            String owner = gregtech.content.recipe.generated.GTMaterialFields.materialOf(parts[0]);",
         "            if (owner == null) continue;   // a GT6 material the port does not register",
-        "            BY_MATERIAL.put(com.gregtech.gregtech.api.material.GTMaterial.sanitize(owner)",
+        "            BY_MATERIAL.put(gregtech.api.material.GTMaterial.sanitize(owner)",
         "                    + \"|\" + parts[1], new String[]{parts[2], parts[3]});",
         "        }",
         "    }",
@@ -171,7 +171,7 @@ def main() -> int:
         "     * target field meaning the material itself, or null when GT6 only has the default there.",
         "     */",
         "    public static String[] of(String materialName, String kind) {",
-        "        return BY_MATERIAL.get(com.gregtech.gregtech.api.material.GTMaterial.sanitize(materialName)",
+        "        return BY_MATERIAL.get(gregtech.api.material.GTMaterial.sanitize(materialName)",
         "                + \"|\" + kind);",
         "    }",
         "",

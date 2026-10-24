@@ -16,10 +16,10 @@ def render(profile):
   if row['id']<=0 or not row['evidence']:raise ValueError('Identity and evidence required')
   if row.get('proof_status','').startswith('candidate'):raise ValueError('Unreviewed candidate cannot be promoted')
  entries='\n'.join(f'        new Entry({r["id"]}, {json.dumps(r["canonical_name"])}, Rule.{r["rule"]}, Decision.{r["decision"]}),' for r in sorted(rows,key=lambda r:(r['rule'],r['id'])))
- return '''package com.gregtech.gregtech.content.recipe;
-import com.gregtech.gregtech.api.material.GTMaterial;
-import com.gregtech.gregtech.api.material.GTMaterialRegistry;
-import com.gregtech.gregtech.api.addon.AddonMaterials;
+ return '''package gregtech.content.recipe;
+import gregtech.api.material.GTMaterial;
+import gregtech.api.material.GTMaterialRegistry;
+import gregtech.api.addon.AddonMaterials;
 /** Generated from reviewed-source-policy.json. Incomplete by design; absent is UNKNOWN. */
 public final class ReviewedOreSourceProfile {
     public enum Decision { YES, NO, UNKNOWN;
@@ -44,7 +44,7 @@ public final class ReviewedOreSourceProfile {
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--profile',type=Path,default=Path(__file__).with_name('data')/'reviewed-source-policy.json')
- p.add_argument('--output',type=Path,default=Path('core/src/main/java/com/gregtech/gregtech/content/recipe/ReviewedOreSourceProfile.java'))
+ p.add_argument('--output',type=Path,default=Path('core/src/main/java/gregtech/content/recipe/ReviewedOreSourceProfile.java'))
  p.add_argument('--verify-source-root',type=Path);p.add_argument('--check',action='store_true');a=p.parse_args()
  profile=json.loads(a.profile.read_text())
  if a.verify_source_root:

@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools/integration'))
 from check_relay_sharing import project
 
-JADE = ROOT / 'multiversion/src/main/java/com/gregtech/gregtech/integration/jade'
+JADE = ROOT / 'multiversion/src/main/java/gregtech/integration/jade'
 
 
 class JadeDynamicLocalization(unittest.TestCase):
@@ -81,7 +81,7 @@ class JadeDynamicLocalization(unittest.TestCase):
             self.assertNotIn('amount * 100 / cap', source)
 
     def test_shipped_machine_block_keys_and_mold_forms_are_translated(self):
-        catalog = (ROOT / 'core/src/main/java/com/gregtech/gregtech/content/machine/BasicMachineCatalog.java').read_text()
+        catalog = (ROOT / 'core/src/main/java/gregtech/content/machine/BasicMachineCatalog.java').read_text()
         names = set(re.findall(r'new MachineDef\("([^"]+)"', catalog))
         ids = set()
         for base in (ROOT / 'core/src/main/resources', ROOT / 'multiversion/src/main/resources',
@@ -90,7 +90,7 @@ class JadeDynamicLocalization(unittest.TestCase):
             ids.update(p.stem for p in (base / 'assets/gt6ce/blockstates').glob('*.json')
                        if p.stem.startswith('engine_') or any(p.stem.startswith(n + '_') for n in names))
         self.assertGreater(len(ids), 250)
-        shapes = (ROOT / 'core/src/main/java/com/gregtech/gregtech/api/machine/crucible/MoldShapes.java').read_text()
+        shapes = (ROOT / 'core/src/main/java/gregtech/api/machine/crucible/MoldShapes.java').read_text()
         prefixes = set(re.findall(r'MaterialPrefix\.(\w+)', shapes))
         forms = {'block_solid'} | {re.sub(r'[A-Z]', lambda m: '_' + m[0].lower(), p) for p in prefixes if p != 'billet'}
         keys = {'block.gt6ce.' + i for i in ids} | {'itemGroup.gt6ce.' + form for form in forms}

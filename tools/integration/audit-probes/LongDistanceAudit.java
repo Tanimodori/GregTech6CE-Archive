@@ -1,8 +1,8 @@
-package com.gregtech.gregtech.core;
+package gregtech.core;
 
-import com.gregtech.gregtech.content.logistics.LongDistanceCatalog;
-import com.gregtech.gregtech.content.logistics.LongDistanceLink;
-import com.gregtech.gregtech.content.logistics.LongDistanceRules;
+import gregtech.content.logistics.LongDistanceCatalog;
+import gregtech.content.logistics.LongDistanceLink;
+import gregtech.content.logistics.LongDistanceRules;
 
 /** Pure core observations. Restored link ownership is not a native route-validity test. */
 class LongDistanceAudit {

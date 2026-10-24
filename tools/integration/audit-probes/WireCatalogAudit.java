@@ -1,7 +1,7 @@
-import com.gregtech.gregtech.api.material.GTMaterialRegistry;
-import com.gregtech.gregtech.api.mod.ModData;
-import com.gregtech.gregtech.content.energy.WireCatalog;
-import com.gregtech.gregtech.content.energy.WirePacketRules;
+import gregtech.api.material.GTMaterialRegistry;
+import gregtech.api.mod.ModData;
+import gregtech.content.energy.WireCatalog;
+import gregtech.content.energy.WirePacketRules;
 
 /** Catalog and arithmetic observations only; no native transfer, tick or collision simulation. */
 class WireCatalogAudit {

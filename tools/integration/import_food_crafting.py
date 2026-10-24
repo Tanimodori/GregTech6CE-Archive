@@ -22,7 +22,7 @@ def calls(raw,pattern):
   yield m,raw[start:end+1]
 aliases=json.loads((ROOT/'tools/localization/aliases.json').read_text(encoding='utf-8'))
 identities={v:k.removeprefix('item.gt6ce.') for k,v in aliases.items() if re.fullmatch(r'item\.gt6ce\.[a-z0-9_]+',k)}
-foods=ROOT/'core/src/main/java/com/gregtech/gregtech/data/generated/GTFoodItemsGen.java'
+foods=ROOT/'core/src/main/java/gregtech/data/generated/GTFoodItemsGen.java'
 foodmeta={int(n):id for id,n in re.findall(r'new FoodNutritionRows.Entry\("([^"]+)",\s*"[^"]*",\s*(\d+)',foods.read_text(encoding='utf-8'))}
 il={};tags=collections.defaultdict(set);sources={}
 for family in ['Food','Bottles']:
@@ -99,7 +99,7 @@ for m,call in calls(foodraw,r'CR\.(?:shaped|shapeless)\s*\('):
   rows.append({'file':file,'source_call':call})
  except (ValueError,KeyError) as ex:skipped.append({'call':call,'reason':str(ex)})
 for tag in sorted(usedtags):save(ROOT/f'core/src/main/resources/data/gt6ce/tags/items/food/{tag.lower()}.json',{'replace':False,'values':sorted(tags[tag])})
-catalog=ROOT/'core/src/main/java/com/gregtech/gregtech/content/recipe/EquipmentCraftingCatalog.java';text=catalog.read_text(encoding='utf-8')
+catalog=ROOT/'core/src/main/java/gregtech/content/recipe/EquipmentCraftingCatalog.java';text=catalog.read_text(encoding='utf-8')
 for field,values in [('FILES',files),('TAGS',['gt6ce:food/'+t.lower() for t in sorted(usedtags)])]:
  anchor=f'    public static final java.util.List<String> {field} = java.util.List.of(\n';assert anchor in text
  text=text.replace(anchor,anchor+''.join('            '+json.dumps(v)+',\n' for v in values if '"'+v+'"' not in text))

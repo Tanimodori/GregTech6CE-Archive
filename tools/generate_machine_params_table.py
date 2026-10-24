@@ -11,7 +11,7 @@ fusion reactor — 8192 TU/t nominal — was clamped to 1..16 TU/t and could nev
 
 Inputs : tools/gt6_basic_machine_recipes.json    (tab "Basic Machines")
          tools/gt6_multiblock_recipes.json       (tab "Multiblock Machines")
-Output : core/src/main/java/com/gregtech/gregtech/data/BasicMachineOriginalParams.java
+Output : core/src/main/java/gregtech/data/BasicMachineOriginalParams.java
 """
 
 from __future__ import annotations
@@ -84,7 +84,7 @@ def main() -> int:
             continue
         rows.append(format_row(machine, 1, original, params_of(entry)))
 
-    header = '''package com.gregtech.gregtech.data;
+    header = '''package gregtech.data;
 
 import java.util.List;
 

@@ -1,9 +1,9 @@
-import com.gregtech.gregtech.api.machine.BurningBoxDefinitions;
-import com.gregtech.gregtech.api.machine.BurningBoxFuelRules;
-import com.gregtech.gregtech.api.material.GTMaterialRegistry;
-import com.gregtech.gregtech.api.mod.ModData;
-import com.gregtech.gregtech.content.energy.BoilerCatalog;
-import com.gregtech.gregtech.content.recipe.OriginalFuelRecipeRows;
+import gregtech.api.machine.BurningBoxDefinitions;
+import gregtech.api.machine.BurningBoxFuelRules;
+import gregtech.api.material.GTMaterialRegistry;
+import gregtech.api.mod.ModData;
+import gregtech.content.energy.BoilerCatalog;
+import gregtech.content.recipe.OriginalFuelRecipeRows;
 
 /** Prints maintained core data; does not run a native boiler, burn cycle or world hazard. */
 class BoilerCatalogAudit {

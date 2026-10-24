@@ -20,7 +20,7 @@ class AxleAssets(unittest.TestCase):
   expected=[]
   for row in re.findall(r'\{(AXLE[^{}]+)\}',source):
    expected.append([x.strip().removeprefix('AXLE').removeprefix('_').lower() for x in row.split(',')])
-  port=(native_path(ROOT/'src/main/java/com/gregtech/gregtech/client/AxleBakedModel.java')).read_text(encoding='utf-8').split('private final',1)[0]
+  port=(native_path(ROOT/'src/main/java/gregtech/client/AxleBakedModel.java')).read_text(encoding='utf-8').split('private final',1)[0]
   actual=[re.findall(r'"([a-z]*)"',row) for row in re.findall(r'\{([^{}]+)\}',port) if len(re.findall(r'"([a-z]*)"',row))==3]
   self.assertEqual(18,len(expected));self.assertEqual(expected,actual)
 if __name__=='__main__':unittest.main()

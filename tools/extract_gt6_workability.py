@@ -31,7 +31,7 @@ from generator_output import write_or_check
 from workability_positive_profile import load_positive_profile
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT_JAVA = ROOT / "core/src/main/java/com/gregtech/gregtech/data/generated/MaterialWorkability.java"
+OUT_JAVA = ROOT / "core/src/main/java/gregtech/data/generated/MaterialWorkability.java"
 
 DECL_ENUM = re.compile(r"^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=")
 DECL_STATIC = re.compile(r"OreDictMaterial\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(")
@@ -111,10 +111,10 @@ def main() -> None:
 
     easy = sorted(set(soft) | set(furnace))
     lines = [
-        "package com.gregtech.gregtech.data.generated;",
+        "package gregtech.data.generated;",
         "",
-        "import com.gregtech.gregtech.api.material.GTMaterial;",
-        "import com.gregtech.gregtech.api.material.MaterialProperty;",
+        "import gregtech.api.material.GTMaterial;",
+        "import gregtech.api.material.MaterialProperty;",
         "",
         "import java.util.Set;",
         "",
@@ -149,7 +149,7 @@ def main() -> None:
         "    private static boolean positive(GTMaterial material, Set<String> keys) {",
         "        if (material == null) return false;",
         "        material = material.resolve();",
-        "        if (com.gregtech.gregtech.api.addon.AddonMaterials.owns(material)) return false;",
+        "        if (gregtech.api.addon.AddonMaterials.owns(material)) return false;",
         '        return keys.contains(material.getId() + ":" + normalize(material.getName()));',
         "    }",
         "",

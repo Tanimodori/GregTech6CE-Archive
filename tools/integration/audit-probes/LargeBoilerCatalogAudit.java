@@ -1,5 +1,5 @@
-import com.gregtech.gregtech.api.multiblock.StructureGrid;
-import com.gregtech.gregtech.content.multiblock.OriginalLargeBoilerParameters;
+import gregtech.api.multiblock.StructureGrid;
+import gregtech.content.multiblock.OriginalLargeBoilerParameters;
 import java.util.HashMap;
 
 /** Enumerates actual core geometry and ratings; does not execute the native boiler. */
@@ -33,6 +33,6 @@ class LargeBoilerCatalogAudit {
         counts.forEach((role, count) -> System.out.println("ROLE|" + role + "|" + count));
         long capacity = OriginalLargeBoilerParameters.byOriginalId(17204).steamCapacity();
         System.out.println("SENSOR_BOUNDARY|" + capacity + "|"
-                + com.gregtech.gregtech.api.fluid.LongFluidStorage.bindInt(capacity));
+                + gregtech.api.fluid.LongFluidStorage.bindInt(capacity));
     }
 }

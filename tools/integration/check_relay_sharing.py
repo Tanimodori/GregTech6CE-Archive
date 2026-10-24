@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT / 'tools'))
 from native_layout import clean_java
 from check_stonecutter_emi import signature
 
-SOURCE = 'multiversion/src/main/java/com/gregtech/gregtech/blockentity/CapabilityRelayBlockEntity.java'
+SOURCE = 'multiversion/src/main/java/gregtech/blockentity/CapabilityRelayBlockEntity.java'
 
 
 def project(source, platform):

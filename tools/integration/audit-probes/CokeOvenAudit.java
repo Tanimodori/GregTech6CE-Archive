@@ -1,9 +1,9 @@
-import com.gregtech.gregtech.api.material.GTMaterialRegistry;
-import com.gregtech.gregtech.api.mod.ModData;
-import com.gregtech.gregtech.api.multiblock.StructureGrid;
-import com.gregtech.gregtech.api.recipe.MachineWorkCost;
-import com.gregtech.gregtech.content.multiblock.OriginalCokeOvenRules;
-import com.gregtech.gregtech.content.multiblock.OriginalMultiblockMachineParameters;
+import gregtech.api.material.GTMaterialRegistry;
+import gregtech.api.mod.ModData;
+import gregtech.api.multiblock.StructureGrid;
+import gregtech.api.recipe.MachineWorkCost;
+import gregtech.content.multiblock.OriginalCokeOvenRules;
+import gregtech.content.multiblock.OriginalMultiblockMachineParameters;
 import java.util.HashSet;
 
 /** Observes maintained core parameters/geometry. Does not run native machine ticks or inventories. */

@@ -30,7 +30,7 @@ import re
 
 GT6 = pathlib.Path(r"F:\Dev\GregTech6\gregtech6-master\gregtech6-master\src\main\java")
 SOURCE = GT6 / "gregtech/loaders/b/Loader_Books.java"
-OUT = native_path(pathlib.Path("src/main/java/com/gregtech/gregtech/content/book/GTBooksGen.java"))
+OUT = native_path(pathlib.Path("src/main/java/gregtech/content/book/GTBooksGen.java"))
 OUT_JSON = pathlib.Path("docs/gt6-books.json")
 
 PAGE_SEPARATOR = "\u0001"
@@ -187,7 +187,7 @@ def main() -> int:
                           "pages": pages})
 
     lines = [
-        "package com.gregtech.gregtech.content.book;",
+        "package gregtech.content.book;",
         "",
         "/**",
         " * GT6's written books, transpiled from {@code Loader_Books} by",

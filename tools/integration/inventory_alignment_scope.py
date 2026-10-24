@@ -40,7 +40,7 @@ def main():
     port = collect(roots, ROOT)
     upstream = collect([original], original)
     original_groups = Counter('/'.join(row['path'].split('/')[:2]) for row in upstream)
-    package_groups = Counter(row['path'].split('/com/gregtech/gregtech/')[-1].split('/')[0]
+    package_groups = Counter(row['path'].split('/gregtech/')[-1].split('/')[0]
                              for row in port)
     evidence = {'schema': 1, 'original_root': str(original),
                 'meaning': 'File inventory only. No file is declared behaviorally aligned by name or count.',

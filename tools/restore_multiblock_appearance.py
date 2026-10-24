@@ -110,7 +110,7 @@ def owned_directory(name):
 
 # The port's part table is the source of truth: every `new Part(id,"name","material")` is a block.
 import re as _re
-PARTS_ROOT=ROOT/'core/src/main/java/com/gregtech/gregtech/content/multiblock'
+PARTS_ROOT=ROOT/'core/src/main/java/gregtech/content/multiblock'
 PART_NAMES=[m.group(1) for file in ('SharedLargeMachineParts.java','OriginalMultiblockPartData.java')
             for m in _re.finditer(r'new Part\(\d+,\s*"([a-z0-9_]+)"',
                                  (PARTS_ROOT/file).read_text(encoding='utf-8'))]

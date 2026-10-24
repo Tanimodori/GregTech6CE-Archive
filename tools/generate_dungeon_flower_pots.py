@@ -21,7 +21,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-FLOWERS = native_path(ROOT / "src/main/java/com/gregtech/gregtech/content/plant/BedrockFlowers.java")
+FLOWERS = native_path(ROOT / "src/main/java/gregtech/content/plant/BedrockFlowers.java")
 ASSETS = native_path(ROOT / "src/main/resources/assets/gt6ce")
 DATA = native_path(ROOT / "src/main/resources/data/gt6ce")
 

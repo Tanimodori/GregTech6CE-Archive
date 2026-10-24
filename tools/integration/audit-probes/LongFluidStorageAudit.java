@@ -1,4 +1,4 @@
-import com.gregtech.gregtech.api.fluid.LongFluidStorage;
+import gregtech.api.fluid.LongFluidStorage;
 
 /** Observes the port's current arithmetic, not original-game or native capability execution. */
 public final class LongFluidStorageAudit {

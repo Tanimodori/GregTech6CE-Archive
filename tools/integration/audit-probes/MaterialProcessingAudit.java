@@ -1,9 +1,9 @@
-import com.gregtech.gregtech.api.material.GTMaterial;
-import com.gregtech.gregtech.api.material.GTMaterialRegistry;
-import com.gregtech.gregtech.api.mod.ModData;
-import com.gregtech.gregtech.content.recipe.generated.GTMaterialFields;
-import com.gregtech.gregtech.data.generated.MaterialProcessingTargets;
-import com.gregtech.gregtech.data.generated.MaterialWorkability;
+import gregtech.api.material.GTMaterial;
+import gregtech.api.material.GTMaterialRegistry;
+import gregtech.api.mod.ModData;
+import gregtech.content.recipe.generated.GTMaterialFields;
+import gregtech.data.generated.MaterialProcessingTargets;
+import gregtech.data.generated.MaterialWorkability;
 
 class MaterialProcessingAudit {
     public static void main(String[] args) {

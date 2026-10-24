@@ -1,6 +1,6 @@
-import com.gregtech.gregtech.content.cover.ComponentCoverRules;
-import com.gregtech.gregtech.content.cover.ComponentCoverRules.Kind;
-import com.gregtech.gregtech.content.cover.DrainCoverRules;
+import gregtech.content.cover.ComponentCoverRules;
+import gregtech.content.cover.ComponentCoverRules.Kind;
+import gregtech.content.cover.DrainCoverRules;
 
 /** Pure-rule comparison with the ten original registered tiers; no native transfer execution. */
 public final class ComponentCoverRulesAudit {

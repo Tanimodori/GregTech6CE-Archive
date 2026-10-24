@@ -106,7 +106,7 @@ def main():
                     (root / f'blockstates/{id}.json').write_text(json.dumps({'variants': states}, indent=2)+'\n', encoding='utf-8')
     for locale, data in locales.items():
         (ns.repo / f'core/src/main/resources/assets/gt6ce/lang/{locale}.json').write_text(json.dumps(data, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
-    catalog = ns.repo / 'core/src/main/java/com/gregtech/gregtech/content/creative/SourceCreativeCatalog.java'
+    catalog = ns.repo / 'core/src/main/java/gregtech/content/creative/SourceCreativeCatalog.java'
     text = catalog.read_text(encoding='utf-8')
     # An explicit original ordinal prevents equal names or fallback classification from dropping flux variants.
     if 'initThermal();' not in text:

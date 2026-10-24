@@ -18,7 +18,7 @@ class JadeTranslations(unittest.TestCase):
     def test_provider_config_names_exist_in_supported_languages(self):
         keys = set()
         for prefix in ('src', 'neoforge/src'):
-            providers = native_path(ROOT / prefix / 'main/java/com/gregtech/gregtech/integration/jade')
+            providers = native_path(ROOT / prefix / 'main/java/gregtech/integration/jade')
             platform_keys = set()
             for path in providers.glob('*Provider.java'):
                 source = path.read_text(encoding='utf-8')
@@ -92,7 +92,7 @@ class JadeTranslations(unittest.TestCase):
         aliases = read_json(ROOT / CONFIG_PATH / 'aliases.json')
         source, _ = load_source()
         chinese = read_json(ROOT / LANG_PATH / 'zh_cn.json')
-        identities = (ROOT / 'core/src/main/java/com/gregtech/gregtech/content/machine/OriginalMachineMaterialData.java').read_text()
+        identities = (ROOT / 'core/src/main/java/gregtech/content/machine/OriginalMachineMaterialData.java').read_text()
         for family, source_id in [('cokeoven', 17000), ('implosioncompressor', 17110),
                                   ('distillationtower', 17101), ('cryodistillationtower', 17111),
                                   ('fusionreactor', 17198)]:

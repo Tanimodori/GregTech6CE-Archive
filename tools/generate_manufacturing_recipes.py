@@ -21,7 +21,7 @@ def item(name):return {'item':'gt6ce:'+name}
 def shapeless(name,inputs,output,count=1):
     write('wire_working',name,{'type':'minecraft:crafting_shapeless','ingredients':[item(x) for x in inputs],'result':item(output)|{'count':count}})
 def main():
-    defs=(native_path(ROOT/'src/main/java/com/gregtech/gregtech/content/energy/WireDefinitions.java')).read_text(encoding='utf8')
+    defs=(native_path(ROOT/'src/main/java/gregtech/content/energy/WireDefinitions.java')).read_text(encoding='utf8')
     materials=re.findall(r'new WireDef\("([a-z_]+)"',defs)
     for material in materials:
         wire=lambda size:f'wire_{size:02d}_{material}'

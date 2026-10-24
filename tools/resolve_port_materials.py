@@ -15,7 +15,7 @@ import io
 import re
 import sys
 
-FILES = sorted(glob.glob(str(native_path("src/main/java/com/gregtech/gregtech/content/material/**/*.java")), recursive=True))
+FILES = sorted(glob.glob(str(native_path("src/main/java/gregtech/content/material/**/*.java")), recursive=True))
 
 
 def main():

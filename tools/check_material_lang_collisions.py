@@ -28,7 +28,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 LANG = native_path(ROOT / "src/main/resources/assets/gt6ce/lang")
-GENERATED = native_path(ROOT / "src/main/java/com/gregtech/gregtech/data/generated")
+GENERATED = native_path(ROOT / "src/main/java/gregtech/data/generated")
 
 DISPLAY = re.compile(r'GTMaterialRegistry\.setDisplayName\("([^"]+)",\s*"([^"]*)"\)')
 
@@ -36,7 +36,7 @@ DISPLAY = re.compile(r'GTMaterialRegistry\.setDisplayName\("([^"]+)",\s*"([^"]*)
 def display_names() -> dict[str, str]:
     out: dict[str, str] = {}
     for path in list(GENERATED.glob("*.java")) + list(
-            (native_path(ROOT / "src/main/java/com/gregtech/gregtech/data")).glob("*.java")):
+            (native_path(ROOT / "src/main/java/gregtech/data")).glob("*.java")):
         try:
             text = path.read_text(encoding="utf-8")
         except OSError:

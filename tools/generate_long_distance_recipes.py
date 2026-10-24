@@ -49,7 +49,7 @@ def run():
         write(DATA / f"tags/items/long_distance/{family}.json", {
             "replace": False, "values": [{"id": "gt6ce:" + name, "required": False} for name in members],
         })
-    catalog = (ROOT / "core/src/main/java/com/gregtech/gregtech/content/logistics/LongDistanceCatalog.java").read_text(encoding="utf-8")
+    catalog = (ROOT / "core/src/main/java/gregtech/content/logistics/LongDistanceCatalog.java").read_text(encoding="utf-8")
     slugs = {"BlueAlloy": "blue_alloy", "ElectrotineAlloy": "electrotine_alloy", "TungstenSteel": "tungsten_steel", "StainlessSteel": "stainless_steel"}
     wires = re.findall(r'wire\("([^"]+)", (\d+), "([^"]+)", (\d+)\)', catalog)
     pipes = re.findall(r'pipe\("([^"]+)", (\d+), "([^"]+)", (-?\d+)\)', catalog)

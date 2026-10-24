@@ -1,4 +1,4 @@
-import com.gregtech.gregtech.api.fluid.LongFluidStorage;
+import gregtech.api.fluid.LongFluidStorage;
 import java.util.Map;
 
 /** Synthetic key/amount observations against current core, not native fluid registration tests. */

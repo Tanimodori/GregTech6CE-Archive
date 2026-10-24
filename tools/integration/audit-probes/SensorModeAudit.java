@@ -1,5 +1,5 @@
-import com.gregtech.gregtech.api.sensor.SensorAverage;
-import com.gregtech.gregtech.api.sensor.SensorControl;
+import gregtech.api.sensor.SensorAverage;
+import gregtech.api.sensor.SensorControl;
 
 /** Source-audit observations: current helpers versus the original UT.Code.scale contract. */
 public final class SensorModeAudit {

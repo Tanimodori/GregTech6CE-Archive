@@ -56,7 +56,7 @@ for key,family,part,name,tip,texture in rows:
 tags={'hazmat_chem':['biochemgas','universal'],'hazmat_gas':['biochemgas','universal'],'hazmat_bio':['biochemgas','universal'],'hazmat_electric':['universal'],'hazmat_heat':['heat','universal'],'hazmat_frost':['frost','universal'],'hazmat_insect':['insect','universal'],'radiation_protection':['radiation','universal']}
 for tag,families in tags.items():
  save(data/f'tags/items/{tag}.json',{'replace':False,'values':[f'gt6ce:{family}_suit_{slot}' for family in families for slot,index in parts.values()]})
-catalog=ROOT/'core/src/main/java/com/gregtech/gregtech/content/recipe/EquipmentCraftingCatalog.java';text=catalog.read_text(encoding='utf-8')
+catalog=ROOT/'core/src/main/java/gregtech/content/recipe/EquipmentCraftingCatalog.java';text=catalog.read_text(encoding='utf-8')
 anchor='    public static final java.util.List<String> FILES = java.util.List.of(\n'
 text=text.replace(anchor,anchor+''.join('            '+json.dumps(f)+',\n' for f in recipes if '"'+f+'"' not in text));catalog.write_text(text,encoding='utf-8')
 save(assets/'lang/en_us.json',en);save(ROOT/'tools/localization/aliases.json',dict(sorted(aliases.items())))

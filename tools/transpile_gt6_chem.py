@@ -762,7 +762,7 @@ def main():
         lines.append(f'        r("{map_name}", {eut}, {dur}, {ch}, '
                      f'{arr(item_in)}, {arr(fluid_in)}, {arr(fluid_out)}, {arr(item_out)});')
 
-    content = f"""package com.gregtech.gregtech.content.recipe.generated;
+    content = f"""package gregtech.content.recipe.generated;
 
 /**
  * {DOC}

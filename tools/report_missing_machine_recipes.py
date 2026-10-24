@@ -21,7 +21,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-JAVA = native_path(ROOT / "src/main/java/com/gregtech/gregtech")
+JAVA = native_path(ROOT / "src/main/java/gregtech")
 
 PARAMS = JAVA / "data/BasicMachineOriginalParams.java"
 CRAFTING = JAVA / "data/BasicMachineCraftingRecipes.java"

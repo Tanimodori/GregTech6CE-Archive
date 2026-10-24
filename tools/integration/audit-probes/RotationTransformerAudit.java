@@ -1,10 +1,10 @@
-import com.gregtech.gregtech.api.energy.EnergyGate;
-import com.gregtech.gregtech.api.energy.EnergyPackets;
-import com.gregtech.gregtech.api.material.GTMaterialRegistry;
-import com.gregtech.gregtech.api.mod.ModData;
-import com.gregtech.gregtech.content.energy.GearboxCatalog;
-import com.gregtech.gregtech.content.energy.GearboxRotationRules;
-import com.gregtech.gregtech.data.GregTechTags;
+import gregtech.api.energy.EnergyGate;
+import gregtech.api.energy.EnergyPackets;
+import gregtech.api.material.GTMaterialRegistry;
+import gregtech.api.mod.ModData;
+import gregtech.content.energy.GearboxCatalog;
+import gregtech.content.energy.GearboxRotationRules;
+import gregtech.data.GregTechTags;
 
 /** Core observations; does not instantiate native entities, receivers, controls or rendering. */
 class RotationTransformerAudit {

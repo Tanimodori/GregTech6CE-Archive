@@ -19,8 +19,8 @@ from readable_data_names import readable_java
 ROOT = Path(__file__).resolve().parents[1]
 GT6_MT = Path(r"f:\Dev\GregTech6\gregtech6-master\gregtech6-master\src\main\java\gregapi\data\MT.java")
 GT6_MATERIALS = ROOT / "tools/generated/materials-source.java.txt"
-MT_JAVA = native_path(ROOT / "src/main/java/com/gregtech/gregtech/data/ImportedMaterialData.java")
-MOD_TAGS_OUT = native_path(ROOT / "src/main/java/com/gregtech/gregtech/data/generated/MaterialModTags.java")
+MT_JAVA = native_path(ROOT / "src/main/java/gregtech/data/ImportedMaterialData.java")
+MOD_TAGS_OUT = native_path(ROOT / "src/main/java/gregtech/data/generated/MaterialModTags.java")
 
 BEGIN = "    // <generated-mt-fields>"
 END = "    // </generated-mt-fields>"
@@ -301,9 +301,9 @@ def emit_mod_tags(
     apply_lines.extend(f"        {f}.mod(MD.MC);" for f in mc_fields)
 
     return (
-        "package com.gregtech.gregtech.data.generated;\n\n"
-        "import com.gregtech.gregtech.data.MD;\n"
-        "import com.gregtech.gregtech.data.ImportedMaterialData;\n\n"
+        "package gregtech.data.generated;\n\n"
+        "import gregtech.data.MD;\n"
+        "import gregtech.data.ImportedMaterialData;\n\n"
         "/** Applies GT6 TECH.init() mod provenance tags. Auto-generated. */\n"
         "public final class MaterialModTags {\n"
         "    private MaterialModTags() {}\n\n"
@@ -323,11 +323,11 @@ def patch_mt_java(block: str) -> None:
         start = text.index(BEGIN)
         end = text.index(END) + len(END)
         text = text[:start] + block + text[end:]
-    if "import com.gregtech.gregtech.data.generated.GT6Materials;" not in text:
+    if "import gregtech.data.generated.GT6Materials;" not in text:
         text = text.replace(
-            "import com.gregtech.gregtech.api.material.MaterialTextureSet;",
-            "import com.gregtech.gregtech.api.material.MaterialTextureSet;\n"
-            "import com.gregtech.gregtech.data.generated.GT6Materials;",
+            "import gregtech.api.material.MaterialTextureSet;",
+            "import gregtech.api.material.MaterialTextureSet;\n"
+            "import gregtech.data.generated.GT6Materials;",
         )
     MT_JAVA.write_text(text, encoding="utf-8")
 
@@ -348,7 +348,7 @@ def main() -> None:
     block = emit_mt_fields(paths, by_bucket, aliases, gt6_text)
     patch_mt_java(block)
     tags = parse_mod_tags(gt6_text)
-    md_fields = load_md_fields(native_path(ROOT / "src/main/java/com/gregtech/gregtech/data/ModReferences.java"))
+    md_fields = load_md_fields(native_path(ROOT / "src/main/java/gregtech/data/ModReferences.java"))
     MOD_TAGS_OUT.parent.mkdir(parents=True, exist_ok=True)
     MOD_TAGS_OUT.write_text(
         readable_java(emit_mod_tags(tags, paths, by_bucket, md_fields, set(parse_gt6_nested_fields(gt6_text, "OREMATS")))),

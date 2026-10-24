@@ -1,5 +1,5 @@
-import com.gregtech.gregtech.content.logistics.LongDistanceCatalog;
-import com.gregtech.gregtech.content.logistics.RelayVisitSet;
+import gregtech.content.logistics.LongDistanceCatalog;
+import gregtech.content.logistics.RelayVisitSet;
 
 /** Core catalog and recursion-guard observations, not a native item/fluid capability test. */
 class PipelineRelayAudit {

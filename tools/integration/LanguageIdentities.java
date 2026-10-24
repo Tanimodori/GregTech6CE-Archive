@@ -1,11 +1,11 @@
-import com.gregtech.gregtech.api.material.GTMaterial;
-import com.gregtech.gregtech.api.material.GTMaterialRegistry;
-import com.gregtech.gregtech.api.mod.ModData;
-import com.gregtech.gregtech.data.SourceBlockProperties;
-import com.gregtech.gregtech.data.FluidCatalog;
-import com.gregtech.gregtech.data.generated.GT6Materials;
-import com.gregtech.gregtech.content.fluid.FluidDefinitions;
-import com.gregtech.gregtech.content.machine.BasicMachineCatalog;
+import gregtech.api.material.GTMaterial;
+import gregtech.api.material.GTMaterialRegistry;
+import gregtech.api.mod.ModData;
+import gregtech.data.SourceBlockProperties;
+import gregtech.data.FluidCatalog;
+import gregtech.data.generated.GT6Materials;
+import gregtech.content.fluid.FluidDefinitions;
+import gregtech.content.machine.BasicMachineCatalog;
 import java.util.Locale;
 import java.util.Map;
 
@@ -17,16 +17,16 @@ class LanguageIdentities {
         GTMaterialRegistry.init();
         FluidDefinitions.prepare();
         // Export the actual native key and shared fallback; the importer checks it independently against OP/LH.
-        for (var prefix : com.gregtech.gregtech.api.prefix.PrefixRegistry.all()) {
+        for (var prefix : gregtech.api.prefix.PrefixRegistry.all()) {
             prefixTemplate("item.gt6ce." + prefix.getRegistryName(), prefix.getName());
             if (prefix.hasEmptyAmmunitionForm())
                 row("@empty-template.item.gt6ce." + prefix.getRegistryName() + "_empty", prefix.getName(),
-                        com.gregtech.gregtech.api.material.OriginalMaterialNameRules.name(prefix.getName(),
-                                com.gregtech.gregtech.api.material.MaterialSentinels.Empty, m -> "Empty", false));
+                        gregtech.api.material.OriginalMaterialNameRules.name(prefix.getName(),
+                                gregtech.api.material.MaterialSentinels.Empty, m -> "Empty", false));
         }
-        for (var prefix : com.gregtech.gregtech.api.prefix.BlockPrefixRegistry.all())
+        for (var prefix : gregtech.api.prefix.BlockPrefixRegistry.all())
             prefixTemplate("block.gt6ce." + prefix.getRegistryName(), prefix.getName());
-        for (var field : com.gregtech.gregtech.data.ImportedMaterialData.class.getFields()) {
+        for (var field : gregtech.data.ImportedMaterialData.class.getFields()) {
             if (field.getType() != GTMaterial.class) continue;
             var material = (GTMaterial) field.get(null);
             row("@symbol.MT." + field.getName(), material.getName(), "");
@@ -55,8 +55,8 @@ class LanguageIdentities {
             String[] parts = binding.split("\\|");
             row("block.gt6ce." + parts[0], "gt.multitileentity." + parts[1], "");
         }
-        for (var wire : com.gregtech.gregtech.content.energy.WireCatalog.specifications())
-            row("block.gt6ce." + com.gregtech.gregtech.content.energy.WireCatalog.registryId(wire),
+        for (var wire : gregtech.content.energy.WireCatalog.specifications())
+            row("block.gt6ce." + gregtech.content.energy.WireCatalog.registryId(wire),
                     "@wire." + wire.material().getName() + "." + (wire.insulated() ? "cable" : "wire")
                             + "." + wire.size(), "");
         // Loader_MultiTileEntities redstone wires use six literal IDs, not the electric helper.
@@ -70,10 +70,10 @@ class LanguageIdentities {
         String[] rockOres = {"anthracite", "lignite", "salt", "rocksalt", "bauxite", "oil", "gypsum", "milkyquartz", "netherquartz"};
         for (int i = 0; i < rockOres.length; i++)
             row("block.gt6ce.block_ore_" + rockOres[i], "gt.block.rockores." + i, "");
-        var ores = com.gregtech.gregtech.block.SpecialOreDefinitions.vanilla();
+        var ores = gregtech.block.SpecialOreDefinitions.vanilla();
         for (int i = 0; i < ores.size(); i++)
             row("block.gt6ce.block_" + ores.get(i).icon(), "gt.block.vanillaores.a." + i, "");
-        var icons = com.gregtech.gregtech.block.SpecialOreDefinitions.ORDERED_ICONS;
+        var icons = gregtech.block.SpecialOreDefinitions.ORDERED_ICONS;
         for (int i = 0; i < 12; i++)
             row("block.gt6ce." + icons.get(i), "gt.block.crystalores." + i, "");
         String[] laserTiers = {"lv", "mv", "hv", "ev", "iv"};
@@ -90,43 +90,43 @@ class LanguageIdentities {
             String[] parts = binding.split("\\|");
             row("block.gt6ce." + parts[0], "gt.multitileentity." + parts[1], "");
         }
-        for (var pipe : com.gregtech.gregtech.content.transport.fluid.FluidTransportDefinitions.pipes()) {
-            if (com.gregtech.gregtech.api.addon.AddonPipes.owner(pipe.id()) != null) continue;
+        for (var pipe : gregtech.content.transport.fluid.FluidTransportDefinitions.pipes()) {
+            if (gregtech.api.addon.AddonPipes.owner(pipe.id()) != null) continue;
             row("block.gt6ce." + pipe.id(), "@pipe.fluid." + pipe.material().getName()
                     + "." + pipe.size().name(), "");
         }
-        for (var mat : com.gregtech.gregtech.content.transport.ItemPipeCatalog.ITEM_PIPE_MATS)
-            for (var size : com.gregtech.gregtech.api.machine.ItemPipeSpec.ItemPipeSize.values())
+        for (var mat : gregtech.content.transport.ItemPipeCatalog.ITEM_PIPE_MATS)
+            for (var size : gregtech.api.machine.ItemPipeSpec.ItemPipeSize.values())
                 row("block.gt6ce.item_pipe_" + size.name().toLowerCase(Locale.ROOT) + "_" + mat.idSuffix(),
                         "@pipe.item." + mat.material().getName() + "." + size.name(), "");
-        for (var p : com.gregtech.gregtech.content.tool.AutomaticToolRules.ALL)
+        for (var p : gregtech.content.tool.AutomaticToolRules.ALL)
             row("block.gt6ce." + p.id(), "gt.multitileentity."
                     + ((p.igniter() ? 15010 : 15000) + p.quality()), "");
-        for (var p : com.gregtech.gregtech.content.logistics.ExtenderSpec.values())
+        for (var p : gregtech.content.logistics.ExtenderSpec.values())
             row("block.gt6ce." + p.id, "gt.multitileentity." + p.originalId, "");
-        for (var p : com.gregtech.gregtech.content.transport.fluid.CheapWoodBarrelCatalog.ENTRIES)
+        for (var p : gregtech.content.transport.fluid.CheapWoodBarrelCatalog.ENTRIES)
             row("block.gt6ce." + p.id(), "gt.multitileentity." + p.sourceId(), "");
-        for (var p : com.gregtech.gregtech.api.fluid.PortableFluidContainerSpec.values())
+        for (var p : gregtech.api.fluid.PortableFluidContainerSpec.values())
             if (p.shapeId().equals("cell")) row("block.gt6ce.fluid_" + p.id(),
                     "@cell." + p.material().getName(), "");
-        for (var p : com.gregtech.gregtech.content.transport.TrackCatalog.MATERIALS)
+        for (var p : gregtech.content.transport.TrackCatalog.MATERIALS)
             for (String variant : new String[]{"", "booster", "detector"})
                 row("block.gt6ce.track_" + (variant.isEmpty() ? "" : variant + "_") + p.slug(),
                         "gt.block.rail." + (variant.isEmpty() ? "" : variant + ".") + p.slug(), "");
-        for (var stone : com.gregtech.gregtech.block.stone.StoneType.values())
-            for (var variant : com.gregtech.gregtech.block.stone.StoneVariant.values()) {
+        for (var stone : gregtech.block.stone.StoneType.values())
+            for (var variant : gregtech.block.stone.StoneVariant.values()) {
                 String key = "block.gt6ce." + stone.registryId() + "_" + variant.registrySuffix();
                 row(key, stone.textureFolder() + "." + variant.meta(), "");
                 row(key + "_slab", stone.textureFolder() + ".slab.0." + variant.meta(), "");
             }
         // Original bush 32759 has one name; the berry/cotton/material is its output tooltip.
-        for (var berry : com.gregtech.gregtech.content.plant.BerryBushCatalog.worldgenTypes())
-            row("block.gt6ce." + com.gregtech.gregtech.content.plant.BerryBushCatalog.blockPath(berry.id()),
+        for (var berry : gregtech.content.plant.BerryBushCatalog.worldgenTypes())
+            row("block.gt6ce." + gregtech.content.plant.BerryBushCatalog.blockPath(berry.id()),
                     "gt.multitileentity.32759", "");
-        var colors = com.gregtech.gregtech.worldgen.SurfaceFloraRules.GLOWTUS_COLOURS;
+        var colors = gregtech.worldgen.SurfaceFloraRules.GLOWTUS_COLOURS;
         for (int i = 0; i < colors.size(); i++)
             row("block.gt6ce.glowtus_" + colors.get(i), "gt.block.lilypad.glowtus." + i, "");
-        for (var p : com.gregtech.gregtech.content.logistics.LongDistanceCatalog.ALL) {
+        for (var p : gregtech.content.logistics.LongDistanceCatalog.ALL) {
             if (p.sourceLine()) row("block.gt6ce." + p.id(),
                     (p.kind().equals("WIRE") ? "gt.block.longdistwire.01." : "gt.block.longdistpipe.01.")
                             + p.sourceMeta(), "");
@@ -138,17 +138,17 @@ class LanguageIdentities {
         }
         row("block.gt6ce.fluid_jug", "gt.multitileentity.32740", "");
         // Original chest 32745 enumerates ST.LOOT_TABLES as item variants using the lootchest shell.
-        for (String chest : com.gregtech.gregtech.content.loot.LootChestCatalog.ENTRIES) {
+        for (String chest : gregtech.content.loot.LootChestCatalog.ENTRIES) {
             row("block.gt6ce.loot_chest_" + chest.substring(0, chest.indexOf('|')),
                     "gt.multitileentity.32745", "");
-            String label = com.gregtech.gregtech.content.storage.OriginalStorageTooltipData.lootKey(
+            String label = gregtech.content.storage.OriginalStorageTooltipData.lootKey(
                     chest.substring(chest.indexOf('|') + 1));
             if (label == null) throw new IllegalStateException("Unbound original loot label: " + chest);
             row(label, label, "");
         }
         row("item.gt6ce.coin", "gt.multitileentity.32700", "");
         // RandomTools' original dye index and paired full/used metadata are retained by PaintingRules.
-        for (var dye : com.gregtech.gregtech.content.tool.PaintingRules.DYES) {
+        for (var dye : gregtech.content.tool.PaintingRules.DYES) {
             row("item.gt6ce." + dye.fullId(), "gt.multiitem.randomtools." + (1000 + 2 * dye.index()), "");
             row("item.gt6ce." + dye.usedId(), "gt.multiitem.randomtools." + (1001 + 2 * dye.index()), "");
         }
@@ -198,7 +198,7 @@ class LanguageIdentities {
             row("block.gt6ce.bale_" + grassBales[i], "gt.block.bale.grass." + i, "");
             row("block.gt6ce.bale_" + cropBales[i], "gt.block.bale.crop." + i, "");
         }
-        var sands = com.gregtech.gregtech.block.BlackSandDefinitions.IDS;
+        var sands = gregtech.block.BlackSandDefinitions.IDS;
         for (int i = 0; i < sands.size(); i++)
             row("block.gt6ce." + sands.get(i), "gt.block.sands." + i, "");
         for (String material : new String[]{"brass", "steel", "tungsten_steel"})
@@ -221,18 +221,18 @@ class LanguageIdentities {
             String[] parts = binding.split("\\|");
             row("block.gt6ce." + parts[0], "gt.multitileentity." + parts[1], "");
         }
-        for (var tool : com.gregtech.gregtech.api.tool.ToolDefinition.values()) {
+        for (var tool : gregtech.api.tool.ToolDefinition.values()) {
             row("item.gt6ce.tool." + tool.id(), "gt.metatool.01." + tool.gt6Id(), "");
             row(tool.translationKey(), "gt.metatool.01." + tool.gt6Id(), "");
             // Builder Wand already uses its original LH behavior instruction; its numbered
             // item description is empty and must not erase that separate instruction.
-            if (tool.tooltipKey() != null && tool != com.gregtech.gregtech.api.tool.ToolDefinition.BUILDER_WAND)
+            if (tool.tooltipKey() != null && tool != gregtech.api.tool.ToolDefinition.BUILDER_WAND)
                 row("tooltip.gt6ce.tool_hint." + tool.tooltipKey(), "gt.metatool.01." + tool.gt6Id() + ".tooltip", "");
         }
         row("tooltip.gt6ce.machine.harvest.pickaxe", "gt.metatool.01.2", "");
         row("tooltip.gt6ce.machine.harvest_wrench_short", "gt.metatool.01.16", "");
         row("tooltip.gt6ce.smeltery.product.block_solid", "oredict.prefix.blockSolid", "");
-        for (var tool : com.gregtech.gregtech.content.tool.ElectricToolCatalog.ALL)
+        for (var tool : gregtech.content.tool.ElectricToolCatalog.ALL)
             row("item.gt6ce." + tool.id(), "@tool." + tool.original(), "");
         String[] components = {"electric_motor", "electric_pump", "electric_conveyor", "electric_piston",
                 "robot_arm", "force_field_emitter", "signal_emitter", "sensor"};
@@ -241,10 +241,10 @@ class LanguageIdentities {
         for (int c = 0; c < components.length; c++) for (int tier = 0; tier < tiers.length; tier++)
             row("item.gt6ce.compact_" + components[c] + "_" + tiers[tier],
                     "gt.multiitem.technological." + (12000 + c * 20 + tier), "");
-        for (var battery : com.gregtech.gregtech.content.energy.ChemicalBatterySpec.all()) {
+        for (var battery : gregtech.content.energy.ChemicalBatterySpec.all()) {
             int sourceId = 14000 + battery.chemistry().ordinal() * 10 + battery.tier();
             row("block.gt6ce." + battery.id(), "gt.multitileentity." + sourceId, "");
-            if (battery.chemistry() == com.gregtech.gregtech.content.energy.ChemicalBatterySpec.Chemistry.LITHIUM_COBALT)
+            if (battery.chemistry() == gregtech.content.energy.ChemicalBatterySpec.Chemistry.LITHIUM_COBALT)
                 row("block.gt6ce.battery_eu_" + battery.voltage(), "gt.multitileentity." + sourceId, "");
         }
         // Original A/B metadata order differs from WoodSpecies enum order.
@@ -283,7 +283,7 @@ class LanguageIdentities {
         row("block.gt6ce.planks_wood", "gt.block.planks.9", "");
         row("block.gt6ce.planks_treated", "gt.block.planks.10", "");
         row("block.gt6ce.slab_bluespruce", "gt.block.planks2.slab.0.0", "");
-        for (var flower : com.gregtech.gregtech.content.plant.BedrockFlowers.ALL)
+        for (var flower : gregtech.content.plant.BedrockFlowers.ALL)
             row("block.gt6ce." + flower.id(), "gt.block.flower."
                     + Character.toLowerCase(flower.family()) + "." + flower.meta(), "");
         String[][] beams = {{"oak", "spruce", "birch", "jungle"},
@@ -300,13 +300,13 @@ class LanguageIdentities {
         row("block.gt6ce.loot_crate", "gt.multitileentity.32110", "");
         for (var color : colors)
             row("block.gt6ce.bumble_hive_" + color, "gt.multitileentity.32755", "");
-        for (var spring : com.gregtech.gregtech.worldgen.FluidSpringRules.SPRINGS)
-            row("block.gt6ce." + com.gregtech.gregtech.worldgen.FluidSpringRules.blockPath(spring),
+        for (var spring : gregtech.worldgen.FluidSpringRules.SPRINGS)
+            row("block.gt6ce." + gregtech.worldgen.FluidSpringRules.blockPath(spring),
                     "gt.multitileentity.32763", "");
         row("block.gt6ce.bottle_crate", "gt.multitileentity.8762", "");
         // Every original plank index uses the same generic name. Modern woods
         // reuse this family name; 8700 is not a fabricated per-wood source ID.
-        for (var wood : com.gregtech.gregtech.content.storage.BottleCrateVariants.WOODS)
+        for (var wood : gregtech.content.storage.BottleCrateVariants.WOODS)
             row("block.gt6ce." + wood.id(), "gt.multitileentity.8700", "");
         SourceBlockProperties.blocks().forEach((path, p) -> row("block.gt6ce." + path,
                 "gt.multitileentity." + p.sourceId(), ""));
@@ -343,21 +343,21 @@ class LanguageIdentities {
                 if (!legacyKey.equals(key)) row("@fluid-proof." + legacyKey, mat.getName(), Integer.toString(mat.getId()));
             }
         });
-        com.gregtech.gregtech.api.prefix.PrefixRegistry.ensurePrefixesLoaded();
-        for (var p : com.gregtech.gregtech.api.prefix.PrefixRegistry.all()) if (!p.isHiddenFromCreative()) {
-            row("item.gt6ce.tab_icon_" + p.getRegistryName(), "oredict.prefix." + com.gregtech.gregtech.api.prefix.PrefixRegistry.sourceName(p.getName()), p.getDisplayName());
-            row("itemGroup.gt6ce." + p.getRegistryName(), "itemGroup." + com.gregtech.gregtech.api.prefix.PrefixRegistry.sourceName(p.getName()), p.getDisplayName());
+        gregtech.api.prefix.PrefixRegistry.ensurePrefixesLoaded();
+        for (var p : gregtech.api.prefix.PrefixRegistry.all()) if (!p.isHiddenFromCreative()) {
+            row("item.gt6ce.tab_icon_" + p.getRegistryName(), "oredict.prefix." + gregtech.api.prefix.PrefixRegistry.sourceName(p.getName()), p.getDisplayName());
+            row("itemGroup.gt6ce." + p.getRegistryName(), "itemGroup." + gregtech.api.prefix.PrefixRegistry.sourceName(p.getName()), p.getDisplayName());
         }
-        com.gregtech.gregtech.api.prefix.BlockPrefixRegistry.ensurePrefixesLoaded();
-        for (var p : com.gregtech.gregtech.api.prefix.BlockPrefixRegistry.all()) if (!p.isPartialCrate()) {
-            row("item.gt6ce.tab_icon_block_" + p.getRegistryName(), "oredict.prefix." + com.gregtech.gregtech.api.prefix.PrefixRegistry.sourceName(p.getName()), p.getDisplayName());
-            row("itemGroup.gt6ce." + p.getRegistryName(), "itemGroup." + com.gregtech.gregtech.api.prefix.PrefixRegistry.sourceName(p.getName()), p.getDisplayName());
+        gregtech.api.prefix.BlockPrefixRegistry.ensurePrefixesLoaded();
+        for (var p : gregtech.api.prefix.BlockPrefixRegistry.all()) if (!p.isPartialCrate()) {
+            row("item.gt6ce.tab_icon_block_" + p.getRegistryName(), "oredict.prefix." + gregtech.api.prefix.PrefixRegistry.sourceName(p.getName()), p.getDisplayName());
+            row("itemGroup.gt6ce." + p.getRegistryName(), "itemGroup." + gregtech.api.prefix.PrefixRegistry.sourceName(p.getName()), p.getDisplayName());
         }
     }
     private static void prefixTemplate(String key, String prefix) {
-        String fallback = com.gregtech.gregtech.api.material.OriginalMaterialNameRules.name(prefix,
-                com.gregtech.gregtech.api.material.MaterialSentinels.Invalid, m -> "%s", false);
-        row("@prefix-template." + key, com.gregtech.gregtech.api.prefix.PrefixRegistry.sourceName(prefix),
+        String fallback = gregtech.api.material.OriginalMaterialNameRules.name(prefix,
+                gregtech.api.material.MaterialSentinels.Invalid, m -> "%s", false);
+        row("@prefix-template." + key, gregtech.api.prefix.PrefixRegistry.sourceName(prefix),
                 fallback == null ? "" : fallback);
     }
     private static void row(String key, String original, String fallback) {

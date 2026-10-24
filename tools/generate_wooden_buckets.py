@@ -12,7 +12,7 @@ def main():
     parser.add_argument("--chinese", type=Path, required=True)
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
-    catalog = (root / "core/src/main/java/com/gregtech/gregtech/content/tool/WoodenBucketCatalog.java").read_text()
+    catalog = (root / "core/src/main/java/gregtech/content/tool/WoodenBucketCatalog.java").read_text()
     bands = re.findall(r'new Band\("([^"]+)", "[^"]+", (\d+)\)', catalog)
     contents = re.findall(r'new Content\("([^"]+)", "([^"]+)", (\d+),', catalog)
     translations = dict(re.findall(r'^\s*S:([^=]+)=(.*)$', args.chinese.read_text(encoding="utf-8"), re.M))

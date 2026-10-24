@@ -25,7 +25,7 @@ from format_definition_tables import align_java_tables
 
 import transpile_gt6_materials as source
 
-HOLDER = native_path(pathlib.Path("src/main/java/com/gregtech/gregtech/content/material/generated/ElementMaterials.java"))
+HOLDER = native_path(pathlib.Path("src/main/java/gregtech/content/material/generated/ElementMaterials.java"))
 ROW = re.compile(r'^(    public static final GTMaterial \w+\s*=\s*)(.*?);$', re.M)
 CALL = re.compile(r'^(metal|element|dust|gas)\((\d+),')
 ATOMS = re.compile(r'^(?:metal|element)\(\d+,\s*"[^"]+",\s*"[^"]+",\s*(\d+),\s*(\d+),\s*')

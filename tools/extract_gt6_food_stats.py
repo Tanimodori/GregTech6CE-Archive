@@ -23,7 +23,7 @@ GT6's own items. There are two disjoint paths in the original and the port needs
 the six numbers into ``EntityFoodTracker``.
 
 Generated (do not edit by hand):
-  src/main/java/com/gregtech/gregtech/data/generated/GTFoodStatsGen.java
+  src/main/java/gregtech/data/generated/GTFoodStatsGen.java
 
 Usage: python tools/extract_gt6_food_stats.py [--check]
 """
@@ -332,10 +332,10 @@ def main() -> int:
 
     lines = []
     add = lines.append
-    add('package com.gregtech.gregtech.data.generated;')
+    add('package gregtech.data.generated;')
     add('')
-    add('import com.gregtech.gregtech.content.food.GTFoodItems;')
-    add('import com.gregtech.gregtech.content.food.GTFoodStats;')
+    add('import gregtech.content.food.GTFoodItems;')
+    add('import gregtech.content.food.GTFoodStats;')
     add('import net.minecraft.world.item.Item;')
     add('import net.minecraft.world.item.Items;')
     add('')

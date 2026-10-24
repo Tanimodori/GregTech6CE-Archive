@@ -35,10 +35,10 @@ import re
 
 GT6 = pathlib.Path(r"F:\Dev\GregTech6\gregtech6-master\gregtech6-master\src\main\java")
 PREFIX = GT6 / "gregapi/data/OP.java"
-PORT = native_path(pathlib.Path("src/main/java/com/gregtech/gregtech/data/MaterialPrefix.java"))
-PORT_REGISTRY = native_path(pathlib.Path("src/main/java/com/gregtech/gregtech/data/MaterialPrefixes.java"))
-PORT_BLOCKS = native_path(pathlib.Path("src/main/java/com/gregtech/gregtech/api/prefix/BlockMaterialPrefix.java"))
-FORMS = native_path(pathlib.Path("src/main/java/com/gregtech/gregtech/data/generated/MaterialForms.java"))
+PORT = native_path(pathlib.Path("src/main/java/gregtech/data/MaterialPrefix.java"))
+PORT_REGISTRY = native_path(pathlib.Path("src/main/java/gregtech/data/MaterialPrefixes.java"))
+PORT_BLOCKS = native_path(pathlib.Path("src/main/java/gregtech/api/prefix/BlockMaterialPrefix.java"))
+FORMS = native_path(pathlib.Path("src/main/java/gregtech/data/generated/MaterialForms.java"))
 OUT = pathlib.Path("docs/prefix-condition-comparison.json")
 
 GT6_ENTRY = re.compile(r"^\s*(\w+)\s*=\s*create\(", re.M)

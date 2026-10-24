@@ -28,7 +28,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 GT6 = pathlib.Path(r"F:\Dev\GregTech6\gregtech6-master\gregtech6-master\src\main\java")
-GENERATED = native_path(ROOT / "src/main/java/com/gregtech/gregtech")
+GENERATED = native_path(ROOT / "src/main/java/gregtech")
 TOKENS = ROOT / "docs/tech-item-tokens.json"
 OUT = ROOT / "docs/tech-item-token-aliases.json"
 

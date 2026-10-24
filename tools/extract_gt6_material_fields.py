@@ -6,7 +6,7 @@ the receiver of a call — the enchantment table does, `Ma.addEnchantmentForArmo
 carry field names, and the port has to resolve them back to materials.
 
 Inputs : gregtech6-master .../gregapi/data/MT.java
-Output : src/main/java/com/gregtech/gregtech/content/recipe/generated/GTMaterialFields.java
+Output : src/main/java/gregtech/content/recipe/generated/GTMaterialFields.java
 """
 
 from __future__ import annotations
@@ -63,7 +63,7 @@ def main() -> int:
     for probe in ("Ma", "Fe", "Au", "Pt", "PO4", "HSLA", "Atl", "Ke", "Polycarbonate"):
         print("   %-16s %s" % (probe, fields.get(probe)))
     lines = [
-        "package com.gregtech.gregtech.content.recipe.generated;",
+        "package gregtech.content.recipe.generated;",
         "",
         "import java.util.LinkedHashMap;",
         "import java.util.Map;",

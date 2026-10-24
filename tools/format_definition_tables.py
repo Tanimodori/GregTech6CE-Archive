@@ -11,7 +11,7 @@ import re
 
 
 ROOT = Path(__file__).resolve().parents[1]
-JAVA = ROOT / 'core/src/main/java/com/gregtech/gregtech'
+JAVA = ROOT / 'core/src/main/java/gregtech'
 PROTECTED = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/')
 FIELD = re.compile(r'^(\s*(?:public|private|protected) static final [\w.<>?, \[\]]+? \w+)\s*=\s*(.+;)$')
 CALL = re.compile(r'^(\s*(?:new )?[\w.]+)\(')

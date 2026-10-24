@@ -169,7 +169,7 @@ def numbered_item_identities(original):
                 if words==source.replace('_',''): return native+target
             return native+words
         return field.lower()
-    file = ROOT/'core/src/main/java/com/gregtech/gregtech/content/recipe/TechnologicalItemDefinitions.java'
+    file = ROOT/'core/src/main/java/gregtech/content/recipe/TechnologicalItemDefinitions.java'
     aliases = dict(re.findall(r'Map.entry\("([^"]+)",\s*"([^"]+)"\)',masked(file.read_text(encoding='utf-8'))))
     result, files = {}, [file, ROOT/'tools/transpile_gt6_chem.py']
     categories={'MultiItemRandomTools':'randomtools','MultiItemFood':'food','MultiItemBottles':'bottles',

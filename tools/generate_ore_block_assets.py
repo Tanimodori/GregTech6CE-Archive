@@ -58,7 +58,7 @@ MODELS = ASSETS / "models/block/ores"
 ITEM_MODELS = ASSETS / "models/item"
 
 # Material/worldgen input tables are shared core sources, not native views.
-JAVA = ROOT / "core/src/main/java/com/gregtech/gregtech"
+JAVA = ROOT / "core/src/main/java/gregtech"
 GEN_MATERIALS = ROOT / "tools/generated/materials-source.java.txt"
 MT_FILE = JAVA / "data/ImportedMaterialData.java"
 FORM_FILE = JAVA / "data/generated/MaterialForms.java"

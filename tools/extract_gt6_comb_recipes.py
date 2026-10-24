@@ -9,7 +9,7 @@ Every GT6 expression these rows use is mapped explicitly below; an expression th
 express is recorded as a comment instead of being guessed at.
 
 Inputs : gregtech6-master .../gregtech/items/MultiItemFood.java
-Output : src/main/java/com/gregtech/gregtech/content/recipe/generated/GTCombGen.java
+Output : src/main/java/gregtech/content/recipe/generated/GTCombGen.java
 """
 
 from __future__ import annotations
@@ -203,7 +203,7 @@ def main() -> int:
         print("   skip (%s): %s" % (why, line[:110].encode("ascii", "replace").decode()))
 
     lines = [
-        "package com.gregtech.gregtech.content.recipe.generated;",
+        "package gregtech.content.recipe.generated;",
         "",
         "/**",
         " * GT6's comb processing: the twenty {@code RM.Centrifuge.addRecipe1} rows of",

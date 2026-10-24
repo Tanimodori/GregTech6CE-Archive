@@ -1,9 +1,9 @@
-import com.gregtech.gregtech.api.material.GTMaterialRegistry;
-import com.gregtech.gregtech.api.mod.ModData;
-import com.gregtech.gregtech.content.creative.CreativeTabCatalog;
-import com.gregtech.gregtech.content.energy.EnergyNodeDefinitions;
-import com.gregtech.gregtech.content.energy.ZpmWorkRules;
-import com.gregtech.gregtech.content.plant.IconPlantCatalog;
+import gregtech.api.material.GTMaterialRegistry;
+import gregtech.api.mod.ModData;
+import gregtech.content.creative.CreativeTabCatalog;
+import gregtech.content.energy.EnergyNodeDefinitions;
+import gregtech.content.energy.ZpmWorkRules;
+import gregtech.content.plant.IconPlantCatalog;
 
 /** Pure catalog/arithmetic evidence, not a native registry or world run. */
 class SpecialStorageAudit {

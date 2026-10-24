@@ -150,12 +150,12 @@ def main():
     for i,name in enumerate(['','gem','dust','ingot','plate','plateGem']):
         ids = [str(k) for k,row in sorted(rows.items()) if row['priority']==i]
         if i and ids: priority_cases.append('            case '+','.join(ids)+' -> MaterialPrefix.'+name+';')
-    code = '''package com.gregtech.gregtech.data.generated;
+    code = '''package gregtech.data.generated;
 
-import com.gregtech.gregtech.api.material.GTMaterial;
-import com.gregtech.gregtech.api.material.GTMaterialRegistry;
-import com.gregtech.gregtech.api.material.MaterialProperty;
-import com.gregtech.gregtech.data.MaterialPrefix;
+import gregtech.api.material.GTMaterial;
+import gregtech.api.material.GTMaterialRegistry;
+import gregtech.api.material.MaterialProperty;
+import gregtech.data.MaterialPrefix;
 import java.util.Set;
 
 /** Generated from Gregorius Techneticies' LGPL-3.0-or-later MT/OP facts.
@@ -173,7 +173,7 @@ public final class MaterialDataFacts {
         }
     }
     public static boolean scannable(MaterialPrefix prefix) {
-        return prefix != null && SCANNABLE.contains(com.gregtech.gregtech.api.prefix.PrefixRegistry.sourceName(prefix.getName()));
+        return prefix != null && SCANNABLE.contains(gregtech.api.prefix.PrefixRegistry.sourceName(prefix.getName()));
     }
     public static MaterialPrefix priority(GTMaterial material) {
         return switch (material.getId()) {
@@ -183,7 +183,7 @@ public final class MaterialDataFacts {
     }
 }
 '''
-    target = ns.repo/'core/src/main/java/com/gregtech/gregtech/data/generated/MaterialDataFacts.java'
+    target = ns.repo/'core/src/main/java/gregtech/data/generated/MaterialDataFacts.java'
     target.write_text(code,encoding='utf-8')
     evidence = {'generator':'tools/integration/extract_material_data_rules.py','materials':list(rows.values()),
                 'scannable_prefixes':prefixes,'sources':{str(root/name):hashlib.sha256((root/name).read_bytes()).hexdigest()

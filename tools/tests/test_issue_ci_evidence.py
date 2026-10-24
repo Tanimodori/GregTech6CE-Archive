@@ -163,7 +163,7 @@ class IssueEvidenceTests(unittest.TestCase):
             for identity in expected:
                 self.assertEqual('gt6ce_structure_tracking:test_empty', expected_namespace(identity))
                 for wrong in ('gregtech_issue_audit:test_empty', 'gt6ce_structure_tracking:wrong_template',
-                              'gt6ce:test_empty', 'com.gregtech.gregtech.gametest.StructureTrackingTests'):
+                              'gt6ce:test_empty', 'gregtech.gametest.StructureTrackingTests'):
                     root = self.report(platform)
                     case = next(c for c in root.iter('testcase') if c.get('name') == identity.split('.', 1)[1])
                     case.set('classname', wrong)
@@ -301,7 +301,7 @@ class IssueEvidenceTests(unittest.TestCase):
         self.assertIn('-PaddonSample=true', workflow)
         self.assertIn('-PgameTestNamespaces=gregtech_issue_audit,gregtech_cover_issues,gregtech_pipe_auto,gt6ce_api_contracts,gt6ce_crystal_barrel,gt6ce_diesel_repair,gt6ce_legacy_energy,gt6ce_machine_performance', workflow)
         # The fixture deliberately depends on a registered SDK consumer, not a synthetic block.
-        fixture = (repo / 'multiversion/src/bootstrapGameTest/java/com/gregtech/gregtech/gametest/BehaviorStructureSafetyTests.java').read_text()
+        fixture = (repo / 'multiversion/src/bootstrapGameTest/java/gregtech/gametest/BehaviorStructureSafetyTests.java').read_text()
         self.assertIn('"addon_sample", "irrigator"', fixture)
 
     def test_each_legacy_namespace_must_execute(self):
@@ -705,8 +705,8 @@ class IssueEvidenceTests(unittest.TestCase):
             self.verify(ET.Element('testsuite'), 'neoforge')
 
     def test_only_exact_loader_api_mixin_exemption(self):
-        prefix = 'com/gregtech/gregtech/mixin/'
-        config = {'package': 'com.gregtech.gregtech.mixin',
+        prefix = 'gregtech/mixin/'
+        config = {'package': 'gregtech.mixin',
                   'mixins': ['GasImmersionMixin', 'EntityFallingOreDropMixin', 'NewEntityMixin'],
                   'client': ['BlockPaintColorMixin']}
         self.assertEqual(required_forge_mixin_mappings(config), {
@@ -718,10 +718,10 @@ class IssueEvidenceTests(unittest.TestCase):
         # Exercise the actual archive inspection/report return path. Compiler paths
         # and descriptor parsing are fixture boundaries; Mixin validation is real.
         repo = Path(__file__).resolve().parents[2]
-        config = {'package': 'com.gregtech.gregtech.mixin',
+        config = {'package': 'gregtech.mixin',
                   'mixins': ['GasImmersionMixin', 'EntityFallingOreDropMixin'],
                   'refmap': 'gregtech.refmap.json'}
-        mappings = {'com/gregtech/gregtech/mixin/EntityFallingOreDropMixin': {
+        mappings = {'gregtech/mixin/EntityFallingOreDropMixin': {
             'spawnAtLocation(Lnet/minecraft/world/level/ItemLike;)Lnet/minecraft/world/entity/item/ItemEntity;':
             'Lnet/minecraft/world/entity/Entity;m_19998_(Lnet/minecraft/world/level/ItemLike;)Lnet/minecraft/world/entity/item/ItemEntity;'}}
         refmap = json.dumps({'mappings': mappings, 'data': {'searge': mappings}}).encode()
@@ -752,7 +752,7 @@ class IssueEvidenceTests(unittest.TestCase):
             self.assertTrue(report['zip_crc_checked'])
 
     def test_gas_exemption_stays_loader_only(self):
-        source = (Path(__file__).resolve().parents[2] / 'multiversion/src/main/java/com/gregtech/gregtech/mixin/GasImmersionMixin.java').read_text()
+        source = (Path(__file__).resolve().parents[2] / 'multiversion/src/main/java/gregtech/mixin/GasImmersionMixin.java').read_text()
         self.assertEqual(source.count('@Inject('), 1)
         self.assertIn('method = "setFluidTypeHeight"', source)
         self.assertIn('remap = false', source)

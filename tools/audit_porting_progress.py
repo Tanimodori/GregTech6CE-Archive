@@ -34,7 +34,7 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 ROOT = Path(__file__).resolve().parents[1]
 GT6 = Path(r"F:\Dev\GregTech6\gregtech6-master\gregtech6-master\src\main\java")
-PORT_JAVA = native_path(ROOT / "src/main/java/com/gregtech/gregtech")
+PORT_JAVA = native_path(ROOT / "src/main/java/gregtech")
 DOCS = ROOT / "docs"
 
 # label -> (GT6 relative dir, port relative dirs)

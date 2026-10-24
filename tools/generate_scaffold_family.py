@@ -18,7 +18,7 @@ def generate():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding='utf-8')
     books = {v['gt6_id'] - 7100: v for v in json.loads((native_path(ROOT / 'src/main/resources/data/gt6ce/bookshelf_variants.json')).read_text())['variants'] if v['kind'] == 'metal'}
-    source = (native_path(ROOT / 'src/main/java/com/gregtech/gregtech/registry/GTStorageMetals.java')).read_text(encoding='utf-8')
+    source = (native_path(ROOT / 'src/main/java/gregtech/registry/GTStorageMetals.java')).read_text(encoding='utf-8')
     materials = dict(re.findall(r'new Spec\("([^"]+)", [^,]+\.(\w+),', source))
     names = dict(re.findall(r'^\s*S:gt.multitileentity\.(\d+)=(.*)$', (ROOT.parent / 'GregTech.lang').read_text(encoding='utf-8'), re.M))
     langs = {locale: json.loads((ASSETS / f'lang/{locale}.json').read_text(encoding='utf-8')) for locale in ('en_us','zh_cn')}

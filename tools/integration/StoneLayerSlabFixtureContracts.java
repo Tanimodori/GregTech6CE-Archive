@@ -1,7 +1,7 @@
-package com.gregtech.gregtech.gametest;
+package gregtech.gametest;
 
-import com.gregtech.gregtech.worldgen.GTCellNoise;
-import com.gregtech.gregtech.worldgen.GTStoneLayersGen;
+import gregtech.worldgen.GTCellNoise;
+import gregtech.worldgen.GTStoneLayersGen;
 
 /** No Minecraft stubs or copied noise: compile with the real core classes and test-only fixture. */
 public final class StoneLayerSlabFixtureContracts {

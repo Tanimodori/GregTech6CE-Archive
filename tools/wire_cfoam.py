@@ -32,9 +32,9 @@ text = io.open(be, encoding="utf-8").read()
 if 'register("cfoam"' not in text:
     old = """    /** GT6's fluid springs at bedrock (WorldgenFluidSpring). */"""
     new = """    /** GT6's drying construction foam ({@code MultiTileEntityCFoam}). */
-    public static final RegistryObject<BlockEntityType<com.gregtech.gregtech.blockentity.CFoamBlockEntity>> CFOAM =
+    public static final RegistryObject<BlockEntityType<gregtech.blockentity.CFoamBlockEntity>> CFOAM =
             BLOCK_ENTITY_TYPES.register("cfoam", () ->
-                    BlockEntityType.Builder.of(com.gregtech.gregtech.blockentity.CFoamBlockEntity::new,
+                    BlockEntityType.Builder.of(gregtech.blockentity.CFoamBlockEntity::new,
                             GTDecorBlocks.CFOAM_FRESH.get()).build(null));
 
 """ + old

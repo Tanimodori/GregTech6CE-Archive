@@ -8,7 +8,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-JAVA = ROOT / "core/src/main/java/com/gregtech/gregtech"
+JAVA = ROOT / "core/src/main/java/gregtech"
 RES = ROOT / "core/src/main/resources"
 LEGACY = {"panel_wood", "panel_concrete", "panel_cfoam", "panel_asphalt", "panel_colored_gray", "panel_colored_black"}
 

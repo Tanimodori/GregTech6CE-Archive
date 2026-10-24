@@ -6,7 +6,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT.parent / 'gregtech6-master/gregtech6-master/src/main/java/gregtech/worldgen/center'
-TARGET = ROOT / 'core/src/main/java/com/gregtech/gregtech/worldgen/center'
+TARGET = ROOT / 'core/src/main/java/gregtech/worldgen/center'
 
 
 def source(name):
@@ -16,8 +16,8 @@ def source(name):
 
 
 def write(name, license, fields, body):
-    text = license + 'package com.gregtech.gregtech.worldgen.center;\n'
-    text += 'import static com.gregtech.gregtech.worldgen.center.OriginSupport.*;\n'
+    text = license + 'package gregtech.worldgen.center;\n'
+    text += 'import static gregtech.worldgen.center.OriginSupport.*;\n'
     text += '/** Original Gregorius Techneticies geometry; platform operations use OriginWorld. */\n'
     text += 'public final class ' + name + ' {\n' + fields + body
     (TARGET / (name + '.java')).write_text('\n'.join(line.rstrip() for line in text.splitlines()) + '\n', encoding='utf-8')
@@ -66,7 +66,7 @@ for line in inventory.splitlines()[1:]:
     if line and line != '};':
         rows.append(line)
 (TARGET / 'OriginTestInventory.java').write_text(
-    license + 'package com.gregtech.gregtech.worldgen.center;\n'
+    license + 'package gregtech.worldgen.center;\n'
     '/** Original WorldgenTesting inventory slots, resolved by the native item adapter. */\n'
     'public final class OriginTestInventory { private OriginTestInventory() {}\n'
     'public static final java.util.List<String> ROWS=java.util.List.of(\n'

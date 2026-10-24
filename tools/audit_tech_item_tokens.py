@@ -27,7 +27,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-GENERATED = native_path(ROOT / "src/main/java/com/gregtech/gregtech")
+GENERATED = native_path(ROOT / "src/main/java/gregtech")
 TECH = GENERATED / "registry/GTTechnological.java"
 MULTI = GENERATED / "registry/GTMultiItemsGen.java"
 
@@ -70,7 +70,7 @@ def aliases() -> dict[str, str]:
 
 def referenced() -> dict[str, int]:
     counts: dict[str, int] = {}
-    catalog = ROOT / "core/src/main/java/com/gregtech/gregtech/content/recipe/generated"
+    catalog = ROOT / "core/src/main/java/gregtech/content/recipe/generated"
     for path in sorted(catalog.glob("GT*Gen.java")):
         for token in TOKEN.findall(path.read_text(encoding="utf-8")):
             counts[token] = counts.get(token, 0) + 1

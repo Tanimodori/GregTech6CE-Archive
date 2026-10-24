@@ -21,8 +21,8 @@ spec.loader.exec_module(generator)
 
 class MintedCoins(unittest.TestCase):
     def test_stack_specific_die_is_wired_to_item_renderer(self):
-        client = native_path(ROOT / "src/main/java/com/gregtech/gregtech/client")
-        item = (native_path(ROOT / "src/main/java/com/gregtech/gregtech/item/CoinItem.java")).read_text()
+        client = native_path(ROOT / "src/main/java/gregtech/client")
+        item = (native_path(ROOT / "src/main/java/gregtech/item/CoinItem.java")).read_text()
         aliases = (client / "MaterialClientModels.java").read_text()
         model = (client / "CoinItemBakedModel.java").read_text()
         renderer = (client / "CoinItemRenderer.java").read_text()

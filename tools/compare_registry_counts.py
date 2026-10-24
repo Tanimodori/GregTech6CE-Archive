@@ -13,7 +13,7 @@ import re
 from pathlib import Path
 
 GT6 = Path(r"f:\Dev\GregTech6\gregtech6-master\gregtech6-master\src\main\java\gregapi\data")
-PORT = native_path(Path(__file__).resolve().parents[1] / "src/main/java/com/gregtech/gregtech/data")
+PORT = native_path(Path(__file__).resolve().parents[1] / "src/main/java/gregtech/data")
 
 
 def count_any(path: Path) -> int:

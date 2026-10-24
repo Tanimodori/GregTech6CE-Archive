@@ -224,7 +224,7 @@ def main():
     sys.path.insert(0, str(arguments.repo / 'tools'))
     from native_layout import require_managed_writer
     if not arguments.check: require_managed_writer()
-    canonical = arguments.repo / 'core/src/main/java/com/gregtech/gregtech/content/recipe/generated/GTChemGen.java'
+    canonical = arguments.repo / 'core/src/main/java/gregtech/content/recipe/generated/GTChemGen.java'
     java_output = arguments.java_output or canonical
     report_output = arguments.report_output or arguments.repo / 'docs/integration/verification/alumina-fluid-unit-migration-20261023.json'
     output, report = prepare(canonical.read_text(encoding='utf-8'), arguments.source, arguments.compare_source)

@@ -17,7 +17,7 @@ CORE = ROOT / "core/src/main/resources/assets/gt6ce"
 
 class GearboxItemRoots(unittest.TestCase):
     def test_registered_families_inherit_drawable_geometry(self):
-        catalog = (ROOT / "core/src/main/java/com/gregtech/gregtech/content/energy/GearboxCatalog.java").read_text()
+        catalog = (ROOT / "core/src/main/java/gregtech/content/energy/GearboxCatalog.java").read_text()
         tiers = re.findall(r'new Tier\("([^"]+)"', catalog)
         for platform in (str(native_path("src")), str(native_path("neoforge/src"))):
             assets = ROOT / platform / "main/resources/assets/gt6ce"

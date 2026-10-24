@@ -1,11 +1,11 @@
-import com.gregtech.gregtech.api.energy.EnergyGate;
-import com.gregtech.gregtech.api.energy.EnergyNodeSpec;
-import com.gregtech.gregtech.api.material.GTMaterialRegistry;
-import com.gregtech.gregtech.api.mod.ModData;
-import com.gregtech.gregtech.content.energy.EnergyNodeDefinitions;
-import com.gregtech.gregtech.content.energy.OriginalRotaryConverter;
-import com.gregtech.gregtech.content.energy.SteamTurbineConversion;
-import com.gregtech.gregtech.data.GregTechTags;
+import gregtech.api.energy.EnergyGate;
+import gregtech.api.energy.EnergyNodeSpec;
+import gregtech.api.material.GTMaterialRegistry;
+import gregtech.api.mod.ModData;
+import gregtech.content.energy.EnergyNodeDefinitions;
+import gregtech.content.energy.OriginalRotaryConverter;
+import gregtech.content.energy.SteamTurbineConversion;
+import gregtech.data.GregTechTags;
 
 /** Offline observations only: native faces, fluids, world hazards and saved-world restart are not exercised. */
 class EnergyConverterAudit {

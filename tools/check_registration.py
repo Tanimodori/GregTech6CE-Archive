@@ -32,7 +32,7 @@ def main():
         subprocess.run([str(wrapper), 'compileJava', 'registrationContractClasspath',
                         '--console=plain', '-I', str(init), *sys.argv[1:]], cwd=ROOT, check=True)
         cp = classpath_file.read_text(encoding='utf-8')
-        anvil_test = native_path(ROOT / 'src/test/java/com/gregtech/gregtech/client/AnvilRenderContracts.java')
+        anvil_test = native_path(ROOT / 'src/test/java/gregtech/client/AnvilRenderContracts.java')
         fixture = temp / 'ModList.java'
         fixture.write_text('''package net.minecraftforge.fml;
 public final class ModList {
@@ -43,27 +43,27 @@ public final class ModList {
     }
 }
 ''', encoding='utf-8')
-        test = native_path(ROOT / 'src/test/java/com/gregtech/gregtech/registration/RegistrationContracts.java')
+        test = native_path(ROOT / 'src/test/java/gregtech/registration/RegistrationContracts.java')
         client_test = test.with_name('ClientModelContracts.java')
         tool_test = test.with_name('ToolInteractionContracts.java')
         piston_test = test.with_name('PistonEngineContracts.java')
         container_test = test.with_name('ContainerSensorContracts.java')
         rebuild_test = test.with_name('RebuildStateContracts.java')
         subprocess.run(['javac', '-proc:none', '-cp', cp, '-d', str(temp), str(fixture), str(test), str(client_test), str(tool_test), str(piston_test), str(container_test), str(rebuild_test), str(anvil_test)], check=True)
-        subprocess.run(['java', '-cp', str(temp) + os.pathsep + cp, 'com.gregtech.gregtech.client.AnvilRenderContracts'], check=True)
+        subprocess.run(['java', '-cp', str(temp) + os.pathsep + cp, 'gregtech.client.AnvilRenderContracts'], check=True)
         for args in ([], ['references-first'], ['catalog', str(ROOT / 'build/registration-material-catalog.json')], ['material-memory']):
             subprocess.run(['java', '-cp', str(temp) + os.pathsep + cp,
-                            'com.gregtech.gregtech.registration.RegistrationContracts', *args], check=True)
+                            'gregtech.registration.RegistrationContracts', *args], check=True)
         subprocess.run(['java', '-cp', str(temp) + os.pathsep + cp,
-                        'com.gregtech.gregtech.registration.ClientModelContracts'], check=True)
+                        'gregtech.registration.ClientModelContracts'], check=True)
         subprocess.run(['java', '-cp', str(temp) + os.pathsep + cp,
-                        'com.gregtech.gregtech.registration.ToolInteractionContracts'], check=True)
+                        'gregtech.registration.ToolInteractionContracts'], check=True)
         subprocess.run(['java', '-cp', str(temp) + os.pathsep + cp,
-                        'com.gregtech.gregtech.registration.PistonEngineContracts'], check=True)
+                        'gregtech.registration.PistonEngineContracts'], check=True)
         subprocess.run(['java', '-cp', str(temp) + os.pathsep + cp,
-                        'com.gregtech.gregtech.registration.ContainerSensorContracts'], check=True)
+                        'gregtech.registration.ContainerSensorContracts'], check=True)
         subprocess.run(['java', '-cp', str(temp) + os.pathsep + cp,
-                        'com.gregtech.gregtech.registration.RebuildStateContracts'], check=True)
+                        'gregtech.registration.RebuildStateContracts'], check=True)
 
 
 if __name__ == '__main__':

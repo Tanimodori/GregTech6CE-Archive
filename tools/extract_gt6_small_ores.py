@@ -86,7 +86,7 @@ def parse_port():
 
 def short_material(expr):
     expr = expr.strip()
-    expr = expr.replace("com.gregtech.gregtech.content.material.generated.OreMaterials.", "OM.")
+    expr = expr.replace("gregtech.content.material.generated.OreMaterials.", "OM.")
     expr = expr.replace("gregapi.data.", "")
     return expr
 

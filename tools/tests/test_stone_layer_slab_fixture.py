@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-PACKAGE = Path("multiversion/src/bootstrapGameTest/java/com/gregtech/gregtech/gametest")
+PACKAGE = Path("multiversion/src/bootstrapGameTest/java/gregtech/gametest")
 
 
 class StoneLayerSlabFixtureTests(unittest.TestCase):
@@ -23,8 +23,8 @@ class StoneLayerSlabFixtureTests(unittest.TestCase):
         self.assertTrue(javac and java,
                         "JDK 17+ is required; source guards alone cannot satisfy the real-Java regression")
         sources = [
-            ROOT / "core/src/main/java/com/gregtech/gregtech/worldgen/GTCellNoise.java",
-            ROOT / "core/src/main/java/com/gregtech/gregtech/worldgen/GTStoneLayersGen.java",
+            ROOT / "core/src/main/java/gregtech/worldgen/GTCellNoise.java",
+            ROOT / "core/src/main/java/gregtech/worldgen/GTStoneLayersGen.java",
             ROOT / PACKAGE / "StoneLayerSlabFixture.java",
             ROOT / "tools/integration/StoneLayerSlabFixtureContracts.java",
         ]
@@ -33,7 +33,7 @@ class StoneLayerSlabFixtureTests(unittest.TestCase):
                                             capture_output=True, text=True, timeout=30)
             self.assertEqual(0, compile_result.returncode, compile_result.stdout + compile_result.stderr)
             result = subprocess.run([java, "-cp", classes,
-                                     "com.gregtech.gregtech.gametest.StoneLayerSlabFixtureContracts"],
+                                     "gregtech.gametest.StoneLayerSlabFixtureContracts"],
                                     capture_output=True, text=True, timeout=30)
             self.assertEqual(0, result.returncode, result.stdout + result.stderr)
             self.assertIn("checks passed", result.stdout)

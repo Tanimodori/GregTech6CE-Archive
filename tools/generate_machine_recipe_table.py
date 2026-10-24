@@ -4,7 +4,7 @@
 Input : tools/gt6_basic_machine_recipes.json  (extracted from
         gregtech6-master/.../Loader_MultiTileEntities.java, tab "Basic Machines")
         core/src/main/java/.../content/machine/BasicMachineCatalog.java (tier counts)
-Output: core/src/main/java/com/gregtech/gregtech/data/BasicMachineCraftingRecipes.java
+Output: core/src/main/java/gregtech/data/BasicMachineCraftingRecipes.java
 
 The generated table carries the ORIGINAL GT6 pattern rows and key symbols for every
 port machine variant. Ingredient resolution (material forms, tier components,
@@ -18,7 +18,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-JAVA = ROOT / "core/src/main/java/com/gregtech/gregtech"
+JAVA = ROOT / "core/src/main/java/gregtech"
 SOURCE_JSON = Path(__file__).with_name("gt6_basic_machine_recipes.json")
 OUT = JAVA / "data/BasicMachineCraftingRecipes.java"
 
@@ -461,7 +461,7 @@ def main() -> int:
                 continue
             emit(port_name, 1, entry)
 
-    header = '''package com.gregtech.gregtech.data;
+    header = '''package gregtech.data;
 
 import java.util.List;
 import java.util.Map;

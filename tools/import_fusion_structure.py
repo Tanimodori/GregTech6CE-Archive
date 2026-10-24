@@ -8,7 +8,7 @@ from generator_output import write_or_check
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT.parent / 'gregtech6-master/gregtech6-master/src/main/java/gregtech/tileentity/multiblocks/MultiTileEntityFusionReactor.java'
-OUTPUT = ROOT / 'core/src/main/java/com/gregtech/gregtech/content/multiblock/SharedFusionStructure.java'
+OUTPUT = ROOT / 'core/src/main/java/gregtech/content/multiblock/SharedFusionStructure.java'
 
 def cells(source_path: Path):
     source = source_path.read_text(encoding='utf8').split('OCTAGONS =', 1)[1].split('};', 1)[0]
@@ -62,9 +62,9 @@ def cells(source_path: Path):
     return result
 
 def render(entries):
-    text = '''package com.gregtech.gregtech.content.multiblock;
+    text = '''package gregtech.content.multiblock;
 
-import com.gregtech.gregtech.api.multiblock.StructureGrid.Role;
+import gregtech.api.multiblock.StructureGrid.Role;
 import java.util.List;
 
 /** Generated from GT6 MultiTileEntityFusionReactor by tools/import_fusion_structure.py.

@@ -15,7 +15,7 @@ cp = (ROOT / 'multiversion/versions/1.20.1-forge/build/classpath/runGameTestServ
 cp += os.pathsep + str(ROOT / 'multiversion/versions/1.20.1-forge/build/classes/java/main')
 with tempfile.TemporaryDirectory(prefix='gt6-crucible-uv-') as folder:
     args=Path(folder)/'javac.args'
-    sources=[native_path(ROOT/'src/main/java/com/gregtech/gregtech/client/LargeCrucibleHullFace.java'), native_path(ROOT/'src/test/java/com/gregtech/gregtech/client/LargeCrucibleUvContracts.java')]
+    sources=[native_path(ROOT/'src/main/java/gregtech/client/LargeCrucibleHullFace.java'), native_path(ROOT/'src/test/java/gregtech/client/LargeCrucibleUvContracts.java')]
     args.write_text('\n'.join('"'+str(x).replace('\\','/')+'"' for x in ['-proc:none','-cp',cp,'-d',folder,*sources]),encoding='utf-8')
     subprocess.run(['javac','@'+str(args)],check=True,cwd=ROOT)
-    subprocess.run(['java','-cp',folder+os.pathsep+cp,'com.gregtech.gregtech.client.LargeCrucibleUvContracts'],check=True,cwd=ROOT)
+    subprocess.run(['java','-cp',folder+os.pathsep+cp,'gregtech.client.LargeCrucibleUvContracts'],check=True,cwd=ROOT)

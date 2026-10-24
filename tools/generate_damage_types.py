@@ -16,7 +16,7 @@ death message, plus a few flags:
 In 1.20.1 the same facts live in a data-driven `DamageType` (data/<ns>/damage_type/<id>.json) plus
 the vanilla damage-type tags, so this tool is the port of those flags. The 1.7.10 damage source
 classes themselves do not exist in 1.20.1: `DamageSource` is a thin holder around a registry holder.
-`com.gregtech.gregtech.damage.GTDamageTypes` is the port of `DamageSources`.
+`gregtech.damage.GTDamageTypes` is the port of `DamageSources`.
 
 Generated (do not edit by hand):
   - src/main/resources/data/gt6ce/damage_type/<id>.json

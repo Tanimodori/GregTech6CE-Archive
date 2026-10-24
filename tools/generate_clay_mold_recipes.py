@@ -18,7 +18,7 @@ ANY = SRC / 'gregapi/data/ANY.java'
 MOLD = SRC / 'gregtech/tileentity/tools/MultiTileEntityMold.java'
 LINES = RANDOM.read_text(encoding='utf-8').splitlines()
 OUT = ROOT / 'core/src/main/resources/data/gt6ce/recipes/clay_molds'
-JAVA = ROOT / 'core/src/main/java/com/gregtech/gregtech/content/recipe'
+JAVA = ROOT / 'core/src/main/java/gregtech/content/recipe'
 ROWS = {}
 FORMS = {}
 
@@ -119,7 +119,7 @@ files = ',\n'.join('            "clay_molds/' + name + '.json"' for name in sort
 # Keep exact source membership for these recipe ingredients without modifying unrelated material aliases.
 refs = {}
 owner = ''
-for line in (ROOT / 'core/src/main/java/com/gregtech/gregtech/data/generated/GT6Materials.java').read_text(encoding='utf-8').splitlines():
+for line in (ROOT / 'core/src/main/java/gregtech/data/generated/GT6Materials.java').read_text(encoding='utf-8').splitlines():
     m = re.search(r'public static final class (\w+)', line)
     if m: owner = m[1]
     m = re.search(r'public static final GTMaterial (\w+)\s*=', line)
@@ -130,14 +130,14 @@ for family, factories in [('STONE', ['stone', 'stonedcmp', 'stonecent', 'stoneel
     assert names and all(name in refs for name in names), family
     factory_members[family] = names
     refs[family] = ',\n                '.join(refs[name] for name in names)
-catalog = '''package com.gregtech.gregtech.content.recipe;
+catalog = '''package gregtech.content.recipe;
 
-import com.gregtech.gregtech.api.material.GTMaterial;
-import com.gregtech.gregtech.api.material.GTMaterialRegistry;
-import com.gregtech.gregtech.api.prefix.PrefixRegistry;
-import com.gregtech.gregtech.data.MaterialGroups;
-import com.gregtech.gregtech.data.MaterialPrefix;
-import com.gregtech.gregtech.data.generated.GT6Materials;
+import gregtech.api.material.GTMaterial;
+import gregtech.api.material.GTMaterialRegistry;
+import gregtech.api.prefix.PrefixRegistry;
+import gregtech.data.MaterialGroups;
+import gregtech.data.MaterialPrefix;
+import gregtech.data.generated.GT6Materials;
 import java.util.List;
 
 /** Generated from original GT6 MultiItemRandomTools and MTE firing rows; LGPL, original authors retained. */

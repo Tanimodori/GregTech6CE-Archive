@@ -14,7 +14,7 @@ import re
 PATTERNS = ("river", "sea", "swamp", "ocean", "water")
 
 hits = set()
-for path in glob.glob(str(native_path("src/main/java/com/gregtech/gregtech/**/*.java")), recursive=True):
+for path in glob.glob(str(native_path("src/main/java/gregtech/**/*.java")), recursive=True):
     text = io.open(path, encoding="utf-8", errors="replace").read()
     for match in re.finditer(r'fluid\(\s*"([A-Za-z0-9_]+)"', text):
         name = match.group(1)

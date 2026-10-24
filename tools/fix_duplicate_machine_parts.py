@@ -16,8 +16,8 @@ if __name__ == "__main__": require_managed_writer()
 import io
 import re
 
-PARTS = str(native_path("src/main/java/com/gregtech/gregtech/content/multiblock/LargeMachineParts.java"))
-MULTIBLOCKS = str(native_path("src/main/java/com/gregtech/gregtech/registry/GTMultiblocks.java"))
+PARTS = str(native_path("src/main/java/gregtech/content/multiblock/LargeMachineParts.java"))
+MULTIBLOCKS = str(native_path("src/main/java/gregtech/registry/GTMultiblocks.java"))
 
 parts = io.open(PARTS, encoding="utf-8").read()
 mblocks = io.open(MULTIBLOCKS, encoding="utf-8").read()

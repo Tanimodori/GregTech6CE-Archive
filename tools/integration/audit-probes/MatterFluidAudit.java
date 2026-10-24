@@ -1,9 +1,9 @@
-import com.gregtech.gregtech.api.material.GTMaterialRegistry;
-import com.gregtech.gregtech.api.material.MaterialProperty;
-import com.gregtech.gregtech.api.mod.ModData;
-import com.gregtech.gregtech.content.fluid.FluidDefinitions;
-import com.gregtech.gregtech.content.recipe.MatterConversionCatalog;
-import com.gregtech.gregtech.data.FluidCatalog;
+import gregtech.api.material.GTMaterialRegistry;
+import gregtech.api.material.MaterialProperty;
+import gregtech.api.mod.ModData;
+import gregtech.content.fluid.FluidDefinitions;
+import gregtech.content.recipe.MatterConversionCatalog;
+import gregtech.data.FluidCatalog;
 import java.util.Set;
 
 /** Catalog evidence only: no Minecraft fluid registration or native recipe execution. */

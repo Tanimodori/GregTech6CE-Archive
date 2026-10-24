@@ -30,7 +30,7 @@ class GlyphAndMiscTests(unittest.TestCase):
 
     def test_display_renderers_no_longer_use_minecraft_fonts(self):
         for name in ('SensorRenderer','MassStorageRenderer'):
-            source=(native_path(ROOT/f'src/main/java/com/gregtech/gregtech/client/{name}.java')).read_text(encoding='utf-8')
+            source=(native_path(ROOT/f'src/main/java/gregtech/client/{name}.java')).read_text(encoding='utf-8')
             self.assertNotIn('drawInBatch',source)
             self.assertIn('SixCellDisplayRenderer.draw',source)
             self.assertIn('DisplayFaceOrientation.rotation(facing)',source)

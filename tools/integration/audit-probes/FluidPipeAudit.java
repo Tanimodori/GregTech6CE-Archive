@@ -1,6 +1,6 @@
-import com.gregtech.gregtech.api.material.GTMaterialRegistry;
-import com.gregtech.gregtech.api.mod.ModData;
-import com.gregtech.gregtech.content.transport.fluid.FluidTransportDefinitions;
+import gregtech.api.material.GTMaterialRegistry;
+import gregtech.api.mod.ModData;
+import gregtech.content.transport.fluid.FluidTransportDefinitions;
 
 /** Catalog observations and existing core channel/hazard contracts, not native world execution. */
 class FluidPipeAudit {
@@ -15,7 +15,7 @@ class FluidPipeAudit {
                     + "|" + spec.magicProof() + "|" + spec.maxTemperature() + "|" + spec.flammability()
                     + "|" + spec.material().getMeltingPoint());
         }
-        var contracts = Class.forName("com.gregtech.gregtech.core.CoreBehaviorContracts");
+        var contracts = Class.forName("gregtech.core.CoreBehaviorContracts");
         var assertions = contracts.getDeclaredField("assertions");
         assertions.setAccessible(true);
         for (String method : new String[]{"fluidPipeCatalog", "fluidPipeChannels", "fluidPipeSafety"}) {

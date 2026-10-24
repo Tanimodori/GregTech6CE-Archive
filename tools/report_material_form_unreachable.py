@@ -22,8 +22,8 @@ import pathlib
 import re
 import sys
 
-PORT_MATERIALS = native_path(pathlib.Path("src/main/java/com/gregtech/gregtech/content/material"))
-FORMS = native_path(pathlib.Path("src/main/java/com/gregtech/gregtech/data/generated/MaterialForms.java"))
+PORT_MATERIALS = native_path(pathlib.Path("src/main/java/gregtech/content/material"))
+FORMS = native_path(pathlib.Path("src/main/java/gregtech/data/generated/MaterialForms.java"))
 PORT_DECL = re.compile(r"GTMaterial\s+(\w+)\s*=\s*\w+\(\s*(\d+)\s*,\s*\"([^\"]+)\"", re.M)
 ROW = re.compile(r'^\s+"([^"|]+)\|([A-Z_,]*)"', re.M)
 

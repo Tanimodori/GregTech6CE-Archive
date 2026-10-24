@@ -23,8 +23,8 @@ MANIFEST = native_path(ROOT / "src/main/resources/data/gt6ce/bookshelf_variants.
 RECIPES = native_path(ROOT / "src/main/resources/data/gt6ce/recipes/bookshelves")
 ORIGINAL_LOADER = (ROOT.parent / "gregtech6-master/gregtech6-master/src/main/java"
                    / "gregtech/loaders/b/Loader_MultiTileEntities.java")
-ALIASES = native_path(ROOT / "src/main/java/com/gregtech/gregtech/data/generated/MaterialRegistryExtras.java")
-MATERIALS = native_path(ROOT / "src/main/java/com/gregtech/gregtech/content/material/generated")
+ALIASES = native_path(ROOT / "src/main/java/gregtech/data/generated/MaterialRegistryExtras.java")
+MATERIALS = native_path(ROOT / "src/main/java/gregtech/content/material/generated")
 
 # Index is PlankData.PLANKS[] in GT6 LoaderWoodDictionary. The GT6-owned trees
 # have shipped plank textures here. Third-party pine/ebony plank models currently

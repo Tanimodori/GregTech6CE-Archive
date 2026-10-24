@@ -137,12 +137,12 @@ def parse(source, repo):
 
 def render(rows):
     lines = '\n'.join('        bind(%d, "%s", %s);' % (row['id'], row['name'], ', '.join(row['flags'])) for row in rows)
-    return '''package com.gregtech.gregtech.data.generated;
+    return '''package gregtech.data.generated;
 
-import com.gregtech.gregtech.api.addon.AddonMaterials;
-import com.gregtech.gregtech.api.material.GTMaterialRegistry;
-import com.gregtech.gregtech.api.material.MaterialProperty;
-import static com.gregtech.gregtech.api.material.MaterialProperty.*;
+import gregtech.api.addon.AddonMaterials;
+import gregtech.api.material.GTMaterialRegistry;
+import gregtech.api.material.MaterialProperty;
+import static gregtech.api.material.MaterialProperty.*;
 
 /** Generated from Gregorius Techneticies' LGPL-3.0-or-later MT/OreDictMaterial policy.
  * Regenerate with tools/integration/extract_material_decomposition.py. */
@@ -179,7 +179,7 @@ def main():
     from native_layout import require_managed_writer
     if not args.check:
         require_managed_writer()
-    java_output = args.java_output or args.repo / 'core/src/main/java/com/gregtech/gregtech/data/generated/MaterialDecompositionData.java'
+    java_output = args.java_output or args.repo / 'core/src/main/java/gregtech/data/generated/MaterialDecompositionData.java'
     report_output = args.report_output or args.repo / 'docs/integration/verification/material-decomposition-policy-20261023.json'
     rows = parse(args.source, args.repo)
     other = parse(args.compare_source, args.repo)

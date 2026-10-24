@@ -23,7 +23,7 @@ import os
 import re
 
 GT6_ROOT = r"F:\Dev\GregTech6\gregtech6-master\gregtech6-master\src\main\java"
-PORT_ROOT = str(native_path("src/main/java/com/gregtech/gregtech"))
+PORT_ROOT = str(native_path("src/main/java/gregtech"))
 LOADER = os.path.join(GT6_ROOT, "gregtech", "loaders", "b", "Loader_Worldgen.java")
 
 # GT6 class -> the port file(s) that implement it (checked by hand against §47-§68 of the porting notes).

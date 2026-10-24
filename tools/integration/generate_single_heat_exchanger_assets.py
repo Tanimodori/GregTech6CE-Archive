@@ -48,7 +48,7 @@ def main():
                     layer_faces[face] = data
                 elements.append({"from": [0, 0, 0], "to": [16, 16, 16], "faces": layer_faces})
             write(ASSETS / "models/block/machine" / (name + ".json"), {"parent": "minecraft:block/block", "render_type": "minecraft:cutout", "textures": textures, "elements": elements})
-    catalog = (ROOT / "core/src/main/java/com/gregtech/gregtech/content/energy/HeatExchangerCatalog.java").read_text(encoding="utf-8")
+    catalog = (ROOT / "core/src/main/java/gregtech/content/energy/HeatExchangerCatalog.java").read_text(encoding="utf-8")
     ids = re.findall(r'new Spec\("([^"]+)"', catalog)
     for item in ids:
         variants = {}

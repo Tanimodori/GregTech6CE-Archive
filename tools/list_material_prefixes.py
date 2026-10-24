@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PREFIX = native_path(ROOT / "src/main/java/com/gregtech/gregtech/data/MaterialPrefix.java")
+PREFIX = native_path(ROOT / "src/main/java/gregtech/data/MaterialPrefix.java")
 
 DEFINITION = re.compile(r"^\s{4,}(\w+)\s*=\s*(\w+)\(", re.M)
 

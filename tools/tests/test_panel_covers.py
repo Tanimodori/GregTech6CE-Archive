@@ -24,7 +24,7 @@ class PanelCoverResources(unittest.TestCase):
         self.assertEqual(issues,[])
 
     def test_every_runtime_panel_has_model_recipe_and_bilingual_help(self):
-        source=(native_path(ROOT/'src/main/java/com/gregtech/gregtech/content/cover/PanelCover.java')).read_text(encoding='utf-8')
+        source=(native_path(ROOT/'src/main/java/gregtech/content/cover/PanelCover.java')).read_text(encoding='utf-8')
         ids=set(re.findall(r'[A-Z_]+\("([a-z_]+)"\)',source))
         self.assertEqual(ids,set(MODELS));self.assertEqual(ids,set(RECIPES))
         for lang in ['en_us','zh_cn']:
@@ -41,9 +41,9 @@ class PanelCoverResources(unittest.TestCase):
             self.assertEqual(data['pattern'],pattern)
             self.assertEqual(set(data['key']),set(''.join(pattern))-{' '})
             self.assertEqual(data['result']['item'],'gt6ce:'+name)
-        source=(native_path(ROOT/'src/main/java/com/gregtech/gregtech/content/cover/PanelCoverRuntime.java')).read_text(encoding='utf-8')
+        source=(native_path(ROOT/'src/main/java/gregtech/content/cover/PanelCoverRuntime.java')).read_text(encoding='utf-8')
         # Dedicated client snapshots are required: these blocks have no open menu for syncing covers.
-        extender=(native_path(ROOT/'src/main/java/com/gregtech/gregtech/block/misc/ExtenderBlockEntity.java')).read_text(encoding='utf-8')
+        extender=(native_path(ROOT/'src/main/java/gregtech/block/misc/ExtenderBlockEntity.java')).read_text(encoding='utf-8')
         self.assertIn('getUpdatePacket()',extender)
         self.assertIn('sendBlockUpdated',source)
 

@@ -132,7 +132,7 @@ def java(classified):
     placeholders = sum(1 for row in classified if row[3] == "PLACEHOLDER")
     missing = sum(1 for row in classified if row[3] == "MISSING")
     lines = [
-        "package com.gregtech.gregtech.data.generated;",
+        "package gregtech.data.generated;",
         "",
         "import java.util.List;",
         "",

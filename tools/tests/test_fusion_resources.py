@@ -10,8 +10,8 @@ from pathlib import Path
 from collections import Counter
 
 ROOT = Path(__file__).resolve().parents[2]
-SHARED_JAVA = ROOT / 'multiversion/src/main/java/com/gregtech/gregtech'
-CORE_JAVA = ROOT / 'core/src/main/java/com/gregtech/gregtech'
+SHARED_JAVA = ROOT / 'multiversion/src/main/java/gregtech'
+CORE_JAVA = ROOT / 'core/src/main/java/gregtech'
 PLATFORMS = ('1.20.1-forge', '1.21.1-neoforge')
 
 

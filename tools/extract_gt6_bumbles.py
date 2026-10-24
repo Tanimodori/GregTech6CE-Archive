@@ -6,7 +6,7 @@ each *species tier* (`meta / 100`) to the comb it produces (`bumbleProductStack:
 registers one item per species and type, so it needs the same table keyed by port ids.
 
 Inputs : gregtech6-master .../gregtech/items/MultiItemBumbles.java
-Output : src/main/java/com/gregtech/gregtech/content/bumble/GTBumbleSpecies.java
+Output : src/main/java/gregtech/content/bumble/GTBumbleSpecies.java
 """
 
 from __future__ import annotations
@@ -68,7 +68,7 @@ def main() -> int:
     print("GT6 bee species: %d, comb tiers: %d" % (len(species), len(combs)))
 
     lines = [
-        "package com.gregtech.gregtech.content.bumble;",
+        "package gregtech.content.bumble;",
         "",
         "import java.util.LinkedHashMap;",
         "import java.util.List;",

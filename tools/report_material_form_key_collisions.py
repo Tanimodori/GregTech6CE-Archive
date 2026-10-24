@@ -27,7 +27,7 @@ import pathlib
 import re
 
 REPORT = pathlib.Path("docs/gt6-form-flags.json")
-FORMS = native_path(pathlib.Path("src/main/java/com/gregtech/gregtech/data/generated/MaterialForms.java"))
+FORMS = native_path(pathlib.Path("src/main/java/gregtech/data/generated/MaterialForms.java"))
 ROW = re.compile(r'^\s+"([^"|]+)\|([A-Z_,]*)"', re.M)
 
 

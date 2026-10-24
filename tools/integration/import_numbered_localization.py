@@ -39,18 +39,18 @@ def extract(repo, original):
     bee_file = native_path(original / 'src/main/java/gregtech/items/MultiItemBumbles.java')
     bees = read(bee_file)
     original_species, original_types = bumble_declarations(bees)
-    catalog = read(repo / 'core/src/main/java/com/gregtech/gregtech/content/bumble/GTBumbleSpecies.java')
+    catalog = read(repo / 'core/src/main/java/gregtech/content/bumble/GTBumbleSpecies.java')
     species = re.findall(r'new Species\((\d+),\s*' + LITERAL + r',\s*' + LITERAL, catalog)
     type_maps = []
     for directory in (str(native_path('src/main/java')), str(native_path('neoforge/src/main/java'))):
-        types = read(repo / directory / 'com/gregtech/gregtech/content/bumble/BumbleBeeType.java')
+        types = read(repo / directory / 'gregtech/content/bumble/BumbleBeeType.java')
         suffixes = dict(re.findall(r'^\s*(\w+)\("([^"]+)",', types, re.M))
         body = types.split('public int meta()', 1)[1].split('/** The scanned variant', 1)[0]
         type_maps.append({suffixes[name]: int(meta) for name, meta in
                           re.findall(r'case (\w+) -> (\d+);', body)})
     if type_maps[0] != type_maps[1] or set(type_maps[0].values()) != set(original_types):
         raise ValueError('Bumble state identities differ between original and platforms')
-    registered = read(repo / 'core/src/main/java/com/gregtech/gregtech/registry/GTMultiItemsGen.java')
+    registered = read(repo / 'core/src/main/java/gregtech/registry/GTMultiItemsGen.java')
     native_bees = {ident for ident, name in re.findall(LITERAL + r',\s*' + LITERAL + r',\s*"bumblebee"', registered)}
     aliases, english, evidence = {}, {}, {}
 
@@ -80,7 +80,7 @@ def extract(repo, original):
     if consumed != native_bees or {int(row[0]) for row in species} != set(original_species):
         raise ValueError('Bumble language import does not cover both complete registries')
 
-    facade = read(repo / 'core/src/main/java/com/gregtech/gregtech/data/generated/GT6Materials.java')
+    facade = read(repo / 'core/src/main/java/gregtech/data/generated/GT6Materials.java')
     symbols = {}
     for symbol, canonical in re.findall(r'GTMaterial\s+(\w+)\s*=\s*com\.gregtech\.gregtech\.content\.material\.generated\.\w+\.(\w+)', facade):
         symbols.setdefault(symbol, set()).add(canonical)
@@ -100,7 +100,7 @@ def extract(repo, original):
         if canonical in anvils:
             raise ValueError('Duplicate original anvil material: ' + canonical)
         anvils[canonical] = int(ident)
-    catalog = read(repo / 'core/src/main/java/com/gregtech/gregtech/content/tool/AnvilVariantCatalog.java')
+    catalog = read(repo / 'core/src/main/java/gregtech/content/tool/AnvilVariantCatalog.java')
     variants = re.findall(r'new Variant\("([^"]+)","([^"]+)",(\d+)L\)', catalog)
     if {material.lower() for _, material, _ in variants} != set(anvils):
         raise ValueError('Anvil material catalog differs from original registrations')

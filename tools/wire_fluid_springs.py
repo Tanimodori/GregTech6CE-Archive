@@ -31,7 +31,7 @@ decor = os.path.join(ROOT, "registry", "GTDecorBlocks.java")
 text = io.open(decor, encoding="utf-8").read()
 if "FluidSpringBlock" not in text:
     old = 'FLUID_SPRING = reg("fluid_spring", () -> new Block(props(MapColor.WATER, 3f).sound(SoundType.STONE)));'
-    new = ('FLUID_SPRING = reg("fluid_spring", () -> new com.gregtech.gregtech.block.FluidSpringBlock(\n'
+    new = ('FLUID_SPRING = reg("fluid_spring", () -> new gregtech.block.FluidSpringBlock(\n'
            '                props(MapColor.WATER, 3f).sound(SoundType.STONE)));')
     assert text.count(old) == 1, "fluid_spring anchor"
     io.open(decor, "w", encoding="utf-8", newline="\n").write(text.replace(old, new))
@@ -43,9 +43,9 @@ text = io.open(be, encoding="utf-8").read()
 if "FLUID_SPRING" not in text:
     old = """    /** GT6's berry bush (WorldgenBushes places it, players set its berry type). */"""
     new = """    /** GT6's fluid springs at bedrock (WorldgenFluidSpring). */
-    public static final RegistryObject<BlockEntityType<com.gregtech.gregtech.blockentity.FluidSpringBlockEntity>> FLUID_SPRING =
+    public static final RegistryObject<BlockEntityType<gregtech.blockentity.FluidSpringBlockEntity>> FLUID_SPRING =
             BLOCK_ENTITY_TYPES.register("fluid_spring", () ->
-                    BlockEntityType.Builder.of(com.gregtech.gregtech.blockentity.FluidSpringBlockEntity::new,
+                    BlockEntityType.Builder.of(gregtech.blockentity.FluidSpringBlockEntity::new,
                             GTDecorBlocks.FLUID_SPRING.get()).build(null));
 
 """ + old

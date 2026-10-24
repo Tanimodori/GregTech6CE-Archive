@@ -69,7 +69,7 @@ row('remote_activator',522,['TPE','BCd','xPT'],{'P':item('plate_chromium'),'T':i
 
 def run():
     for id,data in ROWS.items(): write(DATA/f'recipes/technology/{id}.json',data)
-    catalog=ROOT/'core/src/main/java/com/gregtech/gregtech/content/recipe/EquipmentCraftingCatalog.java'
+    catalog=ROOT/'core/src/main/java/gregtech/content/recipe/EquipmentCraftingCatalog.java'
     text=catalog.read_text(encoding='utf-8')
     for id in ROWS:
         entry=f'            "technology/{id}.json",\n'

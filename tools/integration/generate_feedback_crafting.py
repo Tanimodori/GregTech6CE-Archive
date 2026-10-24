@@ -26,7 +26,7 @@ for family,materials in [('metal',['copper','lead']),('steel',['blue_steel','red
             save('spike_'+family+'_'+mat+'_'+mode,{'type':'gt6ce:tool_shaped','pattern':pattern,
                  'key':{key:{'tag':'gt6ce:'+prefix+'/'+('tungsten_steel' if mat=='tungstensteel' else mat)} for key,prefix in [('B','tool_head_sword'),('T','screw'),('P','plate')]},
                  'result':{'item':'gt6ce:spike_'+family,'count':1,'nbt':{'BlockStateTag':{'mode':mode,'secondary':str(bool(secondary)).lower()}}}})
-catalog=ROOT/'core/src/main/java/com/gregtech/gregtech/content/recipe/EquipmentCraftingCatalog.java'
+catalog=ROOT/'core/src/main/java/gregtech/content/recipe/EquipmentCraftingCatalog.java'
 text=catalog.read_text(encoding='utf-8')
 anchor='    public static final java.util.List<String> FILES = java.util.List.of(\n'
 new=''.join('            '+json.dumps(f)+',\n' for f in files if '"'+f+'"' not in text)

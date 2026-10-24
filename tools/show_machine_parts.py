@@ -10,7 +10,7 @@ from native_layout import native_path
 import io
 import re
 
-PATH = str(native_path("src/main/java/com/gregtech/gregtech/content/multiblock/LargeMachineParts.java"))
+PATH = str(native_path("src/main/java/gregtech/content/multiblock/LargeMachineParts.java"))
 text = io.open(PATH, encoding="utf-8", errors="replace").read()
 parts = re.findall(r'new Part\((\d+),\s*"([a-z0-9_]+)"', text)
 print("parts now:", len(parts))

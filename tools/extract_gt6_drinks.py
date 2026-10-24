@@ -15,7 +15,7 @@ copied from `FL`), so the generated rows carry the field name (or, for the `FL.c
 registry name, which the port also uses verbatim).
 
 Generated (do not edit by hand):
-  src/main/java/com/gregtech/gregtech/data/generated/GTDrinksGen.java
+  src/main/java/gregtech/data/generated/GTDrinksGen.java
 
 Usage: python tools/extract_gt6_drinks.py [--check]
 """
@@ -118,9 +118,9 @@ def main() -> int:
         rows.setdefault(key, (food, saturation_value, stats + [radiation])) 
 
     lines = [
-        'package com.gregtech.gregtech.data.generated;',
+        'package gregtech.data.generated;',
         '',
-        'import com.gregtech.gregtech.content.food.GTDrinks;',
+        'import gregtech.content.food.GTDrinks;',
         '',
         'import java.util.List;',
         '',

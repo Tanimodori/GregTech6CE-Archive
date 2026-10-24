@@ -110,7 +110,7 @@ class SourcePolicyTests(unittest.TestCase):
         for source in ('class Foo { net.minecraft.world.level.Level level; }',
                        'class Foo { net /* separator */ .\n minecraft.world.level.Level level; }',
                        'class Foo { Object tag = net.neoforged.neoforge.common.Tags.class; }',
-                       'class Foo { com.gregtech.gregtech.platform.Adapter adapter; }',
+                       'class Foo { gregtech.platform.Adapter adapter; }',
                        r'class Foo { n\u0065t.minecraft.world.level.Level level; }'):
             with self.subTest(source=source):
                 self.assertTrue(boundary_errors(path, source, core=True))
@@ -203,17 +203,17 @@ Component.translatable("gt." + suffix);
             expected_chinese({'item.gt6ce.name':'\U00020000'}, self.source, {})
 
     def test_test_resources_and_nested_classes_are_forbidden_in_production(self):
-        stems = {'com/gregtech/gregtech/jei/JeiMachineIndexTests'}
-        self.assertTrue(is_test_entry('com/gregtech/gregtech/jei/JeiMachineIndexTests$Inner.class', stems, set()))
-        self.assertTrue(is_test_entry('com/gregtech/gregtech/gametest/NewTest.class', set(), set()))
+        stems = {'gregtech/jei/JeiMachineIndexTests'}
+        self.assertTrue(is_test_entry('gregtech/jei/JeiMachineIndexTests$Inner.class', stems, set()))
+        self.assertTrue(is_test_entry('gregtech/gametest/NewTest.class', set(), set()))
         self.assertTrue(is_test_entry('data/gregtech_repair/structures/test_empty.nbt', set(), set()))
-        self.assertFalse(is_test_entry('com/gregtech/gregtech/registry/GTBlocks.class', stems, set()))
+        self.assertFalse(is_test_entry('gregtech/registry/GTBlocks.class', stems, set()))
 
     def test_resource_namespace_gate_rejects_stale_roots_and_encoded_references(self):
         valid = {'assets/gt6ce/models/item/example.json': '{"parent":"gt6ce:item/example"}',
                  'data/minecraft/tags/items/example.json': '{"values":["gt6ce:example"]}',
                  'META-INF/gregtech6/NOTICE': 'Source assets/gregtech/ and gregtech: are historical evidence',
-                 'com/gregtech/gregtech/Example.class': 'Java package identity stays unchanged'}
+                 'gregtech/Example.class': 'Java package identity stays unchanged'}
 
         def inspect_files(files):
             buffer = io.BytesIO()

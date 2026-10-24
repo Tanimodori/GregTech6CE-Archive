@@ -8,7 +8,7 @@ from pathlib import Path
 
 SRC = Path(r"f:\Dev\GregTech6\gregtech6-master\gregtech6-master\src\main\java\gregapi\data\MT.java")
 OUT = Path(
-    r"f:\Dev\GregTech\GregTech6\src\main\java\com\gregtech\gregtech\data\generated\MaterialCompositionData.java"
+    r"f:\Dev\GregTech\GregTech6\src\main\java\gregtech\data\generated\MaterialCompositionData.java"
 )
 
 ASSIGN_RE = re.compile(r"^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(\w+)\s*\(")
@@ -190,13 +190,13 @@ def main() -> None:
         )
 
     body = "\n".join(entries)
-    java = f"""package com.gregtech.gregtech.data.generated;
+    java = f"""package gregtech.data.generated;
 
-import com.gregtech.gregtech.api.material.GTMaterial;
-import com.gregtech.gregtech.api.material.GTMaterialRegistry;
-import com.gregtech.gregtech.api.material.GTValues;
-import com.gregtech.gregtech.api.material.MaterialComponent;
-import com.gregtech.gregtech.api.material.MaterialChemistry;
+import gregtech.api.material.GTMaterial;
+import gregtech.api.material.GTMaterialRegistry;
+import gregtech.api.material.GTValues;
+import gregtech.api.material.MaterialComponent;
+import gregtech.api.material.MaterialChemistry;
 
 /** Auto-generated from GT6 MT.java composition chains. */
 public final class MaterialCompositionData {{

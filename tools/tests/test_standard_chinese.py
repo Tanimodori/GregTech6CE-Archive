@@ -126,13 +126,13 @@ class StandardChineseTests(unittest.TestCase):
 
     def test_bumble_species_and_scanned_states_keep_original_numeric_identity(self):
         aliases = read_json(ROOT / CONFIG_PATH / 'aliases.json')
-        data = (ROOT / 'core/src/main/java/com/gregtech/gregtech/content/bumble/GTBumbleSpecies.java').read_text(encoding='utf-8')
+        data = (ROOT / 'core/src/main/java/gregtech/content/bumble/GTBumbleSpecies.java').read_text(encoding='utf-8')
         species = re.findall(r'new Species\((\d+),\s*"([^"]+)"', data)
         # Original MultiItemBumbles.make: four base metas and their +5 scanned counterparts.
         states = {'drone': 0, 'princess': 1, 'queen': 2, 'dead': 4,
                   'scanned_drone': 5, 'scanned_princess': 6, 'scanned_queen': 7, 'scanned_dead': 9}
         self.assertEqual(len(species), 80)
-        registrations = (ROOT / 'core/src/main/java/com/gregtech/gregtech/registry/GTMultiItemsGen.java').read_text(encoding='utf-8')
+        registrations = (ROOT / 'core/src/main/java/gregtech/registry/GTMultiItemsGen.java').read_text(encoding='utf-8')
         registered = set(re.findall(r'"([^"]+)",\s*"[^"]+",\s*"bumblebee"', registrations))
         self.assertEqual(registered, {prefix + '_' + state for _, prefix in species for state in states},
                          'Regeneration must not drop the scanned bee items')

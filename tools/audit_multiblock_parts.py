@@ -16,7 +16,7 @@ import io
 import re
 
 GT6 = r"F:\Dev\GregTech6\gregtech6-master\gregtech6-master\src\main\java\gregtech\loaders\b\Loader_MultiTileEntities.java"
-PORT_PARTS = str(native_path("src/main/java/com/gregtech/gregtech/content/multiblock/LargeMachineParts.java"))
+PORT_PARTS = str(native_path("src/main/java/gregtech/content/multiblock/LargeMachineParts.java"))
 
 text = io.open(GT6, encoding="utf-8", errors="replace").read()
 flat = re.sub(r"\s+", " ", text)

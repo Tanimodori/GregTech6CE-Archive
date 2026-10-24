@@ -30,8 +30,8 @@ def missing_prefixes() -> list[str]:
     """Names from the comparison report that have no port item/block form."""
     import json
     report = json.loads(pathlib.Path("docs/prefix-condition-comparison.json").read_text(encoding="utf-8"))
-    prefix = native_path(pathlib.Path("src/main/java/com/gregtech/gregtech/data/MaterialPrefix.java")).read_text(encoding="utf-8")
-    registry = native_path(pathlib.Path("src/main/java/com/gregtech/gregtech/data/MaterialPrefixes.java")).read_text(encoding="utf-8")
+    prefix = native_path(pathlib.Path("src/main/java/gregtech/data/MaterialPrefix.java")).read_text(encoding="utf-8")
+    registry = native_path(pathlib.Path("src/main/java/gregtech/data/MaterialPrefixes.java")).read_text(encoding="utf-8")
     item_fields = set(re.findall(r"MaterialPrefix\s+(\w+)\s*;", prefix))
     blocks = set(re.findall(r'\bblock\(\s*"(\w+)"', registry))
     return [name for name in report["conditions"] if name not in item_fields and name not in blocks]

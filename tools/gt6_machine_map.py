@@ -12,7 +12,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-JAVA = ROOT / "core/src/main/java/com/gregtech/gregtech"
+JAVA = ROOT / "core/src/main/java/gregtech"
 
 # port machine name -> original GT6 machine name (Basic Machines tab), same tier
 SAME_NAME = {

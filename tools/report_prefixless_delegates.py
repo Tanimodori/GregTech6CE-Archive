@@ -20,9 +20,9 @@ from native_layout import native_path
 import pathlib
 import re
 
-PREFIX = native_path(pathlib.Path("src/main/java/com/gregtech/gregtech/data/MaterialPrefix.java"))
-REGISTRY = native_path(pathlib.Path("src/main/java/com/gregtech/gregtech/data/MaterialPrefixes.java"))
-BLOCKS = native_path(pathlib.Path("src/main/java/com/gregtech/gregtech/api/prefix/BlockMaterialPrefix.java"))
+PREFIX = native_path(pathlib.Path("src/main/java/gregtech/data/MaterialPrefix.java"))
+REGISTRY = native_path(pathlib.Path("src/main/java/gregtech/data/MaterialPrefixes.java"))
+BLOCKS = native_path(pathlib.Path("src/main/java/gregtech/api/prefix/BlockMaterialPrefix.java"))
 
 
 def main() -> None:

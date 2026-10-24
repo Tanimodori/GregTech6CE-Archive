@@ -390,9 +390,9 @@ def write_java(materials: dict[str, dict], generator_flags: list[str]) -> None:
             by_id.setdefault(material_id, set()).update(data["flags"])
 
     lines = [
-        "package com.gregtech.gregtech.data.generated;",
+        "package gregtech.data.generated;",
         "",
-        "import com.gregtech.gregtech.api.material.GTMaterial;",
+        "import gregtech.api.material.GTMaterial;",
         "",
         "import java.util.Collections;",
         "import java.util.HashMap;",

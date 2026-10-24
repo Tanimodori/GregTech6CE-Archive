@@ -118,11 +118,11 @@ def emit_enum(t) -> str:
     )
 
 
-header = '''package com.gregtech.gregtech.api.tool;
+header = '''package gregtech.api.tool;
 
-import com.gregtech.gregtech.api.material.GTMaterial;
-import com.gregtech.gregtech.api.prefix.MaterialPrefix;
-import com.gregtech.gregtech.client.ToolIconSets;
+import gregtech.api.material.GTMaterial;
+import gregtech.api.prefix.MaterialPrefix;
+import gregtech.client.ToolIconSets;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
@@ -219,7 +219,7 @@ footer = '''
     }
 
     public String translationKey() {
-        return "tool." + com.gregtech.gregtech.GregTech.MODID + "." + id;
+        return "tool." + gregtech.GregTech.MODID + "." + id;
     }
 
     @Override

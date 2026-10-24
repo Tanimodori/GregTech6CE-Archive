@@ -64,7 +64,7 @@ def main():
             out=root/f'blockstates/{id}.json';write(out,{'variants':states});models[str(out.relative_to(ns.repo))]=sha(out)
             out=root/f'models/item/{id}.json';write(out,{'parent':f'gt6ce:block/machine/energy/{id}'});models[str(out.relative_to(ns.repo))]=sha(out)
     for key,data in langs.items():write(ns.repo/f'core/src/main/resources/assets/gt6ce/lang/{key}.json',data)
-    p=ns.repo/'core/src/main/java/com/gregtech/gregtech/content/creative/SourceCreativeCatalog.java'
+    p=ns.repo/'core/src/main/java/gregtech/content/creative/SourceCreativeCatalog.java'
     s=p.read_text(encoding='utf-8')
     if 'initSteamTurbines();' not in s:s=s.replace('initMagnets();','initMagnets();\ninitSteamTurbines();')
     s=re.sub(r'private static void initSteamTurbines\(\)\{[\s\S]*?\}\n','',s)

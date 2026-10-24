@@ -1,10 +1,10 @@
-import com.gregtech.gregtech.api.energy.EnergyGate;
-import com.gregtech.gregtech.api.energy.EnergyPackets;
-import com.gregtech.gregtech.api.material.GTMaterialRegistry;
-import com.gregtech.gregtech.api.mod.ModData;
-import com.gregtech.gregtech.content.energy.EnergyNodeDefinitions;
-import com.gregtech.gregtech.content.energy.TransformerControlState;
-import com.gregtech.gregtech.data.GregTechTags;
+import gregtech.api.energy.EnergyGate;
+import gregtech.api.energy.EnergyPackets;
+import gregtech.api.material.GTMaterialRegistry;
+import gregtech.api.mod.ModData;
+import gregtech.content.energy.EnergyNodeDefinitions;
+import gregtech.content.energy.TransformerControlState;
+import gregtech.data.GregTechTags;
 
 /** Core observations only; native transfer, world ticking and NBT are not instantiated. */
 class TransformerAudit {

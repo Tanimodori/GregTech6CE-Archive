@@ -40,7 +40,7 @@ def main():
     reverse = collections.defaultdict(set)
     files = {}
     material_symbols = {}
-    symbols = (ROOT / 'core/src/main/java/com/gregtech/gregtech/data/generated/GT6Materials.java').read_text(encoding='utf-8')
+    symbols = (ROOT / 'core/src/main/java/gregtech/data/generated/GT6Materials.java').read_text(encoding='utf-8')
     for symbol, name in re.findall(r'GTMaterial\s+(\w+)\s*=\s*com\.gregtech\.gregtech\.content\.material\.generated\.\w+\.(\w+)', symbols):
         material_symbols[symbol] = name
 
@@ -153,8 +153,8 @@ def main():
         alias('itemGroup.gt6ce.' + native, 'itemGroup.' + legacy)
     # Dynamic names contain a source material and meta value; do not use an English
     # StoneVariant display argument inside a Chinese format string.
-    stone = (ROOT / 'core/src/main/java/com/gregtech/gregtech/block/stone/StoneType.java').read_text(encoding='utf-8')
-    variants = (ROOT / 'core/src/main/java/com/gregtech/gregtech/block/stone/StoneVariant.java').read_text(encoding='utf-8')
+    stone = (ROOT / 'core/src/main/java/gregtech/block/stone/StoneType.java').read_text(encoding='utf-8')
+    variants = (ROOT / 'core/src/main/java/gregtech/block/stone/StoneVariant.java').read_text(encoding='utf-8')
     for ident, folder in re.findall(r'\w+\("([^"]+)",\s*"([^"]+)"', stone):
         for meta, suffix, label in re.findall(r'\w+\((\d+),\s*"([^"]+)",\s*"([^"]+)"', variants):
             material = english.get('material.gt6ce.' + ident.replace('_', ''), ident.replace('_', ' ').title())
@@ -164,7 +164,7 @@ def main():
                 output.setdefault(key, english[key])
             alias(f'block.gt6ce.stone_{ident}_{suffix}', f'{folder}.{meta}')
             alias(f'block.gt6ce.stone_{ident}_{suffix}_slab', f'{folder}.slab.0.{meta}')
-    books = (ROOT / 'core/src/main/java/com/gregtech/gregtech/content/book/ColoredBookRules.java').read_text(encoding='utf-8')
+    books = (ROOT / 'core/src/main/java/gregtech/content/book/ColoredBookRules.java').read_text(encoding='utf-8')
     for ident, original in re.findall(r'new Variant\("([^"]+)",(\d+),', books):
         alias('item.gt6ce.' + ident, 'gt.multiitem.books.' + original)
         alias('item.gt6ce.' + ident + '.tooltip', 'gt.multiitem.books.' + original + '.tooltip')

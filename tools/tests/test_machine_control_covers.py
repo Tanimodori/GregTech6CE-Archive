@@ -32,7 +32,7 @@ class MachineControlCoverResources(unittest.TestCase):
         self.assertGreaterEqual(count, 12)
 
     def test_java_catalog_and_crafting_patterns_agree(self):
-        source = (native_path(ROOT / 'src/main/java/com/gregtech/gregtech/content/cover/MachineCoverSpec.java')).read_text(encoding='utf-8')
+        source = (native_path(ROOT / 'src/main/java/gregtech/content/cover/MachineCoverSpec.java')).read_text(encoding='utf-8')
         declared = set(re.findall(r'\("([a-z0-9_]+)","([a-z0-9_/]+)",-?\d+\)', source))
         self.assertEqual(declared, {(name, texture) for name, texture, *_ in SPECS})
         for name, _, pattern, *_ in SPECS:

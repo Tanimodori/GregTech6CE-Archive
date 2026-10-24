@@ -83,7 +83,7 @@ for material, kind, enchant, level in entries:
     grouped[material].setdefault(kind, []).append((enchant, level))
 
 lines = [
-    "package com.gregtech.gregtech.content.recipe.generated;",
+    "package gregtech.content.recipe.generated;",
     "",
     "import java.util.List;",
     "",

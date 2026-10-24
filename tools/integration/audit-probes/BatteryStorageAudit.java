@@ -1,10 +1,10 @@
-import com.gregtech.gregtech.api.material.GTMaterialRegistry;
-import com.gregtech.gregtech.api.material.MaterialItemDefinitions;
-import com.gregtech.gregtech.api.mod.ModData;
-import com.gregtech.gregtech.content.energy.BatteryBoxDefinitions;
-import com.gregtech.gregtech.content.energy.BatteryBoxState;
-import com.gregtech.gregtech.content.energy.ChemicalBatterySpec;
-import com.gregtech.gregtech.content.energy.ItemBatteryRules;
+import gregtech.api.material.GTMaterialRegistry;
+import gregtech.api.material.MaterialItemDefinitions;
+import gregtech.api.mod.ModData;
+import gregtech.content.energy.BatteryBoxDefinitions;
+import gregtech.content.energy.BatteryBoxState;
+import gregtech.content.energy.ChemicalBatterySpec;
+import gregtech.content.energy.ItemBatteryRules;
 import java.util.ArrayList;
 
 /** Pure-state observations with explicit fake slot adapters, not native item/world simulation. */

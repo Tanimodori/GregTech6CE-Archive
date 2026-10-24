@@ -10,7 +10,7 @@ A target is emitted only when every original key resolves to a known 1.20.1 coun
 anything else is reported instead of being invented.
 
 Inputs : tools/gt6_multiblock_recipes.json
-Output : src/main/java/com/gregtech/gregtech/data/MultiblockCraftingRecipes.java
+Output : src/main/java/gregtech/data/MultiblockCraftingRecipes.java
 """
 
 from __future__ import annotations
@@ -27,7 +27,7 @@ import json
 import re
 from pathlib import Path
 
-JAVA = native_path(Path(__file__).resolve().parents[1] / "src/main/java/com/gregtech/gregtech")
+JAVA = native_path(Path(__file__).resolve().parents[1] / "src/main/java/gregtech")
 SOURCE_JSON = Path(__file__).with_name("gt6_multiblock_recipes.json")
 LOGISTICS_SOURCE_JSON = Path(__file__).with_name("gt6_logistics_core_recipe.json")
 LOGISTICS_WIRE_JSON = Path(__file__).with_name("gt6_logistics_wire_recipe.json")
@@ -295,7 +295,7 @@ def translate(expr: str, default_material: str | None = None) -> str | None:
 
 def legacy_block_ids() -> dict[str, list[str]]:
     """Port block id of every legacy `large*` machine, read from BasicMachineDefinitions."""
-    src = (Path(__file__).resolve().parents[1] / "core/src/main/java/com/gregtech/gregtech/content/machine/BasicMachineCatalog.java").read_text(encoding="utf-8")
+    src = (Path(__file__).resolve().parents[1] / "core/src/main/java/gregtech/content/machine/BasicMachineCatalog.java").read_text(encoding="utf-8")
     short = {m.group(1): m.group(2) for m in re.finditer(
         r'MAT_SHORT\.put\(Materials\.(\w+),\s*"([a-z_0-9]+)"\)', src)}
     result: dict[str, list[str]] = {}
@@ -319,7 +319,7 @@ def legacy_block_ids() -> dict[str, list[str]]:
 
 def original_part_ids() -> dict[str, str]:
     """Read numeric GT6 ids at the registry boundary, avoiding a second block-name table."""
-    parts = Path(__file__).resolve().parents[1] / "core/src/main/java/com/gregtech/gregtech/content/multiblock"
+    parts = Path(__file__).resolve().parents[1] / "core/src/main/java/gregtech/content/multiblock"
     src = "\n".join((parts / name).read_text(encoding="utf-8") for name in
                     ("SharedLargeMachineParts.java", "OriginalMultiblockPartData.java"))
     return {original_id: block_id for original_id, block_id in re.findall(
@@ -416,7 +416,7 @@ def main() -> int:
     build("Logistics Core", ["logistics_core"], "", False, None)
     build("Logistics Wire", ["logistics_wire"], "", False, None)
 
-    header = '''package com.gregtech.gregtech.data;
+    header = '''package gregtech.data;
 
 import java.util.List;
 import java.util.Map;

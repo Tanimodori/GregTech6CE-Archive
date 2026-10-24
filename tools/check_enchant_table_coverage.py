@@ -21,7 +21,7 @@ import io
 import json
 import re
 
-CATALOG = _NativePath(__file__).resolve().parents[1] / "core/src/main/java/com/gregtech/gregtech/content/recipe/generated"
+CATALOG = _NativePath(__file__).resolve().parents[1] / "core/src/main/java/gregtech/content/recipe/generated"
 TABLE = str(CATALOG / "GTEnchantmentTable.java")
 FIELDS = str(CATALOG / "GTMaterialFields.java")
 LANG = str(native_path("src/main/resources/assets/gt6ce/lang/zh_cn.json"))

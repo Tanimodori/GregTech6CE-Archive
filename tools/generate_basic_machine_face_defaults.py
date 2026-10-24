@@ -31,11 +31,11 @@ def main():
         if name in families:assert families[name]==javafaces,(name,tier,'tier-dependent source faces require separate rows')
         families[name]=javafaces
         rows.append('\t'.join(map(str,[name,tier,entry['registryId'],p.get('NBT_CHEAP_OVERCLOCKING')=='T',p.get('NBT_EFFICIENCY',10000),p.get('NBT_NEEDS_IGNITION')=='T',p.get('NBT_NO_CONSTANT_POWER')=='T',*faces])).lower())
-    out=ROOT/'core/src/main/java/com/gregtech/gregtech/content/machine/OriginalBasicMachineFaces.java'
+    out=ROOT/'core/src/main/java/gregtech/content/machine/OriginalBasicMachineFaces.java'
     code='''/* GregTech-6 Team / Gregorius Techneticies; LGPL-3.0-or-later.
  * Generated from the original Basic Machines registrations by tools/generate_basic_machine_face_defaults.py. */
-package com.gregtech.gregtech.content.machine;
-import com.gregtech.gregtech.api.energy.MachineFaceMasks;
+package gregtech.content.machine;
+import gregtech.api.energy.MachineFaceMasks;
 public final class OriginalBasicMachineFaces {
     private OriginalBasicMachineFaces() {}
     public static MachineFaceMasks defaults(String name) {return switch(name) {

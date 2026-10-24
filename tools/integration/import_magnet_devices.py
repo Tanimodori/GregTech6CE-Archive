@@ -87,7 +87,7 @@ def main():
                 models[str(item_path.relative_to(ns.repo))] = sha(item_path)
     for locale, data in locales.items():
         (ns.repo/f'core/src/main/resources/assets/gt6ce/lang/{locale}.json').write_text(json.dumps(data, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
-    catalog = ns.repo/'core/src/main/java/com/gregtech/gregtech/content/creative/SourceCreativeCatalog.java'
+    catalog = ns.repo/'core/src/main/java/gregtech/content/creative/SourceCreativeCatalog.java'
     text = catalog.read_text(encoding='utf-8')
     if 'initMagnets();' not in text: text = text.replace('initThermal();', 'initThermal();\ninitMagnets();')
     text = re.sub(r'private static void initMagnets\(\)\{[\s\S]*?\}\n', '', text)

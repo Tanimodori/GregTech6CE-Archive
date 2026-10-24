@@ -1,7 +1,7 @@
-import com.gregtech.gregtech.api.machine.ItemPipeSpec;
-import com.gregtech.gregtech.api.material.GTMaterialRegistry;
-import com.gregtech.gregtech.api.mod.ModData;
-import com.gregtech.gregtech.content.transport.ItemPipeCatalog;
+import gregtech.api.machine.ItemPipeSpec;
+import gregtech.api.material.GTMaterialRegistry;
+import gregtech.api.mod.ModData;
+import gregtech.content.transport.ItemPipeCatalog;
 
 /** Shared catalog observations and the existing focused routing/delivery contracts, not native ticks. */
 class ItemPipeAudit {
@@ -18,7 +18,7 @@ class ItemPipeAudit {
                         + "|" + spec.restrictive() + "|" + spec.blocking());
             }
         }
-        var contracts = Class.forName("com.gregtech.gregtech.core.CoreBehaviorContracts");
+        var contracts = Class.forName("gregtech.core.CoreBehaviorContracts");
         var test = contracts.getDeclaredMethod("itemPipeRoutingAndDelivery");
         test.setAccessible(true);
         test.invoke(null);

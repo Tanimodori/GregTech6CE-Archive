@@ -60,7 +60,7 @@ for output, units, inputs in alloys[:5]:
     print("   %s x%d <- %s" % (output, units, " + ".join("%s x%d" % i for i in inputs)))
 
 lines = [
-    "package com.gregtech.gregtech.content.recipe.generated;",
+    "package gregtech.content.recipe.generated;",
     "",
     "import java.util.List;",
     "",

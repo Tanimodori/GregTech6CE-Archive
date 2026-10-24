@@ -19,7 +19,7 @@ import pathlib
 import re
 import sys
 
-GEN = native_path(pathlib.Path("src/main/java/com/gregtech/gregtech/content/book/GTBooksGen.java"))
+GEN = native_path(pathlib.Path("src/main/java/gregtech/content/book/GTBooksGen.java"))
 SEPARATOR = "\u0001"
 LITERAL = re.compile(r'"((?:[^"\\]|\\.)*)"')
 

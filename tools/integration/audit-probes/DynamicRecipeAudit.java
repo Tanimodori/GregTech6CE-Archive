@@ -1,10 +1,10 @@
-import com.gregtech.gregtech.api.material.GTMaterialRegistry;
-import com.gregtech.gregtech.api.material.MaterialItemDefinitions;
-import com.gregtech.gregtech.api.mod.ModData;
-import com.gregtech.gregtech.api.recipe.MachineWorkCost;
-import com.gregtech.gregtech.content.multiblock.LargeMachineProcessingRules;
-import com.gregtech.gregtech.data.BasicMachineOriginalParams;
-import com.gregtech.gregtech.data.MachineRecipeMapDefinitions;
+import gregtech.api.material.GTMaterialRegistry;
+import gregtech.api.material.MaterialItemDefinitions;
+import gregtech.api.mod.ModData;
+import gregtech.api.recipe.MachineWorkCost;
+import gregtech.content.multiblock.LargeMachineProcessingRules;
+import gregtech.data.BasicMachineOriginalParams;
+import gregtech.data.MachineRecipeMapDefinitions;
 import java.util.Set;
 
 /** Observes maintained core catalogs/costs. Does not load Minecraft recipes or perform processing. */
@@ -13,7 +13,7 @@ class DynamicRecipeAudit {
         var maps = MachineRecipeMapDefinitions.all();
         System.out.println("MAPS|" + maps.size() + "|needs_outputs|"
                 + maps.stream().filter(map -> map.mNeedsOutputs).count());
-        for (var map : new com.gregtech.gregtech.api.recipe.RecipeMapSpec[] {
+        for (var map : new gregtech.api.recipe.RecipeMapSpec[] {
                 MachineRecipeMapDefinitions.Bath, MachineRecipeMapDefinitions.Unboxinator}) {
             System.out.println("MAP|" + map.mNameLocal + "|" + map.mInputItemsCount + "|"
                     + map.mOutputItemsCount + "|" + map.mInputFluidCount + "|"
