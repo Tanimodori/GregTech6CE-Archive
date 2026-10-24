@@ -1,5 +1,7 @@
 # 验证账本
 
+2026-10-24 / 普通坩埚自动输入修复：双版补顶部物品能力，共用空缓存接收、禁止自动抽出的原版规则。双版编译、各两项原生 GameTest 通过，实际原版漏斗和 GT 料斗传输守恒。Forge 首次断言通过后保存时默认堆耗尽，测试堆 4g 重跑正常完成；NeoForge 正常完成。无客户端／存档重启／发行包／推送。见[修复记录](CRUCIBLE_AUTOMATION_INPUT.md)。
+
 2026-10-24 / 物品桶与水晶：双版生产源码编译通过，NeoForge / Forge 各三项集中 GameTest 通过；实际验证 12 个材料水晶身份、20 台充能器、33 个可解析手工配方、LU 充放能守恒及 13 种桶的容量与保存。125 模型、46 贴图引用、45 个原版中文名称及双版掉落表、4 个 EMI 分类通过静态核对。无客户端视觉／存档重启／交付 JAR／推送。见[说明](CRYSTAL_BARREL_COMPLETION.md)和[来源回执](verification/crystal-barrel-20261024.json)。
 
 2026-10-24 / 机器 tick 优化：双版主代码编译通过；最终 Forge／NeoForge 各七项原生 GameTest 通过（Gradle 合计 3m25s），覆盖配方顺序／数量／动态上下文、缓存失效、锅炉产汽与数据加载、邻接旋转拆换、流体回调、自动输入恢复与连续产量。完整 Forge 测试源码编译曾被旧电池测试的两处 chemistry() 调用阻塞；最终使用临时 init 只编译本批测试，不修改生产配置。未客户端仪表／真实存档重启／用户产线复测／新 JAR／推送；见[本批说明](MACHINE_TICK_OPTIMIZATION.md)及[回执](verification/machine-tick-optimization-20261024.json)。
