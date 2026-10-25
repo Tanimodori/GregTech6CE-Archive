@@ -28,6 +28,7 @@ public final class ExternalOreRecipeLifecycle {
         ExternalOreProcessing.clear();
         gregtech.content.recipe.NonOreMacerationRows.clear();
         gregtech.content.recipe.SourceOreOutputRows.clear();
+        SharedPurifiedCentrifugeRows.clear();
         gregtech.internal.material.MaterialDisplayBinding.invalidate();
     }
 }

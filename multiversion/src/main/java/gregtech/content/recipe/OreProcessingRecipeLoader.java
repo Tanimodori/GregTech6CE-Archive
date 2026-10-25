@@ -82,6 +82,7 @@ public class OreProcessingRecipeLoader implements InitializationStep {
         processVanillaOres();
         processMaceration();
         processWashing();
+        SharedPurifiedCentrifugeRows.initialize();
         processPurifiedRoutes();
         processSluiceRoutes();
         processReviewedFollowonRoutes();
@@ -459,29 +460,8 @@ public class OreProcessingRecipeLoader implements InitializationStep {
                 }
             }
 
-            if (ReviewedCinnabarFacts.supports(material)) {
-                SourceOreFollowonRows.centrifuge(material,ReviewedCinnabarFacts.INSTANCE);
-                continue; // source Cinnabar washing is handled by explicit reagent routes; replace owned centrifuge
-            }
-            if (ReviewedOreCentrifugeFacts.supports(material)) {
-                SourceOreFollowonRows.centrifuge(material, ReviewedOreCentrifugeFacts.INSTANCE);
-                // Retire only this producer's old row; a collision must not re-add the legacy recipe.
-                continue;
-            }
-            // ── Centrifuge: crushedPurified → crushedCentrifuged + second byproduct ──
-            if (MaterialPrefix.crushedCentrifuged.isValidFor(material)) {
-                ItemStack crushedPurified = mat(MaterialPrefix.crushedPurified, material, 1);
-                ItemStack crushedCentrifuged = mat(MaterialPrefix.crushedCentrifuged, material, 1);
-                if (!crushedPurified.isEmpty() && !crushedCentrifuged.isEmpty()) {
-                    ItemStack bypTiny = byProductTiny(byProds, 1, byProductTiny(byProds, 0, material));
-                    if (NonOreMacerationRows.reviewed(material))
-                        NonOreMacerationRows.register(material,MaterialPrefix.crushedPurified,"washing/purified",MachineRecipeMaps.Centrifuge,
-                                true,crushedPurified,new ItemStack[]{crushedCentrifuged,bypTiny},new long[]{CHANCE_100,CHANCE_50},null,120,EU_TIER);
-                    else MachineRecipeMaps.Centrifuge.addRecipe1(true, EU_TIER, 120,
-                            new long[]{CHANCE_100, CHANCE_50},
-                            crushedPurified, crushedCentrifuged, bypTiny);
-                }
-            }
+            // Centrifuge is a separate registered-form loop; Bath above is unchanged.
+
         }
     }
 

@@ -90,6 +90,7 @@ public final class MachineRecipeOverlay {
         ExternalOreProcessing.rebuild();
         gregtech.content.recipe.NonOreMacerationRows.rebuild();
         gregtech.content.recipe.SourceOreOutputRows.rebuild();
+        SharedPurifiedCentrifugeRows.rebuild();
         CompatRecipes.rebuild();
         MaterialDisplayBinding.invalidate();
         logged = 0;
@@ -160,6 +161,7 @@ public final class MachineRecipeOverlay {
         exclude.addAll(ExternalOreProcessing.owned());
         exclude.addAll(gregtech.content.recipe.NonOreMacerationRows.owned());
         exclude.addAll(gregtech.content.recipe.SourceOreOutputRows.owned());
+        exclude.addAll(SharedPurifiedCentrifugeRows.owned());
         // Maps created after the first reload still get one baseline. A captured map keeps its first snapshot.
         for (var map : RecipeMap.RECIPE_MAP_LIST) map.captureBaseline(exclude);
     }
