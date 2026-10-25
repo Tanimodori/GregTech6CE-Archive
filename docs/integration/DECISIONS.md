@@ -2,13 +2,38 @@
 
 2026-10-25 / `test` 分支完成 gregtech 品牌包名、公开 SDK／内部实现／游戏内容三层归属整理。独立目录双版完整打包、SDK 源码与 Javadoc、样例闭包及关键契约通过；gt6ce 资源 ID 和玩法代码保持，未验证游戏或旧存档，未合并 main。见[迁移记录](PACKAGE_BOUNDARY_MIGRATION.md)与[边界说明](JAVA_PACKAGE_BOUNDARIES.md)。
 
+## 2026-10-25 / 卡 57：认领表与严格争用接线
+
+- 新增纯 Java 17 的 `StructureClaimTable`；坐标和区块键由平台投影，支持严格排他、原子批量认领、逐格认领、按控制器释放，以及按部件区块转移/恢复预留。没有新增第三方来源、资产或依赖。
+- `WorldStructureClaims` 通过已有 `StructureLevelData` mixin 字段所持有的 `WorldData` 访问每个 ServerLevel 独立的表，随世界清理。`StructureClaims` 继续只是 `PartBindings` 的写入短路包装，`ClaimMemory` 继续只是扫描缓存。
+- core 保持无 Minecraft/fastutil 依赖；Forge/NeoForge 世界适配在 `WorldStructureClaims` 供应 fastutil primitive long map。端口派生缓存、真实区块事件、删除订阅、孤儿清理和 legacy 分流已接入。
+- 卡 57 的玩家语义已落到生产路径：控制器区块卸载后，仍加载的部件不可被竞争者抢走；控制器未加载且部件区块也卸载后，归属失效。控制器仍加载时，部件卸载转预留，区块加载事件同步恢复，早于 `hasChunkAt`、控制器扫描及调度预算。争用失败的 tracker 记录占用坐标并在条目删除后重新入队。
+- 双平台全部专门场景已通过：集中回归 Forge 279/279、NeoForge 270/270，结构跟踪各 35/35，覆盖严格争用、有界归属、负坐标预留恢复、重建部件缓存、孤儿清理、延迟 onLoad、legacy 与附属部件。既有测试断言未改写；旧抢占行为仅在 legacy 专门测试中保留，新 tracked 语义由新增测试明确验证。
+- 用户在默认全量运行期间明确要求现在关卡提交，卡 57 据此关闭。Forge 默认全量中止、NeoForge 默认全量未启动，全量验收仍未满足；不将部分运行或历史失败重写为通过。
+- 验证及未完成项见 [回执](verification/structure-claim-table-20261025.json)。
+
+## 2026-10-25 / 内置机器调参的有效能量范围补查
+
+- `MachineTuning` canonical 构造器只验证声明中同时存在的 `energyIn`、`energyInMin`、`energyInMax`；`MachineTuningRules.merge` 只合并附属声明，不会填内置值。原先把这一步等同最终合并检查的理由不成立，卡 50 及调参 API 的记录已更正。
+- 在补检查前扫描内置目录 260 行，其中 TU 7 行：标称能量越界为 0，TU 窗口为 1..16。无需内置兼容豁免。
+- `BasicMachineDefinitions.from` 先用内置值填齐 tuning 的空字段，再检查最终 `energyIn ∈ [energyInMin, energyInMax]`，失败抛 `IllegalStateException` 并带机器名、tier、标称输入和有效范围。合法的上下边界保留；不自动扩大未声明的窗口。`BasicMachineSpec` 的一般构造契约不扩大，本次检查仅作用于内置调参应用路径。
+- 新增部分覆盖、两个附属分别覆盖、合法边界、非能量字段覆盖及所有 TU 行的原生回归；全部内置行的范围审计也接入核心契约。问题回归 CI 显式启用 `gregtech_tuning`，报告门禁要求四个测试身份都实际执行。
+- 验证：核心机器契约 10494 条断言、声明类型契约 291 条断言、文档校验及其 19 项回归通过；Forge 1.20.1 / NeoForge 1.21.1 的 `gregtech_tuning` 均 4/4。原生测试使用 3g 堆，默认 1536m 的首次 Forge 启动耗尽内存，没有当作测试结果。证据见 [machine-tuning-effective-range-20261025.json](verification/machine-tuning-effective-range-20261025.json)。本轮没有跑完整问题回归、客户端玩法或存档重启。
+
+## 2026-10-25 / 附属 API 文档参考与校验（卡 61）
+
+- 跨类型约定与声明上限以 `ADDON_API.md` / `ADDON_API.zh-CN.md` 的顶层约定、上限章节为准；方法细节以 SDK Javadoc 为准。主题正文引用参考表，历史上游 minor 1–8 放入附录，不能当作 CE API 0 的功能门槛。
+- 卡 50 的 null 约定须按必填/可选及具体类型理解：builder / 工厂通常用 IAE，但现有 `BehaviorMachine.Builder.progress(null)` 在 `build()` 中仍抛 `NullPointerException("progress")`。本卡修正文档，不改变 SDK 行为。
+- `tools/check_addon_api_docs.py` 通过显式清单检查公开引用、签名参数名、bootstrap 入口误用、中英逐节结构、目录和站内链接、数字上限与名字模式。源码的数字字面量、常量别名、`AddonLimits.live(...)` 可静态核对；单位/默认哨兵与溢出公式的限制在清单中注明。独立 Gradle 任务和回归测试接入 `:core:check`。
+- 示例使用 `screen(String machineType, ...)`；旧签名兼容性由 `examples/addon-contracts` 的双平台 SDK-only 编译夹具验证。
+
 ## 2026-10-24 / 附属声明类型的一致性与关系校验（卡 50）
 
 共享上限收进包内 `AddonLimits`：能量 1e12、容量 1,024,000,000 mB、效率上限 100,000、默认 10,000（万分之一）。正则统一为 `AddonNames` 的预编译模式（纹理、段路径、资源路径、命名空间、前缀名），类内专用模式改为私有 `Pattern`；`LayoutRepeat.absoluteUp` 改用 `Math.addExact` / `Math.multiplyExact`。null 约定按位置划分：record canonical 构造器 NPE，builder/工厂/`build()` IAE，varargs 里的 null 元素走 `MachineFace.distinct` 的 Missing 消息。
 
 能量声明的面顺序不参与相等性，`faces()` 保留写入顺序；`capacity(0)` 在建完后等同未写。机器与零件的旧 `item` / `setItem` 语义各自保留，文档列出差异。`Line` 的 duration、presence 数量、null 输出，`CrucibleContent` 的负数，以及 `StackComposition.of` 的无效组分都保留改写，只补 Javadoc。
 
-注册期新增拒绝：`RecipeTable` 的最少输入不得超过输入格数；`MachineTuning` 三者同时给出时能量必须落在区间内（合并后的行也经同一 canonical 构造器检查，`MachineTuningRules` 不再重复查一次）；`MaterialDeclaration` 的矿副产不得重复（自引用允许）；`MaterialComposition` / `CrucibleReactionDeclaration` 的组分不得重复；`MaterialFormRequest` 的两个名字按材料名和前缀名规则校验。`MaterialDeclaration` 熔点高于沸点只告警；`MachineIo` 的自动面不要求出现在对应面列表（机器主动推送与管道被动存取独立）；前缀的 `materials` 与 `excludedMaterials` 重叠时排除优先。见[契约核对](ADDON_API_CONTRACT_AUDIT_20261024.md)。
+注册期新增拒绝：`RecipeTable` 的最少输入不得超过输入格数；`MachineTuning` 三者同时给出时能量必须落在区间内；canonical 构造器只覆盖附属间合并得到的完整三元组。和内置默认值合并发生在 `BasicMachineDefinitions.from`，该处须另外检查最终 `energyIn ∈ [energyInMin, energyInMax]`（见 2026-10-25 的补查记录）；`MaterialDeclaration` 的矿副产不得重复（自引用允许）；`MaterialComposition` / `CrucibleReactionDeclaration` 的组分不得重复；`MaterialFormRequest` 的两个名字按材料名和前缀名规则校验。`MaterialDeclaration` 熔点高于沸点只告警；`MachineIo` 的自动面不要求出现在对应面列表（机器主动推送与管道被动存取独立）；前缀的 `materials` 与 `excludedMaterials` 重叠时排除优先。见[契约核对](ADDON_API_CONTRACT_AUDIT_20261024.md)。
 
 ## 2026-10-24 / 附属 API 契约修复（卡 49）
 
@@ -2120,7 +2145,7 @@ Sensors null-NBT源登记可合法携带REV，生成器只为这组解析，避�
 - 新增 `MachineTuning` 和 `MachineTuningContributor`（`core/src/api`，ServiceLoader，服务文件 `META-INF/services/com.gregtech.gregtech.api.addon.MachineTuningContributor`）。`MachineTunings.collect()` 在 `BasicMachineDefinitions.specifications()` 中、`AddonMachineRuntime.install()` 之后、内置目录转成 spec 之前运行。
 - 键是 `machineName + tier`，与 `BasicMachineOriginalParams.find` 同键；只覆盖 `parallelLimit`、`energyIn`、`energyInMin`、`energyInMax`、`processingEfficiency`、`constantEnergy`、`cheapOverclocking`，其余字段保持内置值。
 - 冲突按字段判：同一 `(machineName, tier, field)` 被两个附属写成不同值时启动失败，并列出双方 addonId、字段和两个值；值相同则合并；同一附属重复声明同一字段失败。没有命中任何内置行的键也启动失败。
-- 合并后的值重新走 `BasicMachineSpec` 规范构造器；额外限制 `parallelLimit <= 65536` 和 `energyIn × parallelLimit` 不溢出 long。调过 `cheapOverclocking` 会把它标成 declared，调过能量范围会把 `energyRangeDeclared` 置真。
+- 附属覆盖值和内置默认值在 `BasicMachineDefinitions.from` 中合并，先检查最终 `energyIn ∈ [energyInMin, energyInMax]`，再重建 `BasicMachineSpec`（其规范构造器只检查范围本身，不保证标称能量在其中）；另限制 `parallelLimit <= 65536` 和 `energyIn × parallelLimit` 不溢出 long。调过 `cheapOverclocking` 会把它标成 declared，调过能量范围会把 `energyRangeDeclared` 置真。
 - 补丁只在内存中，每次启动重算，不写存档；移除附属后恢复内置值。启动日志逐字段打印 `[gt6ce] tuning: ...`，并写出 `config/gt6ce-tuning.txt`。v1 不提供数据包形式。
 - 验证：`AddonDeclarationTypeContracts` 增加 22 条断言（记录校验、合并、冲突、上限、溢出、报告顺序）；新增 `gregtech_tuning` 命名空间的 `MachineTuningTests`，Forge 与 NeoForge 各 1/1 required tests passed；`core:check`、两端 `compileJava`、`compileBootstrapGameTestJava`、`addonApiClosureCheck` 通过（core 111、两端 148 个 API 类）。未做客户端玩法、专服、存档重启验证。
 
@@ -2192,3 +2217,35 @@ Sensors null-NBT源登记可合法携带REV，生成器只为这组解析，避�
 - 迁移要求：地面格用一个“基岩类”匹配器，投影只比“是不是基岩类”；`nextProduct()` 在周期开始时读 9 格，带 `hasChunkAt` 保护，大矿放材料两次、小矿一次，与现在一致；44 个支撑是固定格；认领策略声明 `ATOMIC`。
 - 逐格认领：原版是逐格认领（ALIGN-036），列入 `PER_CELL` 的对比（卡 58 批次 3），建议保持 `ATOMIC`：这台钻机的能量入口要求已成型，未建完时的认领差异几乎没有出口。
 - 验证：只读对照，没有改代码，没有跑 Gradle，没有进游戏。
+
+## 2026-10-25 / 结构跟踪阶段 2 卡 54：固定格家族迁移
+
+- 固定格编译入口：`CompiledPattern` 新增 `FixedCell(dx,dy,dz,Cell)` 和 `compileFixed(...)`；`FixedStructures` 用 `Function<Direction, List<FixedCell>>` 声明一族固定格，按朝向缓存图样和足迹。既有 `LargeMachineLayouts.Layout` 路径不变。需要这个入口的有三类：轴向主控（六轴 `StructureGrid.offset`）、换热器（朝向固定 DOWN，但几何是世界轴）、坩埚和禁刷怪塔（几何是世界轴，不随朝向旋转）。
+- 聚变处理器：每个 CPU 格编译成“主选 18200 + 候选 18201/18202”，实际计数由 `Aggregate.Count.exactly(part(...), 3/12/12)` 判定。换位不破坏成型，改类型破坏成型。认领仍用 `fusionBindings`，`designHash` 传 0，不写设计号。
+- 投影声明：九个家族的结构格只比方块身份（`Projection.BLOCK`），AIR 格比 `isAir`（`Projection.AIR`），控制器格沿用 `Projection.FACING`。这些家族没有流体格或按属性判定的格子。坩埚源数据的两个空气格 role 是 CASING，图样必须按 `air` 标志显式声明 AIR，不能照搬 role。
+- 认领时机：`applyStructure` 只在整段匹配成功时调用，失败由 `releaseStructureClaims` 全部释放。锅炉和换热器的旧扫描在结构残缺时会保留仍合法格子的认领；迁移后改为“解体即释放全部”，与聚变、内爆及卡 53 的家族一致，接受附近控制器在此期间争用这些端口。设计号写入保持原样：只有 `FuelTurbineBlockEntity` 写（`fuelDesignHash` + `StructureDesigns.apply`），其余固定格家族 `designHash=0`。
+- 边沿同步：锅炉和换热器用 `structureFormedChanged` 维护 `structureOkay` 与客户端同步；坩埚用同一钩子写控制器上的 `CRUCIBLE_FORMED`（探针暂停内），部件上的该属性继续由 `MultiblockPortBlockEntity.bind/release` 维护。
+- 探针帧：`StructureTracking.evaluateDeclarative` 现在把 `applyStructure`/`releaseStructureClaims` 也放进 `openIncremental` 帧。认领会通过 `bind` 写部件的 `CRUCIBLE_FORMED`，这是评估自身产生的写入，不应被投影审计当成外部变化；此前它们在帧外，审计会看到“缓存 false、整段扫描 true”而误报。
+- 足迹与缓存：固定格家族不收紧足迹；`FixedStructures.Definition` 按 `Direction` 缓存 cells 和 `Footprint`，避免每次评估重建 886 格的聚变足迹。固定格家族没有 tag 格，`usesTags()` 为假。
+- 旧扫描：九个家族的 `scanStructure()` 全部保留，作为一致性检查的对照，删除在卡 59。
+- 验证：`gt6ce_structure_tracking` 双平台 26/26，`gt6ce_structure_incremental` 双平台 13/13，`gregtech_issue_audit` Forge 226/226、NeoForge 217/217。`gt6ce_structure_tracking` 的 140 次查询计数从轴向 legacy 4900 次方块读取、聚变 124040 次降到 tracked 0。证据见 [structure-tracking-fixed-families-20261025.json](verification/structure-tracking-fixed-families-20261025.json)。
+
+## 2026-10-25 / 卡 54 回归：残缺锅炉与换热器的建造杖绑定
+
+- 更正上面的“解体即释放全部”决定：锅炉与换热器的有效残缺部件需要保留绑定，供建造杖、放大镜和传感器找到控制器。运输仍由成型状态禁止。固定格迁移释放全部绑定会使锅炉从第二次局部建造起无法继续、换热器无法从残缺外壳补建。
+- 增量失败路径调用 `TrackedMultiblock.applyIncompleteStructure(PatternMatch)`；默认实现仍释放全部。只有锅炉、换热器按缓存里已匹配且可认领的格子更新绑定，不重新整段扫描，也不抢占其他控制器的部件。不存在的格子及旋转后不再属于结构的旧格子由原 `PartBindings.update` 释放。
+- 这个补丁可以独立于 55–59 落地。卡 58 整理认领策略、卡 59 删除旧扫描时，必须保留这里的玩家交互合同；不能只比较 `formed` 布尔值。
+- 测试一致性检查本身会调用旧扫描，旧扫描会补回合法格子的绑定，因此只验证两条路径的成型结果不足以捕获此回归。新增两项 `SensorSourceTests` 在关闭一致性检查和投影对照的情况下执行建造场景，并加入 issue CI 必跑清单；旧夹具在两次模拟玩家点击之间显式调度评估。
+- 验证：Forge 与 NeoForge 均 50/50 required tests passed（sensor source 11、结构跟踪 26、增量结构 13），双平台 `addonApiClosureCheck` 通过；报告校验器 42 项单测通过，两端实际报告中的新增两项均通过必跑检查。修复前复现、夹具修正和验证边界见 [回执](verification/builder-partial-bindings-20261025.json)。
+
+## 2026-10-25 / 结构跟踪阶段 2 卡 55：特殊家族图样与运行数据
+
+- 图样入口：`content.multiblock.SpecialStructures` 复用卡 53/54 的 `CompiledPattern`、重复组和聚合约束，不扩展增量调度器。储罐、物流核心、基岩钻机通过显式世界偏移编译固定格；避雷针使用 Layout 的固定底座加 `rod` 重复组；大型烤炉包装现有 Layout 定义。每个家族的足迹均由同一组图样格生成。
+- 储罐投影校正：旧 `HollowTankStructure.validate` 的内部谓词是 `BlockState.isAir()`，没有读取世界流体，也不允许水方块。因此本卡保留 AIR 投影，未照卡片中“内部流体格用 FLUID”的描述改变成型条件。液体保存在控制器 tank 中，罐内液量不属于结构判定；外壳只比方块身份。
+- 固定方块匹配：`PlainStructureBlocks` 增加内部 `fixedblock#<registry id>` 匹配器，供储罐和避雷针保留旧扫描只比方块身份的语义。它直接使用注册表，不依赖附属布局的 RESOLVED 缓存，不改变普通附属 plain 名称的解析。储罐仍在认领时要求可绑定的部件实体；避雷针继续不认领。
+- 避雷针：底座 44 格，杆柱无上限（受世界高度限制），最小杆长为 0；零杆柱仍可成型。足迹由匹配杆长加下一段生成，`applyStructure` 将匹配计数写回运行时 `rodLength`，用于天气概率和捕雷高度检查。
+- 物流核心：CPU 格接受万能 CPU、四种专用 CPU 或墙。每个计数聚合要求至少一个万能 CPU 或对应专用 CPU；数值从已匹配候选推导，万能各加 1、专用加 4，存储上限 108。声明 `PER_CELL`，运行时继续调用既有整组 `StructureClaims.update`，真正逐格认领仍留给卡 58。
+- 大型烤炉：匹配器接受 18042/18043，`Aggregate.SameBlock` 每次从缓存检查整组线圈的身份。保留的整段扫描改用显式组检查，移除 `ovenCoil[0]`，不再让候选匹配依赖扫描内的可变状态；旧扫描没有删除。
+- 基岩钻机：44 个支撑格和 9 个地面格。`bedrockfloor` 匹配原版基岩或宿主岩为基岩的 OreBlock；地面投影仅比较“是否基岩类”，不比较矿种或大小。对应的 `Projection.bedrockFloor()` 做此局部语义调整，其余 tracking 公共机制不改。矿物候选从扫描状态移出，`nextProduct()` 每个周期调用带 `hasChunkAt` 保护的 `drillingCandidates()`，大矿权重 2、小矿权重 1；任一地面区块不可用则不消耗本周期能量和润滑油。认领策略保持 ATOMIC。
+- 验证结果另见 VERIFICATION 和本卡 JSON 回执；实现接入不代表全量游戏测试已通过。
+- 卡 55 的原生旧夹具校正：原版钻机底层使用 18103 钻头；重放阀门后先通过 StructureTestSupport 等待结构重评估再执行有成型门控的流体操作；碎矿产物测试放置九格实际基岩矿，取消对已移除 deposit 字段的反射注入。三项在独立命名空间复测 3/3，通过不代表默认 1045 项套件已全绿。

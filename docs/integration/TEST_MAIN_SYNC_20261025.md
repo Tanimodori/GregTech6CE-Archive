@@ -26,3 +26,7 @@
 - 完整日志：`work/test-main-ci-build.log`、`work/ci-python-checks.log`；验包回执：`work/test-main-artifacts.json`。
 
 以上为本地证据。远端 Actions 成功后才报告远端通过。编译与自动检查均不等于客户端或旧存档验收。
+
+## 第二次同步与 1.21.1 交付
+
+合并 main `2bc693d2d`（包括结构认领表及后续修正），保持 test 包名与接口边界。适配新增 StructureClaimTable、PhysicalItemMass、ProgressSources 内部包名；同步新增 API 文档校验的类型分类和双语目录。NeoForge 1.21.1 完整 build 成功（14m42s，176 任务），含 core:check、源码边界、API 文档、SDK 样例及旧声明客户端编译；验包通过 1052 个当前共享类。日志 work/test-neo-latest-complete.log，验包回执 work/test-neo-delivery-artifact.json。未运行游戏，Forge 本批未构建。

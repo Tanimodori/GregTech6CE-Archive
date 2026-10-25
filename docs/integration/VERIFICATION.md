@@ -4,6 +4,8 @@
 
 2026-10-24 / 普通坩埚自动输入修复：双版补顶部物品能力，共用空缓存接收、禁止自动抽出的原版规则。双版编译、各两项原生 GameTest 通过，实际原版漏斗和 GT 料斗传输守恒。Forge 首次断言通过后保存时默认堆耗尽，测试堆 4g 重跑正常完成；NeoForge 正常完成。无客户端／存档重启／发行包／推送。见[修复记录](CRUCIBLE_AUTOMATION_INPUT.md)。
 
+2026-10-25 / 卡 57 按用户明确指示关闭：每世界认领/预留表、端口唯一归属来源、严格争用删除唤醒、卸载/恢复及延迟孤儿清理完成，legacy 路径保留。`:core:check`、双平台生产与 GameTest 编译、API 闭包及报告校验器 42 项测试通过；集中回归 Forge 279/279、NeoForge 270/270（结构跟踪各 35、增量各 18，问题回归各 226/217），场景 6/7/14/15/16/21/24 与既有替代绑定、原生区块生命周期、区块边界测试全部通过。默认全量验收未满足：Forge 运行中按用户关卡指示停止，NeoForge 未启动；已观察失败与限制保留在[回执](verification/structure-claim-table-20261025.json)，不记为全量通过。
+
 2026-10-24 / 物品桶与水晶：双版生产源码编译通过，NeoForge / Forge 各三项集中 GameTest 通过；实际验证 12 个材料水晶身份、20 台充能器、33 个可解析手工配方、LU 充放能守恒及 13 种桶的容量与保存。125 模型、46 贴图引用、45 个原版中文名称及双版掉落表、4 个 EMI 分类通过静态核对。无客户端视觉／存档重启／交付 JAR／推送。见[说明](CRYSTAL_BARREL_COMPLETION.md)和[来源回执](verification/crystal-barrel-20261024.json)。
 
 2026-10-24 / 机器 tick 优化：双版主代码编译通过；最终 Forge／NeoForge 各七项原生 GameTest 通过（Gradle 合计 3m25s），覆盖配方顺序／数量／动态上下文、缓存失效、锅炉产汽与数据加载、邻接旋转拆换、流体回调、自动输入恢复与连续产量。完整 Forge 测试源码编译曾被旧电池测试的两处 chemistry() 调用阻塞；最终使用临时 init 只编译本批测试，不修改生产配置。未客户端仪表／真实存档重启／用户产线复测／新 JAR／推送；见[本批说明](MACHINE_TICK_OPTIMIZATION.md)及[回执](verification/machine-tick-optimization-20261024.json)。
@@ -1827,3 +1829,23 @@ Forge开发47.4.20/Java17.0.10，Neo开发21.1.243/Java21.0.7，各3GiB/directCo
 新增 `gt6ce_structure_incremental` 命名空间（4 项）：合成图样的精确计数、同类方块、旋转和区块重载；单格破坏与修复的读取计数；四个家族各 2000 步模糊测试（固定种子 53000001–53000004）。Forge 1.20.1 与 NeoForge 1.21.1 均 **4/4 required tests passed**；既有 `gt6ce_structure_tracking` 在一致性检查打开后均 **26/26 required tests passed**。计数实测两端一致：断开第 6 层（共 12 层）时 `matchers=1`、`blockReads=1`，重复组截到 5 层且结构仍成型；修复时重读断点及以上共 7 格。双平台 `compileJava`、`addonApiClosureCheck`、`compileBootstrapGameTestJava` 通过。
 
 过程中修正：新命名空间缺少 `test_empty.nbt`（已补 Forge `structures/` 与 NeoForge `structure/` 两份）；模糊测试初始坐标在 31M–35M，超出 1.20.1 世界边界，触发原版 Aquifer 越界崩溃，已移到 27.0M–28.2M；命名空间测试堆从卡上的 3g 提到 6g。未跑两个平台的全量 `runGameTestServer`（阶段 1 分支上仍有既有的全量失败清单），客户端/专服、玩法实测、存档重启未做。证据与日志哈希见 [structure-tracking-declarative-core-20261024.json](verification/structure-tracking-declarative-core-20261024.json)。仅本地，未提交、未推送。
+
+## 2026-10-25 / 结构跟踪阶段 2 卡 54：固定格家族迁移
+
+新增 `CompiledPattern.FixedCell`、`compileFixed(...)` 和 `FixedStructures`。九个固定格家族改走 `Declarative`：聚变、内爆压缩机、大型锅炉、大型燃气涡轮、大型涡轮/大型发电机、FuelTurbine、大型换热器、禁刷怪塔、大型坩埚。聚变的处理器格用候选 18200/18201/18202 加计数聚合 3/12/12；FuelTurbine 保留设计号写入；锅炉、换热器和坩埚各自接管成型位的边沿同步。九个家族的 `CustomStructures` 手写足迹登记已删除，旧 `scanStructure()` 保留作一致性对照。
+
+分支基于 PR105（`9f4f066bb`）；`origin/main` 期间前进到 `4b3db53b7`，分支快进到该提交后重跑。上游 `d894b5899` 修复了控制器自身区块保存前的重载问题，旧基线上 `registeredMultiblockSurvivesRealUnloadAndStagedReload` 因此失败；快进后该用例通过。重编译后双平台结果：Forge `gregtech_issue_audit` **226/226**、`gt6ce_structure_tracking` **26/26**、`gt6ce_structure_incremental` **13/13**；NeoForge **217/217**、**26/26**、**13/13**；`addonApiClosureCheck` 两端通过。九个家族的新场景各含拆补，模糊测试 100–300 步；一致性检查与投影审计全程打开，零不一致。
+
+`gt6ce_structure_tracking` 的 140 次查询计数：轴向主控 legacy 140 次扫描 / 4900 次方块读取、聚变 124040 次，迁移后 tracked 均为 **0 / 0**。坩埚部件 `CRUCIBLE_FORMED` 翻转不标脏的场景 19 断言已补。过程中一致性检查抓到两处：坩埚空气格必须按 `air` 标志声明 `AIR`；认领时写部件 `CRUCIBLE_FORMED` 需放在增量探针帧内，否则投影审计把它当成外部变化。未跑 CI 的完整命名空间选择（`issue-regressions.yml` 里那串）、客户端/专服、玩法实测、存档重启。证据与日志哈希见 [structure-tracking-fixed-families-20261025.json](verification/structure-tracking-fixed-families-20261025.json)。仅本地，未提交、未推送。
+
+## 2026-10-25 / 结构跟踪阶段 2 卡 55：五个特殊家族
+
+`SpecialStructures` 将储罐、避雷针、物流核心、大型烤炉和基岩钻机接入 `Declarative`，复用卡 53/54 的编译图样、重复组和聚合约束。足迹从图样格生成，对应的 `CustomStructures` 登记删除；整段扫描保留作对照。储罐内部按实际旧扫描保持 AIR 投影；避雷针允许零杆柱且随匹配杆长更新前沿；物流核心声明 PER_CELL，运行时仍整组认领；大型烤炉用 SameBlock 检查整组线圈，并移除旧匹配器的 `ovenCoil[0]`；钻机只按基岩类地面匹配，每个产出周期重新读取矿物候选，大矿 2、小矿 1。
+
+双平台 `compileJava`、`compileBootstrapGameTestJava`、`addonApiClosureCheck` 通过（API 闭包每端 165 类）。定向测试 Forge **273/273**、NeoForge **264/264**：其中结构跟踪两端 **26/26**、增量两端 **18/18**（含本卡五项）、issue audit **226/226** 与 **217/217**、大型配方机各 **2/2**、储罐保存提示各 **1/1**。本卡固定种子模糊测试每个家族 300 步，储罐 3³/5³ 各 300 步，每端总计 1800 步；一致性检查和投影审计零不一致。另在关闭整段扫描对照时验证避雷针运行杆长和物流核心 CPU 数量确由增量路径写入。
+
+按卡片命令不带 `gameTestNamespaces` 跑默认套件：Forge 的 `gt6ce,gregtech_repair` 共 **1045 项，93 项失败**；NeoForge 默认仅 `gregtech_bootstrap`，共 **7 项，3 项失败**（原始材料目录、角色/组成金样、替代反应数量）。默认 NeoForge 套件不是整个项目的全量覆盖，不能用它替代上面的显式结构回归。Forge 失败中本卡相关的三项已修正，并在独立命名空间 **3/3** 复测通过：旧蓝图把 18103 钻头放成普通致密钛墙、阀门重新放置后未先重评估就做流体 I/O、碎矿产物测试反射读取已移除的 deposit 缓存（现放置真实九格基岩矿）。这三个源修正在默认套件 JVM 编译完成后进行；原 XML 仍保留原始失败，不从 93 中直接扣除，也未重跑 1045 项。物流显示 `previouspassdrivesallfourmetersandemitsredstone` 在卡 52 回执里已明确记录；其余默认失败没有逐项做未修改 checkout 的基线运行，不能全部宣称为既有问题。**默认套件全量门槛尚未满足。2026-10-25 用户同意先按实现与双平台定向验证关闭卡 55，剩余失败转后续专项排查，不据此宣称全量通过。**
+
+过程边界：最初误把全部 86 个命名空间组合，其中包括要求精确隔离环境的 nonore 审计和独立 JVM 的 restart 阶段；触发隔离断言后停止，未完成、不计作正式验收。第一次三项原生复测的模板过滤配置也在执行用例前停止，随后将原模板复制到独立命名空间并完成 3/3。Forge 首次定向运行另包含共享资源 JAR 打包和 3576 个原版资源补下载。所有尝试、选择范围、失败清单及日志/XML/源码哈希见 [structure-tracking-special-families-20261025.json](verification/structure-tracking-special-families-20261025.json)。
+
+默认测试改写的 23 份根目录审计 JSON 已备份到忽略的 `work/` 并恢复，未混入本卡修改。客户端手动玩法、独立存档重启和历史存档未验；本卡不改变保存格式。本批提交并创建 PR；默认套件剩余失败后续专项处理，整体移植仍未完成。
