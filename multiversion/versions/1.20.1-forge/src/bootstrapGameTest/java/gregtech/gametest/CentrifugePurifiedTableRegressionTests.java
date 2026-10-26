@@ -31,12 +31,12 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 public final class CentrifugePurifiedTableRegressionTests {
     // This is the oracle's historical baseline identity, NOT the current source commit.
     // Runtime fixtures are always read from this Forge test source set's classpath resource.
-    private static final String FIXTURE_SHA256 = "5eeaa209881576a4c54345176b039faea13c5d8399bf59f316bdb126e69f5d71";
-    private static final long FIXTURE_RAW_BYTES = 1235432L;
-    private static final long FIXTURE_GZIP_BYTES = 58162L;
-    private static final String FIXTURE_GZIP_SHA256 = "4fb6d5714bc04bd8a40313cb18513df19d76a1172fa070a7da995c0b0d477843";
-    private static final String FIXTURE_RAW_BASELINE_COMMIT = "29cf7d2d643d2977e32bc529dd90a97a68ab8c43";
-    private static final String FIXTURE_RAW_BASELINE_MANIFEST_SHA256 = "3a9277f48241d7484042ffdb803365ae4ff09a924befaead063553d1900570d5";
+    private static final String FIXTURE_SHA256 = "841660bb7d465ef24118f09ee952a9925b83d179f5c9f68c3672326dd2b9f360";
+    private static final long FIXTURE_RAW_BYTES = 1245676L;
+    private static final long FIXTURE_GZIP_BYTES = 60584L;
+    private static final String FIXTURE_GZIP_SHA256 = "78791f3a9c38fd0f74530a8875d1d9a3b98d23bbcbe9ce1a942f6a9564abd27c";
+    private static final String FIXTURE_RAW_BASELINE_COMMIT = "2609d976c116fd31fe328e5a78b093c7b8cd470d";
+    private static final String FIXTURE_RAW_BASELINE_MANIFEST_SHA256 = "29372bf1a8d2b8d1a40660fb860892c42efb67d57176b90ce4a3e60d2c9fbe02";
     private static final String INDEPENDENT_RULE_MATERIAL_BASELINE_COMMIT = "a1cd5bfd72d97926ebe9355ffdc19250e6992755";
     private static final String INDEPENDENT_RULE_MATERIAL_BASELINE_MANIFEST_SHA256 = "af1b38bdbb8540688917d5a44b3b7aadc5fa7df8f494edc90dabd0b595c8ea07";
     private static final Gson JSON = new GsonBuilder().disableHtmlEscaping().serializeNulls().create();
@@ -90,7 +90,7 @@ public final class CentrifugePurifiedTableRegressionTests {
                 boolean unresolvedPreserved = expectedUnresolved.equals(before.unresolved);
                 boolean electrolyzerPass = expectedElectrolyzer.equals(electrolyzerBefore.fullRows);
                 boolean passed = pairsPass && nonPurifiedPass && unresolvedPreserved && electrolyzerPass;
-                JsonObject result = object("schema", "gt6.centrifuge-resource-oracle-result", "schemaVersion", 2,
+                JsonObject result = object("schema", "gt6.centrifuge-resource-oracle-result", "schemaVersion", 3,
                         "status", passed ? "SCOPED_KNOWN_PHASE_GREEN_WITH_UNRESOLVED" : "RED",
                         "fixtureOrigin", "test_only_classpath_gzip", "fixtureRawBaselineCommit", FIXTURE_RAW_BASELINE_COMMIT,
                         "fixtureRawBaselineManifestSha256", FIXTURE_RAW_BASELINE_MANIFEST_SHA256,
@@ -140,13 +140,13 @@ public final class CentrifugePurifiedTableRegressionTests {
         require(bytes.length == FIXTURE_RAW_BYTES, "independent oracle byte size changed");
         require(sha(bytes).equals(FIXTURE_SHA256), "independent oracle bytes changed");
         JsonObject oracle = JsonParser.parseString(new String(bytes, StandardCharsets.UTF_8)).getAsJsonObject();
-        require(oracle.get("schema").getAsString().equals("gt6.centrifuge-pair-oracle") && oracle.get("schemaVersion").getAsInt() == 2, "wrong oracle schema");
+        require(oracle.get("schema").getAsString().equals("gt6.centrifuge-pair-oracle") && oracle.get("schemaVersion").getAsInt() == 3, "wrong oracle schema");
         require(oracle.get("fixtureRawBaselineCommit").getAsString().equals(FIXTURE_RAW_BASELINE_COMMIT), "validated raw baseline identity changed");
         require(oracle.get("fixtureRawBaselineManifestSha256").getAsString().equals(FIXTURE_RAW_BASELINE_MANIFEST_SHA256), "validated raw baseline manifest changed");
         require(oracle.get("independentRuleMaterialBaselineCommit").getAsString().equals(INDEPENDENT_RULE_MATERIAL_BASELINE_COMMIT), "independent rule/material baseline identity changed");
         require(oracle.get("independentRuleMaterialBaselineManifestSha256").getAsString().equals(INDEPENDENT_RULE_MATERIAL_BASELINE_MANIFEST_SHA256), "independent rule/material baseline manifest changed");
         require(oracle.get("knownMaterials").getAsInt() == 529 && oracle.get("expectedPairRows").getAsInt() == 1058, "independent known-pair scope changed");
-        require(oracle.getAsJsonObject("baselineCounts").get("nonPurified").getAsInt() == 292
+        require(oracle.getAsJsonObject("baselineCounts").get("nonPurified").getAsInt() == 295
                 && oracle.getAsJsonObject("baselineCounts").get("unresolvedRows").getAsInt() == 9
                 && oracle.getAsJsonObject("baselineCounts").get("electrolyzer").getAsInt() == 168, "validated raw baseline count scope changed");
         return oracle;

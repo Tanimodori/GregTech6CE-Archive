@@ -22,11 +22,11 @@ public final class CentrifugePairOracleResource {
     public enum Profile { FORGE_1_20_1, NEOFORGE_1_21_1 }
 
     private static final String FORGE_RESOURCE =
-            "/gregtech/gametest/oracles/forge-1.20.1/centrifuge-pair-oracle-v2.json.gz";
-    private static final long RAW_BYTES = 1235432L;
-    private static final String RAW_SHA256 = "5eeaa209881576a4c54345176b039faea13c5d8399bf59f316bdb126e69f5d71";
-    private static final long GZIP_BYTES = 58162L;
-    private static final String GZIP_SHA256 = "4fb6d5714bc04bd8a40313cb18513df19d76a1172fa070a7da995c0b0d477843";
+            "/gregtech/gametest/oracles/forge-1.20.1/centrifuge-pair-oracle-v3.json.gz";
+    private static final long RAW_BYTES = 1245676L;
+    private static final String RAW_SHA256 = "841660bb7d465ef24118f09ee952a9925b83d179f5c9f68c3672326dd2b9f360";
+    private static final long GZIP_BYTES = 60584L;
+    private static final String GZIP_SHA256 = "78791f3a9c38fd0f74530a8875d1d9a3b98d23bbcbe9ce1a942f6a9564abd27c";
     private static final long MAX_GZIP_BYTES = 262_144L;
     private static final long MAX_RAW_BYTES = 2_097_152L;
     private static final long MAX_ADMISSION_BYTES = 1_048_576L;
