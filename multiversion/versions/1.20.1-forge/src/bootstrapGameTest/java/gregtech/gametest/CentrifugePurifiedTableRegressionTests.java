@@ -402,10 +402,19 @@ public final class CentrifugePurifiedTableRegressionTests {
         h.getLevel().getServer().getPackRepository().getSelectedIds().forEach(packs::add);
         gregtech.api.addon.GregTechAddons.registeredIds().forEach(addons::add);
         var overlay = MachineRecipeOverlay.lastResult();
+        JsonObject worldgen = new JsonObject();
+        // Explicit common-settings allowlist; never dump environment, config files, or client settings.
+        for (var setting : new gregtech.GregTechConfig.Worldgen[] {
+                gregtech.GregTechConfig.Worldgen.NEXUS, gregtech.GregTechConfig.Worldgen.GEOLOGY,
+                gregtech.GregTechConfig.Worldgen.BEDROCK_ORES, gregtech.GregTechConfig.Worldgen.DEPOSITS,
+                gregtech.GregTechConfig.Worldgen.WATER_BODIES, gregtech.GregTechConfig.Worldgen.FLUID_SPRINGS,
+                gregtech.GregTechConfig.Worldgen.VEGETATION, gregtech.GregTechConfig.Worldgen.HIVES,
+                gregtech.GregTechConfig.Worldgen.SURFACE_ROCKS, gregtech.GregTechConfig.Worldgen.DUNGEONS })
+            worldgen.addProperty(setting.name(), setting.enabled());
         return object("mods", mods, "selectedPacks", packs, "addonIds", addons,
-                "configScope", "explicit_GregTech_public_settings_only; external_mod_configs_not_observed",
-                "config", object("logMaterials", gregtech.GregTechConfig.logMaterials,
-                        "explodeByOverload", gregtech.GregTechConfig.explodeByOverload(), "breakByOverload", gregtech.GregTechConfig.breakByOverload()),
+                "configScope", "explicit_GregTech_common_settings_only; client_and_external_mod_configs_not_observed",
+                "config", object("explodeByOverload", gregtech.GregTechConfig.explodeByOverload(),
+                        "breakByOverload", gregtech.GregTechConfig.breakByOverload(), "worldgen", worldgen),
                 "materialPhase", GTMaterialRegistry.registrationPhase().name(), "overlayApplications", MachineRecipeOverlay.applications(),
                 "overlayResult", object("removed", overlay.removed(), "added", overlay.added(), "rejected", overlay.rejected(), "baselineRows", overlay.baselineRows(), "skipped", overlay.skipped()),
                 "lifecycle", "GameTest_server_after_commonSetup_recipesReady_and_recipe_tag_overlay; two_consecutive_ticks_observed",
