@@ -31,14 +31,14 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 public final class CentrifugePurifiedTableRegressionTests {
     // This is the oracle's historical baseline identity, NOT the current source commit.
     // Runtime fixtures are always read from this Forge test source set's classpath resource.
-    private static final String FIXTURE_SHA256 = "841660bb7d465ef24118f09ee952a9925b83d179f5c9f68c3672326dd2b9f360";
-    private static final long FIXTURE_RAW_BYTES = 1245676L;
-    private static final long FIXTURE_GZIP_BYTES = 60584L;
-    private static final String FIXTURE_GZIP_SHA256 = "78791f3a9c38fd0f74530a8875d1d9a3b98d23bbcbe9ce1a942f6a9564abd27c";
-    private static final String FIXTURE_RAW_BASELINE_COMMIT = "2609d976c116fd31fe328e5a78b093c7b8cd470d";
-    private static final String FIXTURE_RAW_BASELINE_MANIFEST_SHA256 = "29372bf1a8d2b8d1a40660fb860892c42efb67d57176b90ce4a3e60d2c9fbe02";
-    private static final String INDEPENDENT_RULE_MATERIAL_BASELINE_COMMIT = "a1cd5bfd72d97926ebe9355ffdc19250e6992755";
-    private static final String INDEPENDENT_RULE_MATERIAL_BASELINE_MANIFEST_SHA256 = "af1b38bdbb8540688917d5a44b3b7aadc5fa7df8f494edc90dabd0b595c8ea07";
+    private static final String FIXTURE_SHA256 = "a661a67d65f3670c8e3633c1e9dcf3a32b4fbbb5ab48acfe524cd0738b354bb3";
+    private static final long FIXTURE_RAW_BYTES = 1273621L;
+    private static final long FIXTURE_GZIP_BYTES = 63233L;
+    private static final String FIXTURE_GZIP_SHA256 = "fb5a103f832da640f185de3a5f6f427e6c9eb0741c5320c098b25aa9893c860c";
+    private static final String FIXTURE_RAW_BASELINE_COMMIT = "1f01f48a07e0a852de54d5450360ddd33a87e809";
+    private static final String FIXTURE_RAW_BASELINE_MANIFEST_SHA256 = "2a6f9529154b3483183f0b487ae331f52983b56b7baeadd987266b99cd458c22";
+    private static final String INDEPENDENT_RULE_MATERIAL_BASELINE_COMMIT = "2609d976c116fd31fe328e5a78b093c7b8cd470d";
+    private static final String INDEPENDENT_RULE_MATERIAL_BASELINE_MANIFEST_SHA256 = "29372bf1a8d2b8d1a40660fb860892c42efb67d57176b90ce4a3e60d2c9fbe02";
     private static final Gson JSON = new GsonBuilder().disableHtmlEscaping().serializeNulls().create();
     private static final String[] OWNERS = {"NonOreMacerationRows", "SourceOreOutputRows", "ExternalOreProcessing", "CompatRecipes"};
 
@@ -90,8 +90,8 @@ public final class CentrifugePurifiedTableRegressionTests {
                 boolean unresolvedPreserved = expectedUnresolved.equals(before.unresolved);
                 boolean electrolyzerPass = expectedElectrolyzer.equals(electrolyzerBefore.fullRows);
                 boolean passed = pairsPass && nonPurifiedPass && unresolvedPreserved && electrolyzerPass;
-                JsonObject result = object("schema", "gt6.centrifuge-resource-oracle-result", "schemaVersion", 3,
-                        "status", passed ? "SCOPED_KNOWN_PHASE_GREEN_WITH_UNRESOLVED" : "RED",
+                JsonObject result = object("schema", "gt6.centrifuge-resource-oracle-result", "schemaVersion", 4,
+                        "status", passed ? "SCOPED_DEFAULT_539_SOURCE_GREEN" : "RED",
                         "fixtureOrigin", "test_only_classpath_gzip", "fixtureRawBaselineCommit", FIXTURE_RAW_BASELINE_COMMIT,
                         "fixtureRawBaselineManifestSha256", FIXTURE_RAW_BASELINE_MANIFEST_SHA256,
                         "independentRuleMaterialBaselineCommit", INDEPENDENT_RULE_MATERIAL_BASELINE_COMMIT,
@@ -122,7 +122,7 @@ public final class CentrifugePurifiedTableRegressionTests {
                         "electrolyzerMissingRawMultiplicity", missing(expectedElectrolyzer, electrolyzerBefore.fullRows),
                         "electrolyzerExtraRawMultiplicity", missing(electrolyzerBefore.fullRows, expectedElectrolyzer),
                         "electrolyzerFingerprintBefore", electrolyzerBefore.fingerprint, "electrolyzerFingerprintAfter", electrolyzerAfter.fingerprint,
-                        "unresolvedCoverage", "UNRESOLVED_PHASE_BINDINGS_NOT_COUNTED_AS_PAIR_PASS; raw-preservation-only",
+                        "unresolvedCoverage", "NONE_IN_OBSERVED_DEFAULT_539_SCOPE; external_phase_overrides_defer; not_original_runtime_parity",
                         "ownershipContract", oracle.get("ownershipContract"), "foreignEqualShapeContract", oracle.get("foreignEqualShapeContract"),
                         "dynamicProvidersInvoked", false, "recipeRegistrationOrReloadInvoked", false);
                 System.out.println("GT6_CENTRIFUGE_RESOURCE_ORACLE_RESULT " + canonical(result));
@@ -140,15 +140,18 @@ public final class CentrifugePurifiedTableRegressionTests {
         require(bytes.length == FIXTURE_RAW_BYTES, "independent oracle byte size changed");
         require(sha(bytes).equals(FIXTURE_SHA256), "independent oracle bytes changed");
         JsonObject oracle = JsonParser.parseString(new String(bytes, StandardCharsets.UTF_8)).getAsJsonObject();
-        require(oracle.get("schema").getAsString().equals("gt6.centrifuge-pair-oracle") && oracle.get("schemaVersion").getAsInt() == 3, "wrong oracle schema");
+        require(oracle.get("schema").getAsString().equals("gt6.centrifuge-pair-oracle") && oracle.get("schemaVersion").getAsInt() == 4, "wrong oracle schema");
         require(oracle.get("fixtureRawBaselineCommit").getAsString().equals(FIXTURE_RAW_BASELINE_COMMIT), "validated raw baseline identity changed");
         require(oracle.get("fixtureRawBaselineManifestSha256").getAsString().equals(FIXTURE_RAW_BASELINE_MANIFEST_SHA256), "validated raw baseline manifest changed");
         require(oracle.get("independentRuleMaterialBaselineCommit").getAsString().equals(INDEPENDENT_RULE_MATERIAL_BASELINE_COMMIT), "independent rule/material baseline identity changed");
         require(oracle.get("independentRuleMaterialBaselineManifestSha256").getAsString().equals(INDEPENDENT_RULE_MATERIAL_BASELINE_MANIFEST_SHA256), "independent rule/material baseline manifest changed");
-        require(oracle.get("knownMaterials").getAsInt() == 529 && oracle.get("expectedPairRows").getAsInt() == 1058, "independent known-pair scope changed");
-        require(oracle.getAsJsonObject("baselineCounts").get("nonPurified").getAsInt() == 295
-                && oracle.getAsJsonObject("baselineCounts").get("unresolvedRows").getAsInt() == 9
+        require(oracle.get("knownMaterials").getAsInt() == 539 && oracle.get("expectedPairRows").getAsInt() == 1078, "independent known-pair scope changed");
+        require(oracle.getAsJsonObject("baselineCounts").get("nonPurified").getAsInt() == 298
+                && oracle.getAsJsonObject("baselineCounts").get("unresolvedRows").getAsInt() == 0
                 && oracle.getAsJsonObject("baselineCounts").get("electrolyzer").getAsInt() == 168, "validated raw baseline count scope changed");
+        require(oracle.getAsJsonArray("unknownInputIds").isEmpty()
+                && oracle.getAsJsonArray("unresolvedMaterials").isEmpty()
+                && oracle.getAsJsonObject("unresolvedFullRows").size() == 0, "default539 oracle must not silently retain unresolved inputs/rows");
         return oracle;
     }
 
