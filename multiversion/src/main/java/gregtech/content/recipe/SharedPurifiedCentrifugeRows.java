@@ -71,12 +71,15 @@ public final class SharedPurifiedCentrifugeRows {
  /** Existing selected getter first, then exactly one explicitly registered equal-form fallback.
   * No namespace/addon blanket ban and no generation permission check. Ambiguous foreign choices defer.
   */
- private static final class Snapshot implements Resolver<GTMaterial>{
+ static final class Snapshot implements Resolver<GTMaterial>{
   final Map<String,ItemStack> items=new HashMap<>();final Map<String,FluidStack> fluids=new HashMap<>();
   final Map<GTMaterial,EnumMap<Form,FormResult>> formMemo=new IdentityHashMap<>();
   final Map<GTMaterial,Environment> environmentMemo=new IdentityHashMap<>();
+  final Map<String,FluidCatalog.FluidEntry> fluidDefinitions;
   final Map<GTMaterial,Map<MaterialPrefix,List<ItemStack>>> explicit=new IdentityHashMap<>();
-  Snapshot(){
+  Snapshot(){this(FluidCatalog.all());}
+  Snapshot(Map<String,FluidCatalog.FluidEntry> definitions){
+   fluidDefinitions=Map.copyOf(definitions);
    // One explicit registry pass per rebuild, never per output slot or material.
    for(var item:ItemMaterialRegistry.entries().keySet()){
     var stack=new ItemStack(item);var form=MaterialEquivalence.form(stack);
@@ -106,6 +109,9 @@ public final class SharedPurifiedCentrifugeRows {
    return environmentMemo.computeIfAbsent(m,key->resolveEnvironment(key,kelvin));
   }
   private Environment resolveEnvironment(GTMaterial m,int kelvin){
+   NoPhaseBinding noPhase=defaultNone(m);
+   if(noPhase!=null&&!defaultNoneCompatible(m,noPhase))
+       return Environment.unknown("source-default-NONE-provenance-or-observed-override");
    PhaseBinding declared=binding(m,null);
    // Restrict provenance checks to these source-positive phase DATA, never all addon materials.
    if(declared!=null&&(!GTMaterialRegistry.isCoreMaterial(m)||AddonMaterials.owns(m)
@@ -116,12 +122,38 @@ public final class SharedPurifiedCentrifugeRows {
    // is unnecessary for this solid branch, not an excuse to guess a low-temperature phase.
    if(kelvin<m.getMeltingPoint()&&kelvin<m.getBoilingPoint())return Environment.item("source-thermal-order-solid");
    String phase=kelvin>=m.getBoilingPoint()?"gas":"liquid";
+   if(noPhase!=null&&noPhase.phase.equals(phase))
+       return Environment.item("source-explicit-default-NONE-not-empty-native-query");
    PhaseBinding binding=binding(m,phase);if(binding==null)return Environment.unknown("source-phase-binding-undeclared");
    if(!sourceBindingOwned(binding))return Environment.unknown("source-fluid-binding-override-or-provenance");
    FluidStack stack=GTFluids.stack(binding.field,1);
    if(stack==null||stack.isEmpty()||!BuiltInRegistries.FLUID.getKey(stack.getFluid()).toString().equals(binding.nativeId))return Environment.unknown("source-exact-fluid-holder-unavailable");
    fluids.put(binding.field,stack.copy());return Environment.fluid(binding.field,648648000L,binding.mb);
   }
+  private boolean defaultNoneCompatible(GTMaterial m,NoPhaseBinding source){
+   if(!sourceNoneMaterialCompatible(source,sourceNoneFacts(m)))return false;
+   String lower=source.name.toLowerCase(Locale.ROOT);
+   Set<String> relatedFields=Set.of(source.name,"GenGas_"+source.name,"GenLiquid_"+source.name,
+       "GenMolten_"+source.name,"GenPlasma_"+source.name);
+   Set<String> relatedNames=Set.of(lower,"molten."+lower,"vapor."+lower,"plasma."+lower);
+   for(var definition:fluidDefinitions.entrySet()){
+    String field=definition.getKey();var entry=definition.getValue();
+    if(!source.name.equals(entry.materialKey())&&!relatedFields.contains(field)
+        &&!relatedFields.contains(FluidCatalog.canonicalField(field))&&!relatedNames.contains(entry.registryName()))continue;
+    // A port factory artifact is not a source phase binding. This is material-independent:
+    // it is allowed only when this material already has an explicit proven source NONE declaration.
+    int expectedTemperature=source.melting<=0?1000:source.melting<300?Math.min(300,source.boiling-1):source.melting;
+    boolean knownPortArtifact=field.equals("GenMolten_"+source.name)
+        &&FluidCatalog.isGeneratedMoltenDefinition(field,entry)
+        &&entry.registryName().equals("molten."+lower)&&source.name.equals(entry.materialKey())
+        &&entry.textureMode()==FluidCatalog.FluidTextureMode.GENERIC_MOLTEN&&!entry.gas()
+        &&entry.flags()==FluidCatalog.FluidFlags.LIQUID&&entry.temperature()==expectedTemperature
+        &&entry.luminosity()==10;
+    if(!knownPortArtifact)return false; // Explicit/aliased/foreign candidate is an override, not NONE.
+   }
+   return true;
+  }
+
  }
  // Source DATA only, not recipe/material admission: explicit fluids and default gas registrations
  // cover the six ambient positive bindings in current539 input observations. Other phases defer.
@@ -144,6 +176,34 @@ public final class SharedPurifiedCentrifugeRows {
   var builtin=switch(binding.id){case 9791->FluidCatalog.Honey;case 9793->FluidCatalog.Honeydew;case 9802->FluidCatalog.Ice;default->null;};
   return entry==builtin&&FluidCatalog.isBuiltInDefinition(entry);
  }
+ // Explicit source material-phase data, not a whitelist or exception in the recipe algorithm.
+ // Source proof: full official1229/W1306 Java binding scan plus MT generator-tag/factory review.
+ // Native empty field queries are NEVER used to prove these NONE declarations.
+ record NoPhaseBinding(int id,String name,String phase,int melting,int boiling){}
+ // The runtime calls this exact pure guard; isolated contract variants never mutate core materials.
+ record SourceNoneFacts(int id,String name,boolean core,boolean addon,boolean valid,int melting,int boiling,
+                        Set<MaterialProperty> properties){
+  SourceNoneFacts{properties=Set.copyOf(properties);}
+ }
+ static SourceNoneFacts sourceNoneFacts(GTMaterial m){return new SourceNoneFacts(m.getId(),m.getName(),
+     GTMaterialRegistry.isCoreMaterial(m),AddonMaterials.owns(m),m.isValid(),m.getMeltingPoint(),
+     m.getBoilingPoint(),m.getProperties());}
+ static boolean sourceNoneMaterialCompatible(NoPhaseBinding source,SourceNoneFacts facts){
+  if(source.id!=facts.id||!source.name.equals(facts.name)||!facts.core||facts.addon||!facts.valid
+      ||facts.melting!=source.melting||facts.boiling!=source.boiling)return false;
+  return source.phase.equals("gas")?!facts.properties.contains(MaterialProperty.GAS)
+      :!facts.properties.contains(MaterialProperty.LIQUID)&&!facts.properties.contains(MaterialProperty.MOLTEN);
+ }
+ private static final List<NoPhaseBinding> DEFAULT_NONE=List.of(
+  new NoPhaseBinding(1120,"Copernicium","liquid",150,357),
+  new NoPhaseBinding(1180,"Oganesson","gas",258,263),
+  new NoPhaseBinding(1190,"Ununennium","liquid",290,903),
+  new NoPhaseBinding(9110,"Celestine","liquid",275,455),
+  new NoPhaseBinding(9199,"DuraniumHexafluoride","liquid",216,428),
+  new NoPhaseBinding(9801,"Snow","liquid",273,373),
+  new NoPhaseBinding(9851,"OilSand","liquid",100,400),
+  new NoPhaseBinding(9852,"CrudeOil","liquid",100,400));
+ static NoPhaseBinding defaultNone(GTMaterial m){for(var d:DEFAULT_NONE)if(d.id==m.getId()&&d.name.equals(m.getName()))return d;return null;}
  private static Definition legacy(GTMaterial m){
   if(!m.isValid()||!MaterialPrefix.crushed.isValidFor(m)||!MaterialPrefix.crushedCentrifuged.isValidFor(m))return null;
   // Preserve old producer suppression decisions only in its unresolved compatibility branch.
