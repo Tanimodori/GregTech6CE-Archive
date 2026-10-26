@@ -31,11 +31,14 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 public final class CentrifugePurifiedTableRegressionTests {
     // This is the oracle's historical baseline identity, NOT the current source commit.
     // Runtime fixtures are always read from this Forge test source set's classpath resource.
-    private static final String FIXTURE_SHA256 = "9b190a68efe48425b3c06b516190bd26d18ffee84c46b95bd63bfbed27bb5656";
-    private static final long FIXTURE_RAW_BYTES = 1_213_704L;
-    private static final long FIXTURE_GZIP_BYTES = 49_094L;
-    private static final String FIXTURE_GZIP_SHA256 = "da91718df8988dd24739ce8dfe01efdb18dc4a176b1484e528eff5de3bfc2bc6";
-    private static final String BASELINE_COMMIT = "a1cd5bfd72d97926ebe9355ffdc19250e6992755";
+    private static final String FIXTURE_SHA256 = "5eeaa209881576a4c54345176b039faea13c5d8399bf59f316bdb126e69f5d71";
+    private static final long FIXTURE_RAW_BYTES = 1235432L;
+    private static final long FIXTURE_GZIP_BYTES = 58162L;
+    private static final String FIXTURE_GZIP_SHA256 = "4fb6d5714bc04bd8a40313cb18513df19d76a1172fa070a7da995c0b0d477843";
+    private static final String FIXTURE_RAW_BASELINE_COMMIT = "29cf7d2d643d2977e32bc529dd90a97a68ab8c43";
+    private static final String FIXTURE_RAW_BASELINE_MANIFEST_SHA256 = "3a9277f48241d7484042ffdb803365ae4ff09a924befaead063553d1900570d5";
+    private static final String INDEPENDENT_RULE_MATERIAL_BASELINE_COMMIT = "a1cd5bfd72d97926ebe9355ffdc19250e6992755";
+    private static final String INDEPENDENT_RULE_MATERIAL_BASELINE_MANIFEST_SHA256 = "af1b38bdbb8540688917d5a44b3b7aadc5fa7df8f494edc90dabd0b595c8ea07";
     private static final Gson JSON = new GsonBuilder().disableHtmlEscaping().serializeNulls().create();
     private static final String[] OWNERS = {"NonOreMacerationRows", "SourceOreOutputRows", "ExternalOreProcessing", "CompatRecipes"};
 
@@ -58,27 +61,41 @@ public final class CentrifugePurifiedTableRegressionTests {
         Map<String, Integer> expectedUnresolved = counter(oracle.getAsJsonObject("unresolvedFullRows"));
         require(total(expectedNonPurified) == oracle.getAsJsonObject("baselineCounts").get("nonPurified").getAsInt(), "oracle non-purified baseline count inconsistent");
         require(total(expectedUnresolved) == oracle.getAsJsonObject("baselineCounts").get("unresolvedRows").getAsInt(), "oracle unresolved baseline count inconsistent");
+        Map<String, Integer> expectedElectrolyzer = counter(oracle.getAsJsonObject("electrolyzerFullRows"));
+        require(total(expectedElectrolyzer) == oracle.getAsJsonObject("baselineCounts").get("electrolyzer").getAsInt(), "oracle Electrolyzer baseline count inconsistent");
+        require(canonical(map(MachineRecipeMaps.Centrifuge, "Centrifuge", MachineRecipeMaps.Centrifuge.mRecipeList.size()))
+                .equals(canonical(oracle.getAsJsonObject("recipeMapMetadata").get("Centrifuge"))), "Centrifuge full native map metadata differs from validated raw baseline");
+        require(canonical(map(MachineRecipeMaps.Electrolyzer, "Electrolyzer", MachineRecipeMaps.Electrolyzer.mRecipeList.size()))
+                .equals(canonical(oracle.getAsJsonObject("recipeMapMetadata").get("Electrolyzer"))), "Electrolyzer full native map metadata differs from validated raw baseline");
         JsonObject beforeProfile = profile(h);
         require(beforeProfile.getAsJsonArray("addonIds").size() == 0, "default no-addon profile required; foreign sentinel contract is separate");
         long beforeTick = h.getLevel().getGameTime();
         Observed before = observe(known, unresolved);
+        ElectrolyzerObserved electrolyzerBefore = observeElectrolyzer();
         h.runAfterDelay(1, () -> {
             try {
                 readOracle(); // reauthenticate the same test-only classpath bytes on the second observation
                 JsonObject afterProfile = profile(h);
                 Observed after = observe(known, unresolved);
+                ElectrolyzerObserved electrolyzerAfter = observeElectrolyzer();
                 require(h.getLevel().getGameTime() > beforeTick, "second observation requires a later server tick");
                 require(canonical(beforeProfile).equals(canonical(afterProfile)), "runtime profile changed between observations");
                 require(before.fingerprint.equals(after.fingerprint), "registered recipes, native raw values or map metadata changed between observations");
                 require(before.knownPairs.equals(after.knownPairs) && before.nonPurified.equals(after.nonPurified)
                         && before.unresolved.equals(after.unresolved), "classified counters changed between observations");
+                require(electrolyzerBefore.fingerprint.equals(electrolyzerAfter.fingerprint), "Electrolyzer registered rows or native map metadata changed between observations");
+                require(electrolyzerBefore.fullRows.equals(electrolyzerAfter.fullRows), "Electrolyzer full raw counter changed between observations");
                 boolean pairsPass = expectedPairs.equals(before.knownPairs);
                 boolean nonPurifiedPass = expectedNonPurified.equals(before.nonPurified);
                 boolean unresolvedPreserved = expectedUnresolved.equals(before.unresolved);
-                boolean passed = pairsPass && nonPurifiedPass && unresolvedPreserved;
-                JsonObject result = object("schema", "gt6.centrifuge-resource-oracle-result", "schemaVersion", 1,
+                boolean electrolyzerPass = expectedElectrolyzer.equals(electrolyzerBefore.fullRows);
+                boolean passed = pairsPass && nonPurifiedPass && unresolvedPreserved && electrolyzerPass;
+                JsonObject result = object("schema", "gt6.centrifuge-resource-oracle-result", "schemaVersion", 2,
                         "status", passed ? "SCOPED_KNOWN_PHASE_GREEN_WITH_UNRESOLVED" : "RED",
-                        "fixtureOrigin", "test_only_classpath_gzip", "fixtureBaselineCommit", BASELINE_COMMIT,
+                        "fixtureOrigin", "test_only_classpath_gzip", "fixtureRawBaselineCommit", FIXTURE_RAW_BASELINE_COMMIT,
+                        "fixtureRawBaselineManifestSha256", FIXTURE_RAW_BASELINE_MANIFEST_SHA256,
+                        "independentRuleMaterialBaselineCommit", INDEPENDENT_RULE_MATERIAL_BASELINE_COMMIT,
+                        "independentRuleMaterialBaselineManifestSha256", INDEPENDENT_RULE_MATERIAL_BASELINE_MANIFEST_SHA256,
                         "fixtureSha256", FIXTURE_SHA256, "fixtureRawBytes", FIXTURE_RAW_BYTES,
                         "fixtureGzipBytes", FIXTURE_GZIP_BYTES, "fixtureGzipSha256", FIXTURE_GZIP_SHA256,
                         "snapshotTickBefore", beforeTick,
@@ -100,6 +117,11 @@ public final class CentrifugePurifiedTableRegressionTests {
                         "unresolvedRawCounterExact", unresolvedPreserved,
                         "unresolvedMissingRawMultiplicity", missing(expectedUnresolved, before.unresolved),
                         "unresolvedExtraRawMultiplicity", missing(before.unresolved, expectedUnresolved),
+                        "electrolyzerExpectedRows", total(expectedElectrolyzer), "electrolyzerActualRows", electrolyzerBefore.totalRows,
+                        "electrolyzerFullRawCounterExact", electrolyzerPass,
+                        "electrolyzerMissingRawMultiplicity", missing(expectedElectrolyzer, electrolyzerBefore.fullRows),
+                        "electrolyzerExtraRawMultiplicity", missing(electrolyzerBefore.fullRows, expectedElectrolyzer),
+                        "electrolyzerFingerprintBefore", electrolyzerBefore.fingerprint, "electrolyzerFingerprintAfter", electrolyzerAfter.fingerprint,
                         "unresolvedCoverage", "UNRESOLVED_PHASE_BINDINGS_NOT_COUNTED_AS_PAIR_PASS; raw-preservation-only",
                         "ownershipContract", oracle.get("ownershipContract"), "foreignEqualShapeContract", oracle.get("foreignEqualShapeContract"),
                         "dynamicProvidersInvoked", false, "recipeRegistrationOrReloadInvoked", false);
@@ -118,10 +140,50 @@ public final class CentrifugePurifiedTableRegressionTests {
         require(bytes.length == FIXTURE_RAW_BYTES, "independent oracle byte size changed");
         require(sha(bytes).equals(FIXTURE_SHA256), "independent oracle bytes changed");
         JsonObject oracle = JsonParser.parseString(new String(bytes, StandardCharsets.UTF_8)).getAsJsonObject();
-        require(oracle.get("schema").getAsString().equals("gt6.centrifuge-pair-oracle") && oracle.get("schemaVersion").getAsInt() == 1, "wrong oracle schema");
-        require(oracle.get("baselineSourceCommit").getAsString().equals(BASELINE_COMMIT), "oracle baseline identity changed");
+        require(oracle.get("schema").getAsString().equals("gt6.centrifuge-pair-oracle") && oracle.get("schemaVersion").getAsInt() == 2, "wrong oracle schema");
+        require(oracle.get("fixtureRawBaselineCommit").getAsString().equals(FIXTURE_RAW_BASELINE_COMMIT), "validated raw baseline identity changed");
+        require(oracle.get("fixtureRawBaselineManifestSha256").getAsString().equals(FIXTURE_RAW_BASELINE_MANIFEST_SHA256), "validated raw baseline manifest changed");
+        require(oracle.get("independentRuleMaterialBaselineCommit").getAsString().equals(INDEPENDENT_RULE_MATERIAL_BASELINE_COMMIT), "independent rule/material baseline identity changed");
+        require(oracle.get("independentRuleMaterialBaselineManifestSha256").getAsString().equals(INDEPENDENT_RULE_MATERIAL_BASELINE_MANIFEST_SHA256), "independent rule/material baseline manifest changed");
+        require(oracle.get("knownMaterials").getAsInt() == 529 && oracle.get("expectedPairRows").getAsInt() == 1058, "independent known-pair scope changed");
+        require(oracle.getAsJsonObject("baselineCounts").get("nonPurified").getAsInt() == 292
+                && oracle.getAsJsonObject("baselineCounts").get("unresolvedRows").getAsInt() == 9
+                && oracle.getAsJsonObject("baselineCounts").get("electrolyzer").getAsInt() == 168, "validated raw baseline count scope changed");
         return oracle;
     }
+
+    private record ElectrolyzerObserved(Map<String, Integer> fullRows, int totalRows, String fingerprint) {}
+
+    private static ElectrolyzerObserved observeElectrolyzer() throws Exception {
+        RecipeMap table = MachineRecipeMaps.Electrolyzer; // never access tables during test class initialization
+        require(RecipeMap.RECIPE_MAPS.get(table.mNameInternal) == table, "Electrolyzer map identity is not registered");
+        List<Recipe> rows = new ArrayList<>(table.mRecipeList);
+        require(!rows.isEmpty(), "actual registered Electrolyzer table is empty");
+        List<Set<Recipe>> owners = List.of(NonOreMacerationRows.owned(), SourceOreOutputRows.owned(),
+                ExternalOreProcessing.owned(), gregtech.compat.CompatRecipes.owned());
+        Map<String, Integer> fullRows = new TreeMap<>();
+        MessageDigest digest = MessageDigest.getInstance("SHA-256");
+        digest.update((canonical(map(table, "Electrolyzer", rows.size())) + "\n").getBytes(StandardCharsets.UTF_8));
+        for (int ordinal = 0; ordinal < rows.size(); ordinal++) {
+            Recipe row = rows.get(ordinal);
+            require(row != null && row.getClass() == Recipe.class, "null/subclass recipe requires an explicit raw serializer");
+            JsonObject raw = recipe(row);
+            JsonArray rowOwners = new JsonArray();
+            for (int index = 0; index < OWNERS.length; index++) if (owners.get(index).contains(row)) rowOwners.add(OWNERS[index]);
+            // Exactly the verified probe envelope with ONLY observed ordinal omitted.
+            JsonObject full = object("map", table.mNameInternal, "recipe", raw,
+                    "recipeRawSha256", sha(canonical(raw).getBytes(StandardCharsets.UTF_8)),
+                    "recipeCanonicalSha256", sha(canonical(withoutSnbt(raw)).getBytes(StandardCharsets.UTF_8)),
+                    "exactOwners", rowOwners, "sourceAttribution", rowOwners.isEmpty() ? "UNKNOWN" : "exact_identity_owner_ledger");
+            String encoded = canonical(full);
+            String fullHash = sha(encoded.getBytes(StandardCharsets.UTF_8));
+            digest.update((ordinal + ":" + encoded + "\n").getBytes(StandardCharsets.UTF_8));
+            add(fullRows, fullHash); // complete full-envelope multiset; duplicates retained
+        }
+        require(table.mRecipeList.size() == rows.size(), "Electrolyzer table changed during observation");
+        return new ElectrolyzerObserved(fullRows, rows.size(), HexFormat.of().formatHex(digest.digest()));
+    }
+
 
     private record Observed(Map<String, Integer> knownPairs, Map<String, Integer> nonPurified,
             Map<String, Integer> unresolved, int totalRows, String fingerprint) {}
