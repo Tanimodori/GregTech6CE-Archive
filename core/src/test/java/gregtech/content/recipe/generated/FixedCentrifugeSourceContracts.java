@@ -177,8 +177,8 @@ public final class FixedCentrifugeSourceContracts {
   if(ii.length==1 && ii[0].startsWith("tech:") && ii[0].contains("_comb:"))combOutputs.put(ii[0],List.of(io));
  },()->{GTCombGen.load();GTOresGen.load();GTChemGen.load();GTOtherGen.load();});
  check(expected.equals(actual),"all 94 source phase calls + three water expansions retain exact U/F-T");
- check(totals[0]==84 && totals[1]==706,"reviewed four-catalog row scope");
- check(new HashSet<>(optimized).equals(Set.of("mu:UF6:gas:4540536000:up","mu:HDO:liquid:648648000:up","mu:D2O:liquid:648648000:up")) && optimized.size()==3,"only three source-T Chem descriptors");
+ check(totals[0]==87 && totals[1]==706,"reviewed four-catalog scope: original84 plus3 own black sands; non-C706 unchanged");
+ check(new HashSet<>(optimized).equals(Set.of("mu:UF6:gas:4540536000:up","mu:HDO:liquid:648648000:up","mu:D2O:liquid:648648000:up", "")) && optimized.size()==6 && Collections.frequency(optimized, "")==3,"only three source-T Chem plus three fluid-free own black-sand descriptors (separate exact black-sand contract)");
  check(combOutputs.get("tech:pyro_comb:1").equals(List.of("sci:Blaze:dustTiny:1","sci:Blaze:stick:1")),"Pyro producer-local source targets");
  check(combOutputs.get("tech:military_comb:1").get(0).equals("sci:Bone:dust:1"),"Military producer-local source target");
  check(combOutputs.get("tech:cryo_comb:1").get(0).equals("omdu:Blizz:72072000"),"Cryo U9 not tiny9");

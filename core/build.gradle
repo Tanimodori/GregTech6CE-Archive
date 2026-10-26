@@ -411,3 +411,19 @@ tasks.register('fixedCentrifugeSourceContracts', JavaExec) {
     }
 }
 tasks.named('check').configure { dependsOn fixedCentrifugeSourceContracts }
+
+// Pinned exact own black-sand Centrifuge additions; does not cover optional mod sands.
+def blackSandCentrifugeSourceContracts = tasks.register('blackSandCentrifugeSourceContracts', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'gregtech.content.recipe.generated.BlackSandCentrifugeSourceContracts'
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(17) }
+    def marker = layout.buildDirectory.file('reports/contracts/blackSandCentrifugeSourceContracts.passed')
+    outputs.file(marker)
+    doFirst { marker.get().asFile.delete() }
+    doLast {
+        marker.get().asFile.parentFile.mkdirs()
+        marker.get().asFile.setText("BlackSandCentrifugeSourceContracts: passed\n", 'UTF-8')
+    }
+}
+tasks.named('check').configure { dependsOn blackSandCentrifugeSourceContracts }
