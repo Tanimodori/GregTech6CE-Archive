@@ -64,6 +64,7 @@ public class DecompositionRecipeLoader implements InitializationStep {
             if (divider <= 0 || divider > 64) continue;
             if (material.has(MaterialProperty.ANTIMATTER)) continue;
 
+            boolean sourcePhases = SourceDecompositionNativeFacts.supports(material);
             long totalAmount = 0;
             List<ItemStack> dustOutputs = new ArrayList<>();
             List<FluidStack> fluidOutputs = new ArrayList<>();
@@ -72,16 +73,17 @@ public class DecompositionRecipeLoader implements InitializationStep {
                 GTMaterial part = component.material().resolve();
                 if (!part.isValid()) continue;
                 if (part.getMeltingPoint() <= ENV_TEMP) {
-                    FluidStack fluid = fluidOf(part, component.amount());
+                    FluidStack fluid = sourcePhases ? SourceDecompositionNativeFacts.ambient(part, component.amount())
+                            : fluidOf(part, component.amount());
                     if (fluid != null) {
                         fluidOutputs.add(fluid);
                         continue;
                     }
                 }
                 GTMaterial pulver = part.getTargetPulverMaterial();
-                long pulverAmount = pulver.getTargetPulverAmount();
+                long pulverAmount = part.getTargetPulverAmount();
                 if (pulverAmount <= 0) continue;
-                ItemStack dust = OM.dust(pulver, CrucibleMath.units(component.amount(), U, pulverAmount, false));
+                ItemStack dust = OM.dust(pulver, SourceDecompositionRules.units(component.amount(), U, pulverAmount, false));
                 if (!dust.isEmpty()) dustOutputs.add(dust);
             }
             if (dustOutputs.isEmpty() && fluidOutputs.isEmpty()) {
@@ -92,8 +94,8 @@ public class DecompositionRecipeLoader implements InitializationStep {
             long eut = Math.max(16L, CrucibleMath.units(totalAmount, U, 14, false));
             long duration = Math.max(1L, CrucibleMath.units(totalAmount, U, 292, true));
             boolean any = false;
-            if (centrifuge) any |= addMap(MachineRecipeMaps.Centrifuge, material, divider, eut, duration, dustOutputs, fluidOutputs);
-            if (electrolyzer) any |= addMap(MachineRecipeMaps.Electrolyzer, material, divider, eut, duration, dustOutputs, fluidOutputs);
+            if (centrifuge) any |= addMap(MachineRecipeMaps.Centrifuge, material, divider, eut, duration, dustOutputs, fluidOutputs, sourcePhases);
+            if (electrolyzer) any |= addMap(MachineRecipeMaps.Electrolyzer, material, divider, eut, duration, dustOutputs, fluidOutputs, sourcePhases);
             if (any) added++; else {
                 skipped++;
                 LOGGER.info("[gregtech] Decomposition candidate {} ({}) has no resolvable input",
@@ -104,19 +106,31 @@ public class DecompositionRecipeLoader implements InitializationStep {
     }
 
     private boolean addMap(RecipeMap map, GTMaterial material, long divider, long eut, long duration,
-                           List<ItemStack> dustOutputs, List<FluidStack> fluidOutputs) {
+                           List<ItemStack> dustOutputs, List<FluidStack> fluidOutputs, boolean sourcePhases) {
         boolean addedAny = false;
         boolean fluidInputAdded = false;
+        var sourceProfile = sourcePhases ? SourceDecompositionData.input(material.getId(), material.getName()) : null;
         if (map.mInputFluidCount > 0) {
-            FluidStack input = fluidOf(material, divider * U);
-            if (input != null) {
-                fluidInputAdded = true;
-                addedAny |= add(map, null, input, dustOutputs, fluidOutputs, eut, duration);
+            if (sourcePhases) {
+                // Original Decomp liquid(...) and gas(...) calls are independent, in that order.
+                for (var binding : new SourceDecompositionRules.Binding[]{sourceProfile.liquid(), sourceProfile.gas()}) {
+                    FluidStack input = SourceDecompositionNativeFacts.fluid(binding, divider * U, true);
+                    if (input != null) {
+                        fluidInputAdded = true;
+                        addedAny |= add(map, null, input, dustOutputs, fluidOutputs, eut, duration);
+                    }
+                }
+            } else {
+                FluidStack input = fluidOf(material, divider * U);
+                if (input != null) {
+                    fluidInputAdded = true;
+                    addedAny |= add(map, null, input, dustOutputs, fluidOutputs, eut, duration);
+                }
             }
         }
 
         // GT6 suppresses the solid fallback once a fluid form was accepted; Glowstone keeps both.
-        if ((!fluidInputAdded || hasGlowstoneReRegistration(material)) && map.mInputItemsCount > 0) {
+        if ((!fluidInputAdded || (sourcePhases ? sourceProfile.keepDust() : hasGlowstoneReRegistration(material))) && map.mInputItemsCount > 0) {
             ItemStack dust = MaterialStackItemHelper.mat(MaterialPrefix.dust, material, (int) divider);
             if (!dust.isEmpty()) addedAny |= add(map, dust, null, dustOutputs, fluidOutputs, eut, duration);
             if (divider % 9 == 0) {

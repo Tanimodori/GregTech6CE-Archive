@@ -97,6 +97,7 @@ tasks.named('check').configure { dependsOn addonApiClosureCheck }
     machineInputContracts: 'MachineInputContracts',
     originalMaterialFluidUnitContracts: 'OriginalMaterialFluidUnitContracts',
     sourcePurifiedCentrifugeContracts: 'SourcePurifiedCentrifugeContracts',
+    sourceDecompositionContracts: 'SourceDecompositionContracts',
     packetEnergyBufferContracts: 'PacketEnergyBufferContracts',
     pumpEnergyContracts: 'PumpEnergyContracts',
     oreHostPhysicsContracts: 'SourceOreHostPhysicsContracts',
