@@ -24,7 +24,16 @@ public abstract class OriginalRecipeBatch {
     public final List<Entry> entries() { return Collections.unmodifiableList(entries); }
     protected final void add(String id, RecipeMap map, long ticks, long power,
             ItemStack[] inputs, ItemStack[] outputs, FluidStack[] fluids, FluidStack[] results) {
-        Recipe recipe = new Recipe(inputs, outputs, null, null, fluids, results, ticks, power, 0);
+        publish(id, map, new Recipe(inputs, outputs, null, null, fluids, results, ticks, power, 0));
+    }
+    /** Source boolean is opt-in per reviewed row, never a global machine policy. */
+    protected final void addSource(boolean optimize, String id, RecipeMap map, long ticks, long power,
+            ItemStack[] inputs, ItemStack[] outputs, FluidStack[] fluids, FluidStack[] results) {
+        Recipe recipe = RecipeMap.make(optimize, inputs, outputs, null, null, fluids, results, ticks, power, 0);
+        if (recipe == null) throw new IllegalStateException("Collapsed source row " + id);
+        publish(id, map, recipe);
+    }
+    private void publish(String id, RecipeMap map, Recipe recipe) {
         for (var stack : recipe.mInputs) if (stack.isEmpty()) throw new IllegalStateException(id + ": empty input");
         for (var stack : recipe.mOutputs) if (stack.isEmpty()) throw new IllegalStateException(id + ": empty output");
         if (!rowIds.add(id)) throw new IllegalStateException("Duplicate source row " + id);

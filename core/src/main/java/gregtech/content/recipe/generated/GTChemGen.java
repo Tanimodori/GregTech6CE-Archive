@@ -22,6 +22,11 @@ final class GTChemGen {
         GeneratedRecipeSink.register(map, eut, dur, chances, itemIn, fluidIn, fluidOut, itemOut);
     }
 
+    private static void source(boolean optimize, String map, long eut, long dur, long[] chances,
+            String[] itemIn, String[] fluidIn, String[] fluidOut, String[] itemOut) {
+        GeneratedRecipeSink.registerSource(optimize, map, eut, dur, chances, itemIn, fluidIn, fluidOut, itemOut);
+    }
+
     static void load() {
         r("Mixer", 16, 16, null, sp("omd:NaCl:250"), sp("w:750"), sp("m:SaltWater:1000"), NONE);
         r("Mixer", 16, 16, null, sp("omd:NaCl:1000"), sp("w:3000"), sp("m:SaltWater:4000"), NONE);
@@ -138,7 +143,7 @@ final class GTChemGen {
         r("Mixer", 16, 112, null, NONE, sp("m:Ca:2000", "m:UF4:5000"), sp("m:CaF2:6000", "m:U_238:1000"), NONE);
         r("Mixer", 16, 112, null, NONE, sp("m:Ca:2000", "m:U238F4:5000"), sp("m:CaF2:6000", "m:U_238:1000"), NONE);
         r("Mixer", 16, 112, null, NONE, sp("m:Ca:2000", "m:U235F4:5000"), sp("m:CaF2:6000", "m:U_235:1000"), NONE);
-        r("Centrifuge", 512, 120, null, NONE, sp("m:UF6:7000"), sp("m:U238F6:5000", "m:U235F6:2000"), NONE);
+        source(true, "Centrifuge", 512, 120, null, NONE, sp("mu:UF6:gas:4540536000:up"), sp("mu:U238F6:gas:3243240000:up", "mu:U235F6:gas:1297296000:up"), NONE);
         r("Bath", 0, 512, null, sp("omd:Fe2O3:5000"), sp("m:Al:2000"), sp("m:Fe:2000"), sp("omd:Al2O3:5000"));
         r("Bath", 0, 512, null, sp("omd:Nb2O5:7000"), sp("m:Al:3330"), sp("m:Al2O3:8325"), sp("omd:Nb:2000"));
         r("Bath", 0, 512, null, sp("omd:K2TaF7:10000"), sp("m:Na:5000"), NONE, sp("i:gem:Ta:1", "omd:NaF:10000", "omd:KF:4000"));
@@ -299,15 +304,18 @@ final class GTChemGen {
         r("Roasting", 16, 16, null, sp("i:dustTiny:Blaze:1"), sp("f:Air:8000"), sp("m:SO2:3000"), NONE);
         r("Roasting", 16, 144, null, sp("i:dust:Blaze:1"), sp("f:Air:72000"), sp("m:SO2:27000"), NONE);
         r("Roasting", 16, 1296, null, sp("i:blockDust:Blaze:1"), sp("f:Air:648000"), sp("m:SO2:243000"), NONE);
-        r("Centrifuge", 64, 64, null, NONE, sp("f:Heavy_Reiker:10000"), sp("m:HDO:100", "m:D2O:10", "m:T2O:1"), NONE);
-        r("Centrifuge", 64, 64, null, NONE, sp("w:100000"), sp("m:HDO:100", "m:D2O:10", "m:T2O:1"), NONE);
-        r("Centrifuge", 64, 64, null, NONE, sp("f:Water_Geothermal:50000"), sp("m:HDO:100", "m:D2O:10", "m:T2O:1"), NONE);
-        r("Centrifuge", 64, 64, null, NONE, sp("f:Water_Boiling:100000"), sp("m:HDO:100", "m:D2O:10", "m:T2O:1"), NONE);
-        r("Centrifuge", 64, 64, null, NONE, sp("f:Water_Hot:100000"), sp("m:HDO:100", "m:D2O:10", "m:T2O:1"), NONE);
-        r("Centrifuge", 64, 64, null, NONE, sp("f:Hot_Water:100000"), sp("m:HDO:100", "m:D2O:10", "m:T2O:1"), NONE);
-        r("Centrifuge", 64, 64, null, NONE, sp("f:Cold_Water:100000"), sp("m:HDO:100", "m:D2O:10", "m:T2O:1"), NONE);
-        r("Centrifuge", 64, 64, null, NONE, sp("m:HDO:1000"), sp("m:D2O:100", "m:T2O:10"), NONE);
-        r("Centrifuge", 64, 64, null, NONE, sp("m:D2O:1000"), sp("m:T2O:100"), NONE);
+        r("Centrifuge", 64, 64, null, NONE, sp("f:Heavy_Reiker:10000"), sp("mu:HDO:liquid:64864800:down", "mu:D2O:liquid:6486480:down", "mu:T2O:liquid:648648:down"), NONE);
+        r("Centrifuge", 64, 64, null, NONE, sp("w:100000"), sp("mu:HDO:liquid:64864800:down", "mu:D2O:liquid:6486480:down", "mu:T2O:liquid:648648:down"), NONE);
+        r("Centrifuge", 64, 64, null, NONE, sp("f:MnWtr:100000"), sp("mu:HDO:liquid:64864800:down", "mu:D2O:liquid:6486480:down", "mu:T2O:liquid:648648:down"), NONE);
+        r("Centrifuge", 64, 64, null, NONE, sp("f:DistW:100000"), sp("mu:HDO:liquid:64864800:down", "mu:D2O:liquid:6486480:down", "mu:T2O:liquid:648648:down"), NONE);
+        r("Centrifuge", 64, 64, null, NONE, sp("f:SpDew:100000"), sp("mu:HDO:liquid:64864800:down", "mu:D2O:liquid:6486480:down", "mu:T2O:liquid:648648:down"), NONE);
+        r("Centrifuge", 64, 64, null, NONE, sp("f:Water_Geothermal:50000"), sp("mu:HDO:liquid:64864800:down", "mu:D2O:liquid:6486480:down", "mu:T2O:liquid:648648:down"), NONE);
+        r("Centrifuge", 64, 64, null, NONE, sp("f:Water_Boiling:100000"), sp("mu:HDO:liquid:64864800:down", "mu:D2O:liquid:6486480:down", "mu:T2O:liquid:648648:down"), NONE);
+        r("Centrifuge", 64, 64, null, NONE, sp("f:Water_Hot:100000"), sp("mu:HDO:liquid:64864800:down", "mu:D2O:liquid:6486480:down", "mu:T2O:liquid:648648:down"), NONE);
+        r("Centrifuge", 64, 64, null, NONE, sp("f:Hot_Water:100000"), sp("mu:HDO:liquid:64864800:down", "mu:D2O:liquid:6486480:down", "mu:T2O:liquid:648648:down"), NONE);
+        r("Centrifuge", 64, 64, null, NONE, sp("f:Cold_Water:100000"), sp("mu:HDO:liquid:64864800:down", "mu:D2O:liquid:6486480:down", "mu:T2O:liquid:648648:down"), NONE);
+        source(true, "Centrifuge", 64, 64, null, NONE, sp("mu:HDO:liquid:648648000:up"), sp("mu:D2O:liquid:64864800:down", "mu:T2O:liquid:6486480:down"), NONE);
+        source(true, "Centrifuge", 64, 64, null, NONE, sp("mu:D2O:liquid:648648000:up"), sp("mu:T2O:liquid:64864800:down"), NONE);
         r("Melter", 16, 222, null, sp("omd:Ice:111"), NONE, sp("w:111"), NONE);
         r("Melter", 16, 500, null, sp("omd:Ice:250"), NONE, sp("w:250"), NONE);
         r("Melter", 16, 2000, null, sp("omd:Ice:1000"), NONE, sp("w:1000"), NONE);

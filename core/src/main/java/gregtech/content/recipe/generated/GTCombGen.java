@@ -34,7 +34,7 @@ final class GTCombGen {
         // GT6 also yields IL.FR_Propolis_Pulsating.get(1), IL.EtFu_Chorus_Fruit.get(1) (another mod's item); dropped here.
         r(16, 64, ch(10000, 1000, 1000), sp("tech:end_comb:1"), NONE, sp("f:Dragon_Breath:125"), sp("i:dust:Endstone:1"));
         r(16, 64, ch(10000, 1000), sp("tech:rock_comb:1"), NONE, sp("f:Concrete:144"), sp("i:dust:Stone:1"));
-        r(16, 64, ch(10000, 1000), sp("tech:jungle_comb:1"), NONE, sp("m:Chocolate:144"), sp("i:dust:Cocoa:1", "v:string:1"));
+        r(16, 64, ch(10000, 1000), sp("tech:jungle_comb:1"), NONE, sp("mu:Chocolate:liquid:648648000:up"), sp("i:dust:Cocoa:1", "v:string:1"));
         r(16, 64, ch(10000, 1000), sp("tech:frozen_comb:1"), NONE, sp("f:Ice:1000"), sp("i:dust:Ice:1"));
         r(16, 64, ch(6000, 6000), sp("tech:shroomy_comb:1"), NONE, sp("f:Soup_Mushroom:1000"), sp("v:red_mushroom_block:1", "v:brown_mushroom_block:1"));
         r(16, 64, ch(10000, 1000), sp("tech:sandy_comb:1"), NONE, sp("f:Juice_Cactus:100"), sp("v:sand:1"));
@@ -44,10 +44,10 @@ final class GTCombGen {
         r(16, 64, ch(10000), sp("tech:royal_comb:1"), NONE, sp("f:Honey:50", "f:RoyalJelly:10"), sp("i:dust:WaxBee:1"));
         r(16, 64, ch(10000, 9000), sp("tech:soul_comb:1"), NONE, sp("f:Oil_Soulsand:50"), sp("i:dust:WaxSoulful:1", "i:dust:SoulSand:1"));
         r(16, 64, ch(10000, 1000), sp("tech:amnesic_comb:1"), NONE, sp("f:Lubricant:1000"), sp("i:dust:WaxAmnesic:1"));
-        r(16, 64, ch(10000, 500, 500, 250), sp("tech:military_comb:1"), NONE, sp("f:Potion_Harm_1:50"), sp("i:dust:Bone:1", "v:bone:1", "v:rotten_flesh:1", "v:spider_eye:1"));
-        r(16, 64, ch(10000, 1000), sp("tech:pyro_comb:1"), NONE, sp("f:Blaze:72"), sp("i:dustTiny:Blaze:9", "i:stick:Blaze:1"));
-        r(16, 64, ch(10000, 1000), sp("tech:cryo_comb:1"), NONE, sp("f:Ice:500"), sp("i:dustTiny:Blizz:9", "i:stick:Blizz:1"));
-        r(16, 64, ch(10000, 500, 500), sp("tech:aero_comb:1"), NONE, sp("f:Dragon_Breath:50"), sp("i:dustTiny:Blitz:9", "i:stick:Blitz:1", "i:stick:Breeze:1"));
-        r(16, 64, ch(10000, 1000), sp("tech:tera_comb:1"), NONE, sp("f:Concrete:144"), sp("i:dustTiny:Basalz:9", "i:stick:Basalz:1"));
+        r(16, 64, ch(10000, 500, 500, 250), sp("tech:military_comb:1"), NONE, sp("f:Potion_Harm_1:50"), sp("sci:Bone:dust:1", "v:bone:1", "v:rotten_flesh:1", "v:spider_eye:1"));
+        r(16, 64, ch(10000, 1000), sp("tech:pyro_comb:1"), NONE, sp("f:Blaze:72"), sp("sci:Blaze:dustTiny:1", "sci:Blaze:stick:1"));
+        r(16, 64, ch(10000, 1000), sp("tech:cryo_comb:1"), NONE, sp("f:Ice:500"), sp("omdu:Blizz:72072000", "i:stick:Blizz:1"));
+        r(16, 64, ch(10000, 500, 500), sp("tech:aero_comb:1"), NONE, sp("f:Dragon_Breath:50"), sp("omdu:Blitz:72072000", "i:stick:Blitz:1", "i:stick:Breeze:1"));
+        r(16, 64, ch(10000, 1000), sp("tech:tera_comb:1"), NONE, sp("f:Concrete:144"), sp("omdu:Basalz:72072000", "i:stick:Basalz:1"));
     }
 }

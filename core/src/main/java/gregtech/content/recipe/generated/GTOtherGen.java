@@ -164,8 +164,8 @@ final class GTOtherGen {
         r("Press", 16, 144, null, sp("tech:shape_press_bulletcasingsmall:1", "i:dust:Gunpowder:1", "i:plateTiny:Brass:9"), NONE, NONE, sp("i:bulletGtSmall:Empty:9"));
         r("Press", 16, 288, null, sp("tech:shape_press_bulletcasingmedium:1", "i:dust:Gunpowder:2", "i:plateTiny:Brass:18"), NONE, NONE, sp("i:bulletGtMedium:Empty:9"));
         r("Press", 16, 192, null, sp("tech:shape_press_bulletcasinglarge:1", "i:dust:Gunpowder:1", "i:plateTiny:Brass:9"), NONE, NONE, sp("i:bulletGtLarge:Empty:3"));
-        r("Centrifuge", 64, 16, null, NONE, sp("m:FishOil:125"), sp("m:Hg:1"), NONE);
-        r("Centrifuge", 64, 16, null, NONE, sp("m:WhaleOil:125"), sp("m:Hg:1"), NONE);
+        r("Centrifuge", 64, 16, null, NONE, sp("mu:FishOil:liquid:81081000:up"), sp("mu:Hg:liquid:1:up"), NONE);
+        r("Centrifuge", 64, 16, null, NONE, sp("mu:WhaleOil:liquid:81081000:up"), sp("mu:Hg:liquid:1:up"), NONE);
         r("Coagulator", 0, 256, null, NONE, sp("f:Latex:16"), NONE, sp("i:nugget:Rubber:1"));
         r("Loom", 16, 16, null, sp("tag:10", "i:plantGtFiber:Cu:4"), NONE, NONE, sp("tech:rope:1"));
         r("Loom", 16, 16, null, sp("tag:10", "v:string:4"), NONE, NONE, sp("tech:rope_silk:1"));

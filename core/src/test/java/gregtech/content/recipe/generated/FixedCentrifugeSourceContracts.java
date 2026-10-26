@@ -1,0 +1,191 @@
+package gregtech.content.recipe.generated;
+import gregtech.content.recipe.OriginalMaterialFluidUnits;
+import gregtech.content.recipe.SourceCentrifugeItemOutputs;
+import java.util.*;
+/** Pinned original 3703e403 / W607771f7 fixed C source contracts. Direct catalog calls,
+ * no reflection, Minecraft planner, or observed after-table oracle. Native raw proof is separate. */
+public final class FixedCentrifugeSourceContracts {
+ static int n;
+ static void check(boolean ok,String why){n++;if(!ok)throw new AssertionError(why);}
+ static int convert(long amount,long scale,boolean up){return OriginalMaterialFluidUnits.millibuckets(amount,648648000L,scale,up);}
+ public static void main(String[] args){
+ check(convert(648648000L,144,true)==144,"MultiItemFood.java:257/Chocolate");
+ check(convert(81081000L,1000,true)==125,"Loader_Recipes_Other.java:677/FishOil");
+ check(convert(1L,144,true)==1,"Loader_Recipes_Other.java:677/Hg");
+ check(convert(81081000L,1000,true)==125,"Loader_Recipes_Other.java:678/WhaleOil");
+ check(convert(1L,144,true)==1,"Loader_Recipes_Other.java:678/Hg");
+ check(convert(4540536000L,1000,true)==7000,"Loader_Recipes_Chem.java:182/UF6");
+ check(convert(3243240000L,1000,true)==5000,"Loader_Recipes_Chem.java:182/U238F6");
+ check(convert(1297296000L,1000,true)==2000,"Loader_Recipes_Chem.java:182/U235F6");
+ check(convert(64864800L,1000,false)==100,"Loader_Recipes_Chem.java:468/HDO");
+ check(convert(6486480L,1000,false)==10,"Loader_Recipes_Chem.java:468/D2O");
+ check(convert(648648L,1000,false)==1,"Loader_Recipes_Chem.java:468/T2O");
+ check(convert(64864800L,1000,false)==100,"Loader_Recipes_Chem.java:470/HDO");
+ check(convert(6486480L,1000,false)==10,"Loader_Recipes_Chem.java:470/D2O");
+ check(convert(648648L,1000,false)==1,"Loader_Recipes_Chem.java:470/T2O");
+ check(convert(64864800L,1000,false)==100,"Loader_Recipes_Chem.java:471/HDO");
+ check(convert(6486480L,1000,false)==10,"Loader_Recipes_Chem.java:471/D2O");
+ check(convert(648648L,1000,false)==1,"Loader_Recipes_Chem.java:471/T2O");
+ check(convert(64864800L,1000,false)==100,"Loader_Recipes_Chem.java:472/HDO");
+ check(convert(6486480L,1000,false)==10,"Loader_Recipes_Chem.java:472/D2O");
+ check(convert(648648L,1000,false)==1,"Loader_Recipes_Chem.java:472/T2O");
+ check(convert(64864800L,1000,false)==100,"Loader_Recipes_Chem.java:473/HDO");
+ check(convert(6486480L,1000,false)==10,"Loader_Recipes_Chem.java:473/D2O");
+ check(convert(648648L,1000,false)==1,"Loader_Recipes_Chem.java:473/T2O");
+ check(convert(64864800L,1000,false)==100,"Loader_Recipes_Chem.java:474/HDO");
+ check(convert(6486480L,1000,false)==10,"Loader_Recipes_Chem.java:474/D2O");
+ check(convert(648648L,1000,false)==1,"Loader_Recipes_Chem.java:474/T2O");
+ check(convert(64864800L,1000,false)==100,"Loader_Recipes_Chem.java:475/HDO");
+ check(convert(6486480L,1000,false)==10,"Loader_Recipes_Chem.java:475/D2O");
+ check(convert(648648L,1000,false)==1,"Loader_Recipes_Chem.java:475/T2O");
+ check(convert(648648000L,1000,true)==1000,"Loader_Recipes_Chem.java:476/HDO");
+ check(convert(64864800L,1000,false)==100,"Loader_Recipes_Chem.java:476/D2O");
+ check(convert(6486480L,1000,false)==10,"Loader_Recipes_Chem.java:476/T2O");
+ check(convert(648648000L,1000,true)==1000,"Loader_Recipes_Chem.java:477/D2O");
+ check(convert(64864800L,1000,false)==100,"Loader_Recipes_Chem.java:477/T2O");
+ check(convert(81081000L,1000,false)==125,"Loader_Recipes_Ores.java:94/He");
+ check(convert(11675664L,1000,false)==18,"Loader_Recipes_Ores.java:94/He_3");
+ check(convert(162162000L,1000,false)==250,"Loader_Recipes_Ores.java:94/NO2");
+ check(convert(162162000L,1000,false)==250,"Loader_Recipes_Ores.java:94/CO2");
+ check(convert(81081000L,1000,false)==125,"Loader_Recipes_Ores.java:94/H");
+ check(convert(81081000L,1000,false)==125,"Loader_Recipes_Ores.java:94/D");
+ check(convert(9009000L,1000,false)==13,"Loader_Recipes_Ores.java:95/He");
+ check(convert(1297296L,1000,false)==2,"Loader_Recipes_Ores.java:95/He_3");
+ check(convert(18018000L,1000,false)==27,"Loader_Recipes_Ores.java:95/NO2");
+ check(convert(18018000L,1000,false)==27,"Loader_Recipes_Ores.java:95/CO2");
+ check(convert(9009000L,1000,false)==13,"Loader_Recipes_Ores.java:95/H");
+ check(convert(9009000L,1000,false)==13,"Loader_Recipes_Ores.java:95/D");
+ check(convert(81081000L,1000,false)==125,"Loader_Recipes_Ores.java:96/He");
+ check(convert(11675664L,1000,false)==18,"Loader_Recipes_Ores.java:96/He_3");
+ check(convert(162162000L,1000,false)==250,"Loader_Recipes_Ores.java:96/NO2");
+ check(convert(162162000L,1000,false)==250,"Loader_Recipes_Ores.java:96/CO2");
+ check(convert(81081000L,1000,false)==125,"Loader_Recipes_Ores.java:96/H");
+ check(convert(81081000L,1000,false)==125,"Loader_Recipes_Ores.java:96/D");
+ check(convert(9009000L,1000,false)==13,"Loader_Recipes_Ores.java:97/He");
+ check(convert(1297296L,1000,false)==2,"Loader_Recipes_Ores.java:97/He_3");
+ check(convert(18018000L,1000,false)==27,"Loader_Recipes_Ores.java:97/NO2");
+ check(convert(18018000L,1000,false)==27,"Loader_Recipes_Ores.java:97/CO2");
+ check(convert(9009000L,1000,false)==13,"Loader_Recipes_Ores.java:97/H");
+ check(convert(9009000L,1000,false)==13,"Loader_Recipes_Ores.java:97/D");
+ check(convert(81081000L,1000,false)==125,"Loader_Recipes_Ores.java:98/He");
+ check(convert(11675664L,1000,false)==18,"Loader_Recipes_Ores.java:98/He_3");
+ check(convert(162162000L,1000,false)==250,"Loader_Recipes_Ores.java:98/NO2");
+ check(convert(162162000L,1000,false)==250,"Loader_Recipes_Ores.java:98/CO2");
+ check(convert(81081000L,1000,false)==125,"Loader_Recipes_Ores.java:98/H");
+ check(convert(81081000L,1000,false)==125,"Loader_Recipes_Ores.java:98/D");
+ check(convert(9009000L,1000,false)==13,"Loader_Recipes_Ores.java:99/He");
+ check(convert(1297296L,1000,false)==2,"Loader_Recipes_Ores.java:99/He_3");
+ check(convert(18018000L,1000,false)==27,"Loader_Recipes_Ores.java:99/NO2");
+ check(convert(18018000L,1000,false)==27,"Loader_Recipes_Ores.java:99/CO2");
+ check(convert(9009000L,1000,false)==13,"Loader_Recipes_Ores.java:99/H");
+ check(convert(9009000L,1000,false)==13,"Loader_Recipes_Ores.java:99/D");
+ check(convert(81081000L,1000,false)==125,"Loader_Recipes_Ores.java:100/He");
+ check(convert(11675664L,1000,false)==18,"Loader_Recipes_Ores.java:100/He_3");
+ check(convert(162162000L,1000,false)==250,"Loader_Recipes_Ores.java:100/NO2");
+ check(convert(162162000L,1000,false)==250,"Loader_Recipes_Ores.java:100/CO2");
+ check(convert(81081000L,1000,false)==125,"Loader_Recipes_Ores.java:100/H");
+ check(convert(81081000L,1000,false)==125,"Loader_Recipes_Ores.java:100/D");
+ check(convert(9009000L,1000,false)==13,"Loader_Recipes_Ores.java:101/He");
+ check(convert(1297296L,1000,false)==2,"Loader_Recipes_Ores.java:101/He_3");
+ check(convert(18018000L,1000,false)==27,"Loader_Recipes_Ores.java:101/NO2");
+ check(convert(18018000L,1000,false)==27,"Loader_Recipes_Ores.java:101/CO2");
+ check(convert(9009000L,1000,false)==13,"Loader_Recipes_Ores.java:101/H");
+ check(convert(9009000L,1000,false)==13,"Loader_Recipes_Ores.java:101/D");
+ check(convert(81081000L,1000,false)==125,"Loader_Recipes_Ores.java:102/He");
+ check(convert(11675664L,1000,false)==18,"Loader_Recipes_Ores.java:102/He_3");
+ check(convert(162162000L,1000,false)==250,"Loader_Recipes_Ores.java:102/NO2");
+ check(convert(162162000L,1000,false)==250,"Loader_Recipes_Ores.java:102/CO2");
+ check(convert(81081000L,1000,false)==125,"Loader_Recipes_Ores.java:102/H");
+ check(convert(81081000L,1000,false)==125,"Loader_Recipes_Ores.java:102/D");
+ check(convert(9009000L,1000,false)==13,"Loader_Recipes_Ores.java:103/He");
+ check(convert(1297296L,1000,false)==2,"Loader_Recipes_Ores.java:103/He_3");
+ check(convert(18018000L,1000,false)==27,"Loader_Recipes_Ores.java:103/NO2");
+ check(convert(18018000L,1000,false)==27,"Loader_Recipes_Ores.java:103/CO2");
+ check(convert(9009000L,1000,false)==13,"Loader_Recipes_Ores.java:103/H");
+ check(convert(9009000L,1000,false)==13,"Loader_Recipes_Ores.java:103/D");
+ check(OriginalMaterialFluidUnits.binding("Chocolate",9783,"liquid") != null,"binding Chocolate");
+ check(OriginalMaterialFluidUnits.binding("FishOil",9871,"liquid") != null,"binding FishOil");
+ check(OriginalMaterialFluidUnits.binding("Mercury",800,"liquid") != null,"binding Hg");
+ check(OriginalMaterialFluidUnits.binding("WhaleOil",9887,"liquid") != null,"binding WhaleOil");
+ check(OriginalMaterialFluidUnits.binding("UraniumHexafluoride",9008,"gas") != null,"binding UF6");
+ check(OriginalMaterialFluidUnits.binding("Uranium238Hexafluoride",9010,"gas") != null,"binding U238F6");
+ check(OriginalMaterialFluidUnits.binding("Uranium235Hexafluoride",9012,"gas") != null,"binding U235F6");
+ check(OriginalMaterialFluidUnits.binding("SemiheavyWater",9811,"liquid") != null,"binding HDO");
+ check(OriginalMaterialFluidUnits.binding("HeavyWater",9812,"liquid") != null,"binding D2O");
+ check(OriginalMaterialFluidUnits.binding("TritiatedWater",9813,"liquid") != null,"binding T2O");
+ check(OriginalMaterialFluidUnits.binding("Helium",20,"gas") != null,"binding He");
+ check(OriginalMaterialFluidUnits.binding("Helium3",21,"gas") != null,"binding He_3");
+ check(OriginalMaterialFluidUnits.binding("NitrogenDioxide",9831,"gas") != null,"binding NO2");
+ check(OriginalMaterialFluidUnits.binding("CarbonDioxide",9836,"gas") != null,"binding CO2");
+ check(OriginalMaterialFluidUnits.binding("Hydrogen",10,"gas") != null,"binding H");
+ check(OriginalMaterialFluidUnits.binding("Deuterium",11,"gas") != null,"binding D");
+ long u=648648000L;
+ check(convert(u/72,1000,false)==13 && convert(u/72,1000,true)==14,"fixed F versus pure T");
+ check(convert(u/36,1000,false)==27 && convert(u/36,1000,true)==28,"final F/T boundary");
+ check(convert(9*(u/72),1000,false)==125 && convert(9*(u/72),1000,true)==125,"multiply source before final rounding");
+ check(9*convert(u/72,1000,false)==117 && 9*convert(u/72,1000,true)==126,"must not scale already rounded tiny value");
+ check(convert(1,144,false)==0 && convert(1,144,true)==1,"source Hg one unit not one milli-U");
+ check(convert(u,144,true)==144 && convert(144*u/1000,144,false)==20,"Chocolate source U not preconverted 144mU");
+ check(convert(0,1000,true)==0 && convert(-1,1000,true)==-1,"zero does not become one");
+ check(OriginalMaterialFluidUnits.millibuckets(Long.MAX_VALUE,Long.MAX_VALUE,1000,true)==1000,"long intermediate exact");
+ check(convert(Long.MAX_VALUE,1000,true)==-1,"final native int bound");
+ check(OriginalMaterialFluidUnits.binding("Helium",21,"gas")==null,"id-name collision rejected");
+ check(OriginalMaterialFluidUnits.binding("Chocolate",9783,"gas")==null,"phase not guessed from current registry");
+ var bone=SourceCentrifugeItemOutputs.binding("Bone","dust");
+ var blaze=SourceCentrifugeItemOutputs.binding("Blaze","dustTiny");
+ var rod=SourceCentrifugeItemOutputs.binding("Blaze","stick");
+ check(bone!=null && bone.materialId()==8219 && bone.vanillaPath().equals("bone_meal"),"Bone source default identity");
+ check(blaze!=null && blaze.materialId()==8211 && blaze.vanillaPath().equals("blaze_powder"),"Pyro source default tiny identity");
+ check(rod!=null && rod.vanillaPath().equals("blaze_rod"),"Pyro source default rod identity");
+ check(SourceCentrifugeItemOutputs.binding("Blaze","dust")==null && SourceCentrifugeItemOutputs.binding("Blizz","dustTiny")==null,"no material-wide unifier");
+ check(SourceCentrifugeItemOutputs.fallback(bone,1).equals("omdu:Bone:648648000"),"Bone exact U fallback");
+ check(SourceCentrifugeItemOutputs.fallback(blaze,1).equals("omdu:Blaze:72072000"),"Blaze exact U9 fallback");
+ check(SourceCentrifugeItemOutputs.fallback(rod,1).equals("i:stick:Blaze:1"),"Blaze stick fallback");
+ check(SourceCentrifugeItemOutputs.fallback(bone,0)==null && SourceCentrifugeItemOutputs.fallback(null,1)==null,"invalid fallback not invented");
+ check(SourceCentrifugeItemOutputs.useDefault(bone,8219,"Bone",true,true,false),"supported source default");
+ check(!SourceCentrifugeItemOutputs.useDefault(bone,8211,"Bone",true,true,false),"id-name mismatch defer");
+ check(!SourceCentrifugeItemOutputs.useDefault(bone,8219,"Blaze",true,true,false),"name mismatch defer");
+ check(!SourceCentrifugeItemOutputs.useDefault(bone,8219,"Bone",false,true,false),"noncore or remapped material defer");
+ check(!SourceCentrifugeItemOutputs.useDefault(bone,8219,"Bone",true,false,false),"changed native target composition defer");
+ check(!SourceCentrifugeItemOutputs.useDefault(bone,8219,"Bone",true,true,true),"relevant explicit form override defer");
+ List<String> seen=new ArrayList<>(); String[] e={};
+ GeneratedRecipeSink.emitSource((o,m,p,t,c,i,fi,fo,out)->seen.add("outer:"+o),()->{
+  try{GeneratedRecipeSink.emit(null,()->{});}catch(NullPointerException expected){}
+  GeneratedRecipeSink.registerSource(true,"Centrifuge",1,1,null,e,e,e,e);
+  GeneratedRecipeSink.emit((m,p,t,c,i,fi,fo,out)->seen.add("legacy"),()->GeneratedRecipeSink.registerSource(true,"Centrifuge",1,1,null,e,e,e,e));
+  GeneratedRecipeSink.emitSource((o,m,p,t,c,i,fi,fo,out)->seen.add("inner:"+o),()->GeneratedRecipeSink.registerSource(false,"Centrifuge",1,1,null,e,e,e,e));
+  try{GeneratedRecipeSink.emitSource((o,m,p,t,c,i,fi,fo,out)->{},()->{throw new IllegalStateException("sentinel");});}catch(IllegalStateException expected){}
+  GeneratedRecipeSink.register("Centrifuge",1,1,null,e,e,e,e);
+  GeneratedRecipeSink.registerSource(true,"Centrifuge",1,1,null,e,e,e,e);
+ });
+ check(seen.equals(List.of("outer:true","legacy","inner:false","outer:false","outer:true")),"explicit boolean and nested scopes restored");
+ boolean noLeak=false;try{GeneratedRecipeSink.registerSource(true,"Centrifuge",1,1,null,e,e,e,e);}catch(IllegalStateException expected){noLeak=true;}check(noLeak,"source sink scope cleared");
+
+ // Independent pinned source calls, not values discovered by the production resolver.
+ String[] expectedTokens={"mu:Chocolate:liquid:648648000:up","mu:FishOil:liquid:81081000:up","mu:Hg:liquid:1:up","mu:WhaleOil:liquid:81081000:up","mu:Hg:liquid:1:up","mu:UF6:gas:4540536000:up","mu:U238F6:gas:3243240000:up","mu:U235F6:gas:1297296000:up","mu:HDO:liquid:64864800:down","mu:D2O:liquid:6486480:down","mu:T2O:liquid:648648:down","mu:HDO:liquid:64864800:down","mu:D2O:liquid:6486480:down","mu:T2O:liquid:648648:down","mu:HDO:liquid:64864800:down","mu:D2O:liquid:6486480:down","mu:T2O:liquid:648648:down","mu:HDO:liquid:64864800:down","mu:D2O:liquid:6486480:down","mu:T2O:liquid:648648:down","mu:HDO:liquid:64864800:down","mu:D2O:liquid:6486480:down","mu:T2O:liquid:648648:down","mu:HDO:liquid:64864800:down","mu:D2O:liquid:6486480:down","mu:T2O:liquid:648648:down","mu:HDO:liquid:64864800:down","mu:D2O:liquid:6486480:down","mu:T2O:liquid:648648:down","mu:HDO:liquid:648648000:up","mu:D2O:liquid:64864800:down","mu:T2O:liquid:6486480:down","mu:D2O:liquid:648648000:up","mu:T2O:liquid:64864800:down","mu:He:gas:81081000:down","mu:He_3:gas:11675664:down","mu:NO2:gas:162162000:down","mu:CO2:gas:162162000:down","mu:H:gas:81081000:down","mu:D:gas:81081000:down","mu:He:gas:9009000:down","mu:He_3:gas:1297296:down","mu:NO2:gas:18018000:down","mu:CO2:gas:18018000:down","mu:H:gas:9009000:down","mu:D:gas:9009000:down","mu:He:gas:81081000:down","mu:He_3:gas:11675664:down","mu:NO2:gas:162162000:down","mu:CO2:gas:162162000:down","mu:H:gas:81081000:down","mu:D:gas:81081000:down","mu:He:gas:9009000:down","mu:He_3:gas:1297296:down","mu:NO2:gas:18018000:down","mu:CO2:gas:18018000:down","mu:H:gas:9009000:down","mu:D:gas:9009000:down","mu:He:gas:81081000:down","mu:He_3:gas:11675664:down","mu:NO2:gas:162162000:down","mu:CO2:gas:162162000:down","mu:H:gas:81081000:down","mu:D:gas:81081000:down","mu:He:gas:9009000:down","mu:He_3:gas:1297296:down","mu:NO2:gas:18018000:down","mu:CO2:gas:18018000:down","mu:H:gas:9009000:down","mu:D:gas:9009000:down","mu:He:gas:81081000:down","mu:He_3:gas:11675664:down","mu:NO2:gas:162162000:down","mu:CO2:gas:162162000:down","mu:H:gas:81081000:down","mu:D:gas:81081000:down","mu:He:gas:9009000:down","mu:He_3:gas:1297296:down","mu:NO2:gas:18018000:down","mu:CO2:gas:18018000:down","mu:H:gas:9009000:down","mu:D:gas:9009000:down","mu:He:gas:81081000:down","mu:He_3:gas:11675664:down","mu:NO2:gas:162162000:down","mu:CO2:gas:162162000:down","mu:H:gas:81081000:down","mu:D:gas:81081000:down","mu:He:gas:9009000:down","mu:He_3:gas:1297296:down","mu:NO2:gas:18018000:down","mu:CO2:gas:18018000:down","mu:H:gas:9009000:down","mu:D:gas:9009000:down","mu:HDO:liquid:64864800:down","mu:HDO:liquid:64864800:down","mu:HDO:liquid:64864800:down","mu:D2O:liquid:6486480:down","mu:D2O:liquid:6486480:down","mu:D2O:liquid:6486480:down","mu:T2O:liquid:648648:down","mu:T2O:liquid:648648:down","mu:T2O:liquid:648648:down"};
+ Map<String,Integer> expected=new TreeMap<>(); for(String token:expectedTokens) expected.merge(token,1,Integer::sum);
+ Map<String,Integer> actual=new TreeMap<>(); List<String> optimized=new ArrayList<>();
+ Map<String,List<String>> combOutputs=new TreeMap<>(); int[] totals={0,0};
+ GeneratedRecipeSink.emitSource((optimize,map,power,ticks,chances,ii,fi,fo,io)->{
+  if(!map.equals("Centrifuge")){totals[1]++;if(optimize)throw new AssertionError("unreviewed non-C optimization");return;}
+  totals[0]++;
+  if(optimize)optimized.add(String.join("|",fi));
+  for(String[] fluids:List.of(fi,fo))for(String token:fluids){
+   if(token.startsWith("m:"))throw new AssertionError("lossy fixed C material fluid token "+token);
+   if(token.startsWith("mu:"))actual.merge(token,1,Integer::sum);
+  }
+  if(ii.length==1 && ii[0].startsWith("tech:") && ii[0].contains("_comb:"))combOutputs.put(ii[0],List.of(io));
+ },()->{GTCombGen.load();GTOresGen.load();GTChemGen.load();GTOtherGen.load();});
+ check(expected.equals(actual),"all 94 source phase calls + three water expansions retain exact U/F-T");
+ check(totals[0]==84 && totals[1]==706,"reviewed four-catalog row scope");
+ check(new HashSet<>(optimized).equals(Set.of("mu:UF6:gas:4540536000:up","mu:HDO:liquid:648648000:up","mu:D2O:liquid:648648000:up")) && optimized.size()==3,"only three source-T Chem descriptors");
+ check(combOutputs.get("tech:pyro_comb:1").equals(List.of("sci:Blaze:dustTiny:1","sci:Blaze:stick:1")),"Pyro producer-local source targets");
+ check(combOutputs.get("tech:military_comb:1").get(0).equals("sci:Bone:dust:1"),"Military producer-local source target");
+ check(combOutputs.get("tech:cryo_comb:1").get(0).equals("omdu:Blizz:72072000"),"Cryo U9 not tiny9");
+ check(combOutputs.get("tech:aero_comb:1").get(0).equals("omdu:Blitz:72072000"),"Aero U9 not tiny9");
+ check(combOutputs.get("tech:tera_comb:1").get(0).equals("omdu:Basalz:72072000"),"Tera U9 not tiny9");
+ check(combOutputs.get("tech:sticky_comb:1").equals(List.of("i:dust:WaxBee:1")),"Sticky pending exact optional bindings, do not force own fallback");
+
+ System.out.println("Fixed Centrifuge source contracts PASS "+n+" (pure JDK, not native)");
+ }
+}

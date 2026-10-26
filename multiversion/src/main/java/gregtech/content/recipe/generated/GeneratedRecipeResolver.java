@@ -100,7 +100,7 @@ public final class GeneratedRecipeResolver {
     private static void load(String set, Runnable loader) {
         int beforeAdded = added;
         int beforeSkipped = skipped;
-        GeneratedRecipeSink.emit(GeneratedRecipeResolver::register,loader);
+        GeneratedRecipeSink.emitSource(GeneratedRecipeResolver::registerSource,loader);
         SET_STATS.add(new SetStats(set, added - beforeAdded, skipped - beforeSkipped));
     }
 
@@ -123,6 +123,11 @@ public final class GeneratedRecipeResolver {
 
     static void register(String mapName, long eut, long dur, long[] chances,
                          String[] itemIn, String[] fluidIn, String[] fluidOut, String[] itemOut) {
+        registerSource(false, mapName, eut, dur, chances, itemIn, fluidIn, fluidOut, itemOut);
+    }
+
+    static void registerSource(boolean optimize, String mapName, long eut, long dur, long[] chances,
+            String[] itemIn, String[] fluidIn, String[] fluidOut, String[] itemOut) {
         RecipeMap map = map(mapName);
         if (map == null) { skipped++; LOGGER.debug("[gregtech] chem skip (no map): {}", mapName); return; }
 
@@ -140,9 +145,12 @@ public final class GeneratedRecipeResolver {
             return;
         }
 
-        var candidate = new gregtech.internal.recipe.Recipe(
-                inputs.toArray(RecipeMap.ZL_IS), outputs.toArray(RecipeMap.ZL_IS),
-                null, chances, fIn.toArray(RecipeMap.ZL_FS), fOut.toArray(RecipeMap.ZL_FS), dur, eut, 0);
+        var candidate = optimize
+                ? RecipeMap.make(true, inputs.toArray(RecipeMap.ZL_IS), outputs.toArray(RecipeMap.ZL_IS),
+                    null, chances, fIn.toArray(RecipeMap.ZL_FS), fOut.toArray(RecipeMap.ZL_FS), dur, eut, 0)
+                : new gregtech.internal.recipe.Recipe(inputs.toArray(RecipeMap.ZL_IS), outputs.toArray(RecipeMap.ZL_IS),
+                    null, chances, fIn.toArray(RecipeMap.ZL_FS), fOut.toArray(RecipeMap.ZL_FS), dur, eut, 0);
+        if (candidate == null) { skipped++; return; }
         for (int index = 0; index < itemIn.length; index++) {
             String[] token = itemIn[index].split(":");
             // GT6 marks catalyst inputs with a count of 0 (ST.amount(0, x), IL.X.get(0)):
@@ -156,6 +164,61 @@ public final class GeneratedRecipeResolver {
         var recipe = map.addRecipe(candidate);
         if (recipe != null) added++;
         else skipped++;
+    }
+
+    /** Reviewed C default outputs only. Related explicit foreign forms and a changed vanilla
+     * target composition defer to the existing selector; no global unification target is changed.
+     */
+    private static ItemStack sourceCentrifugeItem(String[] parts) {
+        if (parts.length != 4 || !parts[3].matches("[1-9][0-9]*")) return null;
+        final int count;
+        try { count = Integer.parseInt(parts[3]); }
+        catch (NumberFormatException invalid) { return null; }
+        var binding = gregtech.content.recipe.SourceCentrifugeItemOutputs.binding(parts[1], parts[2]);
+        String fallback = gregtech.content.recipe.SourceCentrifugeItemOutputs.fallback(binding, count);
+        if (fallback == null) return null;
+        GTMaterial material = material(binding.materialName());
+        if (material == null) return null;
+        ItemStack target = resolveItem("v:" + binding.vanillaPath() + ":" + count);
+        var form = target == null ? null : gregtech.internal.material.MaterialEquivalence.form(target);
+        boolean core = material.isValid() && material.resolve() == material
+                && GTMaterialRegistry.isCoreMaterial(material)
+                && !gregtech.internal.addon.AddonMaterials.owns(material);
+        boolean targetMatches = form != null && form.material().resolve() == material
+                && form.prefix().getName().equals(binding.prefixName());
+        boolean external = gregtech.internal.addon.AddonMaterials.acceptedForms().stream().anyMatch(f ->
+                f.materialName().equals(binding.materialName()) && f.prefixName().equals(binding.prefixName()));
+        // A foreign direct material form is public identity even without an explicit composition.
+        if (!external) for (var item : net.minecraft.core.registries.BuiltInRegistries.ITEM) {
+            var id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item);
+            if (id == null || id.getNamespace().equals("gt6ce") || id.getNamespace().equals("minecraft")) continue;
+            if (item instanceof gregtech.internal.material.MaterialFormItem direct
+                    && direct.getPrefix() != null && direct.getMaterial() != null
+                    && direct.getPrefix().getName().equals(binding.prefixName())
+                    && direct.getMaterial().resolve() == material) {
+                external = true;
+                break;
+            }
+        }
+        if (!external) for (var entry : gregtech.internal.material.ItemMaterialRegistry.entries().entrySet()) {
+            var id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(entry.getKey());
+            if (id == null || id.getNamespace().equals("gt6ce") || id.getNamespace().equals("minecraft")) continue;
+            var declaredForm = gregtech.internal.material.MaterialEquivalence.form(new ItemStack(entry.getKey()));
+            if (declaredForm != null && declaredForm.prefix().getName().equals(binding.prefixName())
+                    && declaredForm.material().resolve() == material) {
+                external = true;
+                break;
+            }
+            var explicit = entry.getValue();
+            if ((explicit.prefix() == null || explicit.prefix().getName().equals(binding.prefixName()))
+                    && explicit.components().stream().anyMatch(c -> c.material().resolve() == material)) {
+                external = true;
+                break;
+            }
+        }
+        return gregtech.content.recipe.SourceCentrifugeItemOutputs.useDefault(binding,
+                material.getId(), material.getName(), core, targetMatches, external)
+                ? target : resolveItem(fallback);
     }
 
     /** Additive exact original-U dust token. Legacy omd thousandths and item counts are unchanged.
@@ -214,6 +277,7 @@ public final class GeneratedRecipeResolver {
     private static ItemStack resolveItem(String spec) {
         String[] parts = spec.split(":");
         switch (parts[0]) {
+            case "sci" -> { return sourceCentrifugeItem(spec.split(":", -1)); }
             case "omdu" -> { return sourceDust(spec.split(":", -1)); }
             case "omd" -> {
                 GTMaterial material = material(parts[1]);
@@ -368,7 +432,7 @@ public final class GeneratedRecipeResolver {
         if (stack == null || stack.isEmpty()) return null;
         var nativeId = net.minecraft.core.registries.BuiltInRegistries.FLUID.getKey(stack.getFluid());
         return nativeId != null && "gt6ce".equals(nativeId.getNamespace())
-                && binding.registryName().equals(nativeId.getPath()) ? stack : null;
+                && RegisteredFluids.sanitizePath(binding.registryName()).equals(nativeId.getPath()) ? stack : null;
     }
 
     /** field key by raw 1.7.10 registry name ("nitrofuel", "gas.natural", ...). */

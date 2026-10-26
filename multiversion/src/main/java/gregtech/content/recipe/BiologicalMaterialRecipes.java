@@ -18,7 +18,7 @@ public final class BiologicalMaterialRecipes extends OriginalRecipeBatch {
         add("slimeball/squeeze", MachineRecipeMaps.Squeezer, 64, 16, items(new ItemStack(Items.SLIME_BALL)), null, null, fluids(fluid("Slime_Green", 250)));
         add("slimeball/juice", MachineRecipeMaps.Juicer, 64, 16, items(new ItemStack(Items.SLIME_BALL)), null, null, fluids(fluid("Slime_Green", 125)));
         for (String slime : new String[]{"Slime_Green", "Slime_Blue", "Slime_Pink"}) {
-            add(slime + "/latex_glue", MachineRecipeMaps.Centrifuge, 64, 16, null, null,
+            addSource(true, slime + "/latex_glue", MachineRecipeMaps.Centrifuge, 64, 16, null, null,
                     fluids(fluid(slime, 250)), fluids(fluid("Latex", 72), fluid("Glue", 250)));
             add(slime + "/magma", MachineRecipeMaps.Mixer, 16, 16, items(mat(MaterialPrefix.dustTiny, "Blaze", 1)), items(new ItemStack(Items.MAGMA_CREAM)),
                     fluids(fluid(slime, 250)), null);

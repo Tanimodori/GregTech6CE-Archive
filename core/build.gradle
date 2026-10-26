@@ -393,3 +393,21 @@ tasks.register('siftingGemFormContracts', JavaExec) {
     }
 }
 tasks.named('check').configure { dependsOn siftingGemFormContracts }
+
+// Producer-local fixed Centrifuge source quantities, boolean descriptors and bounded default targets.
+tasks.register('fixedCentrifugeSourceContracts', JavaExec) {
+    description = 'Checks reviewed fixed Centrifuge U/phase/rounding and source descriptors without Minecraft.'
+    group = 'verification'
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'gregtech.content.recipe.generated.FixedCentrifugeSourceContracts'
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(17) }
+    def marker = layout.buildDirectory.file('reports/contracts/fixedCentrifugeSourceContracts.passed')
+    outputs.file(marker)
+    doFirst { marker.get().asFile.delete() }
+    doLast {
+        marker.get().asFile.parentFile.mkdirs()
+        marker.get().asFile.setText("FixedCentrifugeSourceContracts: passed\n", 'UTF-8')
+    }
+}
+tasks.named('check').configure { dependsOn fixedCentrifugeSourceContracts }
