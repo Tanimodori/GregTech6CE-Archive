@@ -22,7 +22,7 @@ final class ThermalRecoveryOwnership {
         material = material.resolve();
         if (!GTMaterialRegistry.isCoreMaterial(material)) return false;
         boolean metal = MaterialFactKeys.value(material, MaterialFactKeys.SOURCE_GENERATED_FLUID)
-                .map(rules -> rules.rules().stream().anyMatch(rule -> rule.wholeDustMetal()))
+                .map(rules -> !rules.rules().isEmpty())
                 .orElse(false);
         return metal
                 && (prefix == MaterialPrefix.dustSmall
